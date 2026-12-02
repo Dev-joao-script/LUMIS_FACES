@@ -1,0 +1,1480 @@
+<USER_REQUEST>
+SfNL V109 — CORREÇÃO DO BATTLE SANDBOX, INTERAÇÃO COM O JOGADOR E TELEMETRIA INTEGRAL — REV3
+1. OBJETIVO
+O Battle Sandbox já possui representação gráfica suficiente para a etapa atual.
+
+Suspenda temporariamente novas melhorias estéticas no tabuleiro, nos cubos, na câmera, nos materiais e na renderização.
+
+A prioridade agora é corrigir:
+- Interação com o jogador;
+- Fluxo de comandos;
+- Controle de turnos;
+- Sincronização entre motor e interface;
+- Temporização de conjurações;
+- Encerramento de batalha;
+- Telemetria;
+- Auditoria matemática;
+- Exportação integral dos registros.
+Esta tarefa complementa o documento SfNL_Battle_Sandbox_V109_PROMPT_LOGS_INTEGRAIS.md.
+
+Todas as exigências das 28 seções desse documento permanecem vigentes.
+
+A planilha Manual_Magia_Oficios_V109(3).xlsx continua sendo a autoridade normativa. SHA-256: 3d9118e7d52b03845f62dbae4870badbd6e9ff9e78bb9b9076f6f7bc5a0c54b7 (idêntica à V109(2)). Esta REV3 incorpora as decisões autorais sobre repertório universal, menus e logs iniciais; preserva MOVE/ACT, mira, orientação e telemetria da REV2. Em caso de conflito textual, aplicar as explicitações autorais desta revisão e as regras normativas vigentes, registrando divergências restantes.
+
+As regras de economia de ações, seleção de alvo e orientação final acrescentadas nesta revisão são decisões autorais explícitas. Devem ser incorporadas ao registro de decisões vigentes, sem modificar silenciosamente a planilha ou inventar exceções adicionais. Caso exista conflito com uma regra específica, documentar a referência e preservar a exceção expressamente homologada.
+
+Não simplificar regras para facilitar a interação.
+
+Não criar outro motor de combate.
+
+Não modificar os assets definitivos do jogo.
+2. PROBLEMAS IDENTIFICADOS NA EXECUÇÃO REAL
+Uma batalha executada em 30/11/2026 terminou no Clocktick T+28, com o estado:
+
+FinishedVictoryTeam1
+
+Entretanto, a interface continuava apresentando:
+- Nenhuma unidade possui turno ativo. Clique em Próximo Turno ou Avançar 1 Tick.
+- Botões de ação aparentemente disponíveis.
+- Indicador pendente de Ignis Orbis com 2 Ticks.
+- Ausência de comunicação clara da vitória.
+- Ausência de tratamento visual do encerramento.
+O relatório exportado contém somente 50 registros de telemetria, iniciando em T+22.
+
+Não contém o rateio inicial, os atributos utilizados nos cálculos, as funções chamadas, os modificadores, os sorteios completos ou as identidades das unidades que captaram INL.
+
+A implementação não será considerada concluída enquanto esses problemas persistirem.
+PARTE I — INTERAÇÃO COM O JOGADOR
+3. MÁQUINA DE ESTADOS DA INTERFACE
+Implementar uma máquina de estados explícita, integrada à Battle Application.
+
+Nomes técnicos sugeridos:
+- Setup;
+- Initializing;
+- AdvancingClocktick;
+- WaitingForPlayerCommand;
+- SelectingMovementDestination;
+- SelectingAction;
+- SelectingTarget;
+- PreviewingAction;
+- ConfirmingAction;
+- ResolvingAction;
+- SelectingFacing;
+- EndingUnitTurn;
+- ExecutingAI;
+- Paused;
+- BattleFinished;
+- Error.
+Os nomes podem ser adaptados à arquitetura existente.
+
+A interface não poderá manter estados contraditórios.
+
+Exemplo inválido:
+
+Motor = FinishedVictoryTeam1.
+Interface = WaitingForPlayerCommand.
+
+O estado terminal do motor deve prevalecer.
+
+Cada transição deve registrar:
+- Estado anterior;
+- Estado posterior;
+- Comando recebido;
+- Método responsável;
+- Motivo;
+- Unidade ativa;
+- Clocktick;
+- Resultado.
+4. DIFERENCIAR UNIDADE ATIVA, SELECIONADA E ALVO
+Atualmente é difícil identificar qual unidade está efetivamente em seu turno próprio.
+
+Manter três referências distintas:
+1. ActiveTurnUnitId: unidade proprietária do turno.
+2. InspectedUnitId: unidade atualmente inspecionada.
+3. TargetUnitId: unidade selecionada como alvo.
+Clicar em uma unidade inimiga não pode transferir o turno para ela.
+
+Clicar em uma unidade aliada fora de seu turno permite inspecionar sua ficha, não executar ações indevidas.
+
+Representação visual:
+- Unidade ativa: contorno dourado e indicador ATIVO;
+- Unidade inspecionada: contorno branco;
+- Alvo: contorno vermelho ou identificação correspondente à ação;
+- Unidade aguardando conjuração: indicador próprio;
+- Moribundo: marcador de estado e contador, quando aplicável.
+Essas informações devem ser obtidas do estado real do motor.
+5. FLUXO NORMAL DO TURNO
+Quando uma unidade alcançar CT suficiente e adquirir seu turno:
+1. Processar os eventos elegíveis de início do turno.
+2. Publicar UNIT_TURN_STARTED.
+3. Pausar o avanço automático para uma unidade controlada pelo jogador.
+4. Selecionar e destacar a unidade ativa.
+5. Apresentar os comandos disponíveis.
+6. Aguardar decisão do jogador.
+7. Executar comandos autorizados.
+8. Atualizar a interface.
+9. Permitir os demais comandos disponíveis naquele turno.
+10. Encerrar o turno quando ocorrer uma condição válida de encerramento.
+11. Processar eventos de fim do turno.
+12. Aplicar o ajuste de CT homologado.
+13. Liberar o próximo turno ou Clocktick.
+Não encerrar automaticamente um turno somente porque a unidade se moveu, salvo regra específica devidamente demonstrada.
+
+Não avançar Clockticks enquanto o jogador estiver selecionando movimento, habilidade, alvo ou orientação, quando a simulação estiver aguardando sua decisão.
+
+Inspecionar ficha, girar câmera, consultar logs, abrir menus ou cancelar uma seleção não pode consumir turno.
+
+A interface deve consultar o Core para verificar as permissões restantes.
+5.1. Economia de ações por turno próprio — regra autoral
+Por padrão, cada unidade recebe duas permissões independentes por turno próprio: uma ação de Movimento (MOVE) e uma ação de Combate (ACT). ACT abrange ataque básico ou outra ação que, conforme sua regra específica, ocupe essa permissão, como habilidade ativa ou item. Não são duas ações de escolha livre.
+
+O jogador decide a ordem:
+- MOVE → ACT → escolher orientação final → encerrar turno;
+- ACT → MOVE → escolher orientação final → encerrar turno;
+- MOVE → Esperar → escolher orientação final → encerrar turno;
+- ACT → Esperar → escolher orientação final → encerrar turno;
+- Esperar sem utilizar MOVE ou ACT → escolher orientação final → encerrar turno.
+Não obrigar o jogador a mover antes de atacar. Após a primeira ação, manter o mesmo turno ativo e apresentar a permissão restante. Depois de ambas as ações aceitas e resolvidas (ou da declaração válida de uma conjuração, quando for uma ACT), iniciar automaticamente a escolha da orientação final; não exigir um clique adicional em Esperar. Após confirmar a orientação, processar o encerramento do turno e transferir o foco automaticamente à próxima unidade elegível segundo a timeline. Se ainda não houver unidade pronta, avançar os Clockticks necessários respeitando as regras e o modo de depuração. Se a batalha terminar, o estado terminal prevalece.
+
+Manter no Core um estado de permissões por turno, com TurnId, MoveUsed, ActUsed, permissões restantes e motivos de bloqueio. Uma permissão somente é consumida por um comando legal efetivamente aceito e comprometido conforme sua regra; prévias e comandos rejeitados não consomem permissões. Ataque que erra após execução válida consome ACT. Ações reativas, pulsos, recitações e comportamentos especiais seguem suas próprias regras, sem criar uma ACT adicional por padrão. Não confundir declaração válida de conjuração com sua conclusão posterior.
+
+Não permitir MOVE→MOVE ou ACT→ACT no turno comum. As exceções existentes expressamente homologadas permanecem válidas; futuras exceções serão definidas individualmente. Implementar a extensibilidade no Core, não inventar permissões adicionais. Não alterar a fórmula de CT nem inventar bônus por ações não utilizadas.
+
+A interface deve mostrar MOVE e ACT como disponíveis, utilizadas ou bloqueadas, explicando a causa de cada bloqueio. Enquanto o turno aguarda uma decisão humana, não avançar o relógio nem trocar o proprietário do turno. Após concluir ambas as permissões ou confirmar Esperar, bloquear novos comandos de MOVE/ACT e abrir a seleção de orientação, salvo encerramento terminal ou impedimento previsto na norma.
+
+Não inventar novas regras de economia de ações ou retenção de CT.
+6. COMANDO MOVER
+Ao selecionar Mover:
+- Consultar destinos legais;
+- Exibir quadrados alcançáveis;
+- Exibir obstáculos;
+- Destacar caminhos válidos;
+- Mostrar custos e limitações;
+- Permitir selecionar um destino;
+- Apresentar prévia;
+- Confirmar ou cancelar.
+O caminho exibido deve corresponder ao caminho executado.
+
+A confirmação de um movimento válido consome apenas MOVE. Não consome ACT nem encerra o turno enquanto ACT estiver disponível e o jogador não tiver optado por Esperar. Se ACT já foi utilizada, a conclusão de MOVE inicia a etapa de orientação final. Inspeção e movimentação do cursor não consomem MOVE.
+
+Registrar:
+- Posição inicial;
+- Posição final;
+- Caminho completo;
+- Move disponível;
+- Move utilizado;
+- Jump;
+- Diferenças de altura;
+- Superfícies;
+- Obstáculos;
+- Unidades bloqueadoras;
+- Modificadores;
+- Permissões raciais;
+- Orientação anterior e posterior.
+Clicar em um quadrado inválido deve apresentar uma mensagem explicando a rejeição.
+
+Não cancelar silenciosamente o turno.
+7. COMANDO AÇÃO
+Ao selecionar Ação, abrir um submenu funcional, respeitando a economia MOVE/ACT já definida. O comando Ofícios abre o repertório universal, organizado por Ofício de origem; não é uma troca de skin.
+
+Comandos principais de referência: Mover, Atacar, Ofícios (Encantamentos), Herança/Híbrido quando elegível, Itens e Esperar. A consulta de ficha e o acesso a trocas autorizadas de Aura/Reação/Suporte devem permanecer disponíveis em controles próprios, conforme o contexto. Recitar e Cancelar conjuração aparecem quando pertinentes. A organização dos botões no Sandbox pode agrupar comandos, sem eliminar o acesso às opções ou alterar seu custo de ação.
+
+Não mostrar habilidades indisponíveis como se fossem executáveis. Não criar uma segunda ação de combate por abrir um submenu. Não converter habilidades passivas em comandos manuais, salvo regra expressa da habilidade.
+
+Cada habilidade deve apresentar:
+- Nome;
+- ID;
+- Peso;
+- Slot;
+- Domínio necessário;
+- Custo;
+- Tempo de conjuração em sua unidade temporal correta;
+- Alcance;
+- Área;
+- Equipamento necessário;
+- Saldo disponível;
+- Estado de implementação;
+- Motivo de bloqueio.
+7.1. Alcance e área de efeito (AoE) em tempo real
+Ao escolher um ataque, habilidade ou item que exija alvo, entrar no modo de mira e exibir simultaneamente duas camadas visualmente distintas:
+- Alcance de seleção: destacar todos os quadrados ou unidades que podem ser legalmente escolhidos como alvo (sugestão: azul ou roxo translúcido).
+- Área de efeito: destacar em amarelo ou laranja luminoso todos os quadrados potencialmente atingidos a partir do alvo sob o cursor, incluindo o centro quando previsto pela habilidade. O centro deve ter contorno próprio.
+Ao mover o cursor de um quadrado a outro (hover), recalcular imediatamente a segunda camada e a prévia, sem exigir clique. Manter a camada de alcance visível. A área de impacto não deve ser artificialmente cortada pelo alcance de seleção: aplicar a geometria normativa, os limites do tabuleiro e as restrições próprias do efeito.
+
+A geometria não é universal. Utilizar a área definida para cada habilidade na V109: alvo único, área +R, linha, cruz, cone, percurso, área centrada no conjurador, global ou outra forma prevista. Respeitar a métrica de distância, altura, orientação, obstáculos, linha de visão e filtros de alvo quando aplicáveis. Não assumir que toda área utiliza Chebyshev nem que toda área é circular. Se uma habilidade exigir direção, utilizar essa direção para orientar a prévia. Para habilidades sem seleção de alvo, apresentar a área fixa ou global correspondente e seguir seu fluxo próprio.
+
+Destacar os quadrados geométricos, ainda que vazios, quando pertinentes. Distinguir os ocupantes potencialmente afetados dos excluídos por equipe, imunidade ou outras restrições, sem inventar dano a aliados. Exibir a quantidade de quadrados na área, o número de unidades elegíveis, seus IDs e a previsão por alvo. Um quadrado fora do mapa não é um quadrado afetado. Uma mira inválida deve ser sinalizada com motivo, sem permitir confirmação. Não usar efeitos gráficos como fonte da regra.
+7.2. Fluxo de confirmação do alvo
+1. Jogador escolhe a habilidade.
+2. Core calcula alcance e alvos legais; UI destaca a primeira camada.
+3. Jogador posiciona o cursor; Core calcula a área correspondente e a prévia; UI destaca a segunda camada.
+4. Jogador clica em um alvo válido; congelar a seleção e destacar a área escolhida.
+5. Exibir confirmação explícita: “Confirmar este alvo?” com habilidade, alvo/centro, quadrados, unidades elegíveis, custo, tempo de conjuração e resultados previstos.
+6. Disponibilizar Confirmar e Voltar/Cancelar. Voltar retorna à mira, sem consumir recursos ou permissões; cancelar retorna ao menu de ações.
+7. Ao confirmar, revalidar o comando no Core. Se rejeitado, explicar a causa e preservar a permissão não consumida. Se aceito, executar a ação imediata ou registrar a conjuração de acordo com Eq.6 e Eq.115.
+8. Se MOVE estiver disponível, manter o mesmo turno e disponibilizar Movimento ou Esperar. Se MOVE já tiver sido utilizada, iniciar a seleção de orientação final conforme seção 8.1.
+A seleção e a confirmação são etapas distintas. Não executar uma habilidade pelo simples clique que fixa a mira. A confirmação não pode ser disparada duas vezes por duplo clique ou tecla mantida. A prévia deve ser somente leitura, sem débito, compromisso, RNG ou efeitos.
+7.3. Habilidades com execução futura
+Para conjurações, o destaque durante a mira representa a previsão no instante da declaração, não uma garantia de quais unidades serão atingidas no momento da execução. Preservar o tipo de alvo (unidade, quadrado, direção ou outro) e as regras de acompanhamento/revalidação previstas para cada habilidade. Registrar a área prevista e a área efetivamente resolvida, com justificativa para diferenças. Não inventar regras de rastreamento do alvo.
+7.4. Repertório universal e hierarquia do menu Ofícios
+Decisão autoral reafirmada nesta revisão: o personagem tem acesso a todos os Encantamentos de Ofício que aprendeu, independentemente do Ofício/skin atualmente equipado, desde que satisfaça os requisitos particulares da habilidade. Não existem slots de ação primária e secundária. A skin determina seus atributos e permissões próprias; não apaga o conhecimento de outros Ofícios.
+
+Fontes: HISTORICO_COMPLETO_CONVERSA.md, interação 47 (20/11/2026), solicitação autoral sobre repertório universal e Favoritos; Menu Jobs JOB-19 (linha 62); Menu - SD Batalha BD-054 (linha 66). Ficha linha 30 contém redação restritiva sobre skin ativa; esta decisão autoral esclarece que não se trata de uma limitação geral do repertório. Preservar requisitos explícitos de skin, arma, fisiologia e condições. Não alterar a planilha silenciosamente; registrar a necessidade de harmonizar a redação.
+
+Fluxo obrigatório:
+1. Abrir Ação → Ofícios.
+2. Mostrar a pasta Favoritos no topo (até 8 encantamentos, IDs estáveis) e as pastas dos Ofícios desbloqueados daquela unidade, identificando domínio e quantidade de encantamentos aprendidos. Uma pasta sem encantamentos aprendidos pode indicar explicitamente que não há ações conhecidas.
+3. Selecionar um Ofício → listar somente os Encantamentos de Ofício aprendidos daquele Ofício. Não listar compras futuras como ações executáveis. Uma habilidade conhecida mas bloqueada deve permanecer visível, desabilitada, com motivo.
+4. Selecionar uma habilidade disponível → entrar no fluxo de mira, alcance, área de efeito e confirmação já definido nas seções 7.1–7.3.
+5. Voltar → retornar à pasta anterior, sem alterar skin, atributos, turno, recursos, PO ou RNG.
+O repertório deve ser específico por unidade e derivado de seus IDs de habilidades aprendidas, não de todos os registros do catálogo ou somente do Ofício ativo. Favoritos são atalhos para as mesmas habilidades; não são novos slots, nem concedem habilidades ou ignoram requisitos. Uma habilidade passiva aprendida aparece na consulta do Ofício e nos seletores de seu slot apropriado, identificada pelo tipo, mas não como uma ação manual comum. Herança é um menu separado, condicionado ao pacto/hibridismo; não liberar as 130 Magias Avulsas indiscriminadamente.
+
+Consultar Menu Jobs JOB-19, Eq.114, Eq.123, Encantamentos x Ofícios (A:M, incluindo slot original) e Habilidades - Frontend. Não trocar skin ao navegar, não comprar ou desbloquear Ofício em combate. Preservar os domínios até 9, conforme catálogo individual.
+7.5. Custo e tempo disponíveis ANTES de selecionar o alvo
+Ao abrir qualquer pasta de Ofício, calcular a cotação de TODAS as habilidades aprendidas listadas. O jogador não pode precisar selecionar um alvo ou tentar conjurar para descobrir custo e tempo. Exibir em cada linha: nome/chave, custo bruto aplicável em Aions, tempo total em turnos próprios (ou ação imediata/sem recitação quando a fonte assim determinar), alcance, área, elemento se definido, tipo de slot, disponibilidade e motivo de bloqueio. Para custo dependente do alvo, mostrar a parte determinável e a dependência explicitamente; completar a cotação ao mirar. Não usar zero para representar custo desconhecido.
+
+Usar a mesma rotina de cálculo e validação da execução real; não criar fórmulas duplicadas na UI. Distinguir cotação de declaração e cobrança efetiva. Eq.11 e Regras Aions PO CT linhas 6–11, 17, 26–28: custo-base percentual e A_nat congelados no início do encontro (ou criação da unidade), respeitando as bases e exceções; usar A_ef vigente para os limites aplicáveis, piso ceil(1% A_nat), teto floor(6% × Grau × A_ef), arredondamentos e bloqueios normativos. Não reduzir custo ao teto para permitir uma conjuração proibida. Usar Grau do Ofício de origem da habilidade, não Grau da skin ativa nem domínio. Preservar os custos especiais, inclusive gratuitos expressos.
+
+Eq.6 e BD-024: T=clamp(round((Peso+1)×100/(100+Fé_ef))−melhor_redutor_elegível_de_um_item,1,10), exceções expressas como Portal T=15. Ativação corresponde ao primeiro turno próprio. Não exibir T como Clockticks; não subtrair de novo etapas já recitadas. Se Fé/item variar em conjuração em curso, recalcular os turnos restantes conforme Regras Aions PO CT linha 18.
+
+Eq.115: saldo livre=max(0,A+I−P), com P=compromissos ativos. Exibir também custo cotado, saldo normal, INL, compromissos, saldo livre e, quando útil, débito previsto por barra. Na declaração revalidar saldo e registrar compromisso; na execução recalcular custo aplicável conforme norma preservando bases congeladas, capturar G_A e validar pagamento. Não fixar uma cotação de UI como garantia futura. Não debitar na abertura do menu.
+
+Atualizar a lista ao abrir, ao mudar o turno, ao trocar uma passiva/equipamento legalmente, ao alterar capacidade, Fé, Fervor, saldos, compromissos, condições ou demais dependências. Atualização significa recalcular o que pode mudar e reutilizar corretamente os snapshots congelados, não redefinir a base de custos. Mostrar o motivo exato de impossibilidade: não implementada, ACT consumida, Silêncio, equipamento ausente, custo acima do teto, saldo livre insuficiente, etc. Separar bloqueio normativo de ausência de implementação. A ausência de handler não autoriza simular sucesso.
+7.6. Seletores de Aura, Reação, Suporte e Movimento
+Exibir permanentemente os quatro slots equipados, com habilidade de origem, Grau, Peso, efeito resumido e estado. Um por categoria. Permitir inspecionar e, quando permitido, trocar Aura, Reação e Suporte por habilidades da respectiva categoria efetivamente aprendidas. Não trocar Movimento em batalha. Não conceder uma habilidade apenas por desbloquear seu Ofício. Não atribuir consumo de ACT/MOVE ou gratuidade às trocas sem regra normativa: registrar eventual lacuna. Aplicar a Eq.12 à alteração legal de passiva, revalidar equipamentos/capacidades/INL conforme as fontes e registrar efeitos anteriores e posteriores. Movimento não reduz A_nat/A_ef por penalidade nem cobra Aions; passivas não cobram Aions por ativação, salvo exceção expressa (ex. Ultio Gemina! sem skin Campeão da Arca, Eq.12).
+
+Uma passiva conhecida mas não equipada não produz efeito, salvo regra própria. Uma habilidade equipada mas bloqueada deve mostrar o motivo. A interface de inspeção não altera o estado.
+7.7. Preparação de personagens para testar Ofícios
+No editor do Sandbox, permitir selecionar a unidade, desbloquear Ofícios e definir habilidades aprendidas e slots via preparação canônica ou fixtures DEBUG explícitas. Exibir a diferença entre desbloqueado, aprendido, equipado, disponível e implementado. Permitir montar uma unidade com repertório de pelo menos dois Ofícios, mesmo que sua skin seja de outro, e testar cada ação já implementada. Não desbloquear todo o catálogo automaticamente em personagens canônicos. Não contaminar a campanha. A expansão das habilidades continua incremental; as ainda não implementadas devem ser identificáveis e bloqueadas, sem efeitos genéricos fictícios.
+8. COMANDO ESPERAR
+O comando Esperar deve encerrar o turno conforme a regra normativa.
+
+Antes da confirmação, exibir:
+- Unidade ativa;
+- Se já se moveu;
+- Se já agiu;
+- Comandos ainda disponíveis;
+- CT atual;
+- Ajuste de CT previsto conforme regra vigente;
+- Orientação final selecionada;
+- Efeitos elegíveis de fim de turno.
+Não importar automaticamente regras antigas de Final Fantasy Tactics.
+
+Se a regra exata de retenção ou ajuste de CT estiver ausente da documentação vigente, registrar a pendência autoral.
+8.1. Seleção obrigatória de orientação final
+Depois de concluir MOVE e ACT, ou ao optar por Esperar, entrar automaticamente no estado SelectingFacing (quando o encontro permanece ativo e a unidade pode escolher orientação). Não solicitar orientação final entre ACT e MOVE quando o jogador ainda deseja utilizar a permissão restante.
+
+Exibir um seletor de direções ao redor da unidade, com setas claras e indicação da orientação atual. Preservar o padrão de oito direções do projeto na apresentação, utilizando apenas as orientações lógicas admitidas pelas regras vigentes e convertendo-as corretamente entre coordenadas de mundo e câmera. Rotacionar a câmera não altera a orientação lógica da unidade.
+
+Ao passar o cursor sobre uma direção, mostrar a prévia da orientação. Ao selecionar e confirmar, gravar a orientação final no Core e executar o encerramento do turno uma única vez. O jogador pode manter a orientação atual. Cancelar a seleção provisória de direção não deve reverter ações já executadas, cobrar recursos ou permitir MOVE/ACT adicionais.
+
+Processar efeitos elegíveis de fim de turno, ajuste de CT e eventos consequentes na ordem normativa. Depois, transferir automaticamente o foco à próxima unidade com turno disponível, atualizar a ficha e os comandos e destacar a nova unidade ativa. Se não houver unidade pronta, seguir a timeline até a próxima, observando o modo de execução/depuração. Se houver vitória, derrota ou impedimento de orientação, seguir a regra aplicável e registrar o motivo; não bloquear a batalha aguardando um comando impossível.
+
+A orientação final escolhida deverá ser utilizada pelas regras direcionais de combate, e não apenas pela representação visual.
+9. CANCELAMENTO DE SELEÇÃO E CANCELAMENTO DE CONJURAÇÃO
+Distinguir rigorosamente:
+
+A. Cancelar seleção de movimento.
+
+B. Cancelar seleção de ataque.
+
+C. Cancelar seleção de habilidade.
+
+D. Cancelar seleção de alvo.
+
+E. Cancelar conjuração já registrada.
+
+Os quatro primeiros casos representam navegação de interface.
+
+Não consomem Aions nem aplicam penalidade de conjuração.
+
+O quinto caso representa uma ação real do motor.
+
+Quando uma conjuração registrada for cancelada, aplicar Eq.116 e apresentar:
+- Habilidade;
+- ID da conjuração;
+- Custo bruto registrado;
+- Penalidade de 30%;
+- Saldo normal;
+- INL;
+- Débito por barra;
+- Depósito no banco;
+- Compromisso liberado.
+Não tratar a tecla ESC durante a navegação como cancelamento automático de uma conjuração existente.
+10. CONTROLES E ATALHOS
+Existem conflitos visíveis:
+
+A = Ação e Auto-Play.
+W = Esperar e Girar câmera.
+
+Eliminar sobreposições no mesmo contexto.
+
+Sugestão:
+Comando	Atalho
+Mover	M
+Ação	A
+Esperar	W
+Inspecionar ficha	F
+Cancelar seleção	ESC
+Confirmar seleção	Enter contextual
+Girar câmera à esquerda	Q
+Girar câmera à direita	E
+Alternar projeção	V
+Avançar um Clocktick	F5
+Próximo turno	F6
+Auto-Play / Pausar	F7
+Passo de IA	F8
+Exportar auditoria	Ctrl+Shift+L
+Reiniciar encontro	Ctrl+R, com confirmação
+
+
+Os atalhos são propostas de interface, não regras do jogo.
+
+Quando o foco estiver em campos de texto, menus de configuração ou pesquisa de logs, não executar atalhos de batalha inadvertidamente.
+
+Um comando bloqueado deve informar por que está bloqueado.
+11. MODOS DE EXECUÇÃO
+Disponibilizar:
+- Jogador contra IA;
+- Controle manual dos dois lados;
+- IA contra IA;
+- Execução automatizada para testes;
+- Execução pausada por Clocktick;
+- Execução pausada por turno;
+- Modo de depuração.
+Em controle manual, não utilizar IA para decidir pela unidade do jogador.
+
+Auto-Play deve possuir estado visível e botão de pausa.
+
+O comando Avançar Clocktick não deve consumir ou ignorar indevidamente um turno que aguarda decisão humana.
+
+A execução headless e a interface gráfica devem utilizar os mesmos comandos do motor.
+12. ORDEM DE TURNOS
+Reestruturar o painel lateral.
+
+Mostrar:
+- Unidade;
+- Equipe;
+- HP;
+- Aions normais;
+- INL;
+- CT;
+- Speed;
+- Condições;
+- Turno ativo;
+- Previsão do próximo turno;
+- Conjurações pendentes.
+Separar a fila efetivamente elegível de uma mera lista de participantes.
+
+Moribundos e unidades inelegíveis não podem aparecer como próximos combatentes aptos a agir.
+
+A ordem prevista deve ser apresentada como previsão, sujeita a mudanças de Speed, CT e condições.
+
+Não limitar artificialmente o CT interno a 100 se a regra vigente admitir excedente.
+
+Exibir, por exemplo:
+
+CT = 108.
+Limiar = 100.
+
+Registrar como o excedente será tratado conforme a regra normativa.
+13. FICHA RÁPIDA DA UNIDADE
+Ao selecionar uma unidade, mostrar imediatamente:
+- Nome;
+- Ofício;
+- Skin;
+- Raça-base;
+- Fisiologia;
+- Elemento inato;
+- LVL;
+- HP atual/máximo;
+- Aions normais atuais/A_ef;
+- A_nat;
+- INL atual/máximo;
+- Aions comprometidos;
+- Saldo livre;
+- CT;
+- PA;
+- MA;
+- Move;
+- Jump;
+- Speed;
+- DEF;
+- Ímpeto;
+- Fé;
+- Fervor;
+- TA;
+- Condições;
+- Equipamentos.
+Consultar Menu - SD Batalha da planilha V109.
+
+A interface não deve recalcular esses atributos independentemente do Core.
+
+Permitir expandir qualquer atributo para consultar todos os modificadores que produziram seu valor efetivo.
+13.1. Contrato obrigatório de campos do Menu - SD Batalha
+A aba Menu - SD Batalha é um dicionário de interface, não uma referência opcional. Implementar um painel de consulta detalhada com todos os IDs BD existentes nas linhas 10–85, preservando os dados, fontes, semântica e momentos de atualização. Separar dados permanentes, estado atual, valores previstos por alvo e snapshots de execução. Nenhum valor deve ser lido de um mockup. Organizar em blocos:
+Bloco	IDs normativos / conteúdo
+Identidade	BD-001–008: nome, Ofício/skin, LVL, Fama, raça, domínio, fisiologia, inato. Mostrar raça-base e identidade permanente/exibida separadamente quando aplicável; domínio até 9 conforme Eq.123 e Níveis de Ofício.
+Vida e Aions	BD-009–021: HP máximo/atual, A_nat, penalidade percentual individual/total, A_ef, concentração natural, distribuição/fisiologia e saldo normal, regeneração Naga. Exibir todos os campos reais desse intervalo.
+Tempo	BD-022–024: CT, avanço efetivo por Clocktick, recitação em turnos próprios e estágios restantes.
+Atributos e proteção	BD-025–048: PA/MA base e efetivos, AT físico/mágico, Speed, Move, Jump, Tríade, Defesa em pontos, resistências naturais, mitigações de armadura, composição de proteção, evasões, WP R/L, precisão de longo alcance, TA/S/L/fila, chance de Reação, condições/modificadores.
+Equipamentos e habilidades	BD-049–055: mãos R/L, cabeça, corpo, acessórios, estado funcional; Aura, Reação, Suporte, Movimento, Ofícios e Herança.
+Contadores do encontro	BD-056–063: KillStreak, último marcador, EXP/PO ganhos no encontro, condições/duração, ações bloqueadas, chance de concentração, regeneração fisiológica. Separar EXP dentro do LVL e PO por Ofício de ganhos no encontro.
+INL e conjuração	BD-064 e BD-066–073: INL_max, INL atual, L, B, N, G_A, custo bruto, elegibilidade, posição na fila. Acrescentar P e saldo livre da Eq.115. Não criar BD-065 ausente na aba.
+
+
+Exibir também Ficha linhas 2–82 e 223–225 pertinentes à unidade, inclusive IDs, WP, abates, First Bloods, Triple Kills, aljava/munição quando aplicáveis. Para os campos de imagem, registrar IDs/caminhos dos assets quando existentes, não conteúdo binário. Para cálculos dependentes de evento, exibir condição de cálculo e último valor/contexto, não valor fictício. Marcar não aplicável, não implementado ou pendente de especificação como estados distintos.
+
+Resolver inconsistências de redação legadas pela fonte vigente: BD-006 não limita domínio a 5 (Eq.123); BD-041 tem texto anterior contrário à evasão de escudo cadastrada da Eq.37/48/105; BD-049 menciona um acessório, enquanto EQP-09 permite dois; BD-044 percentuais WP R/L permanece sem significado homologado. Não inventar fórmulas para preencher campos visuais. Documentar conflitos e fontes escolhidas; não aplicar C-EV mágica à Eq.37.
+
+Atualizar automaticamente cada grupo quando o motor publicar alterações pertinentes. O painel deve permanecer consultável fora do turno próprio e após o encerramento. Fornecer uma matriz ID BD → componente visual → propriedade do Core → evento de atualização → teste. Não considerar um campo entregue apenas porque aparece no log.
+14. PRÉVIA DE COMBATE
+A prévia não pode depender exclusivamente de clicar com o botão direito no defensor.
+
+Deve ser acessível naturalmente pelo comando Ação e seleção de alvo.
+
+Mostrar separadamente:
+- Previsão;
+- Execução real;
+- Comparação entre previsão e execução.
+Se ainda não existir alvo, mostrar informações úteis da unidade ativa e instruções contextualizadas.
+
+A prévia não pode executar sorteios reais, alterar RNG, HP, Aions, INL, CT ou condições.
+
+A prévia deverá ser atualizada durante o hover e usar o mesmo resolvedor de geometria, elegibilidade e cálculo utilizado na execução. Não consumir MOVE/ACT. Ao confirmar, o motor revalida os dados; se o estado tiver mudado, indicar diferenças. A prévia e a confirmação devem exibir separadamente alcance de seleção e área de efeito, sem confundir os conjuntos.
+15. ENCERRAMENTO DA BATALHA
+Problema confirmado: FinishedVictoryTeam1 no relatório enquanto a interface solicita avançar Clocktick.
+
+Quando o motor confirmar vitória ou derrota:
+- Publicar BATTLE_FINISHED;
+- Registrar o motivo normativo;
+- Parar Auto-Play;
+- Invalidar a unidade ativa;
+- Encerrar seleções pendentes;
+- Desabilitar ações de combate;
+- Impedir avanço indevido de Clockticks;
+- Resolver eventos pendentes conforme regras homologadas;
+- Apresentar o resultado;
+- Preservar acesso às fichas;
+- Preservar acesso aos logs;
+- Disponibilizar exportação integral;
+- Disponibilizar reinício;
+- Disponibilizar reprodução da batalha.
+Não aplicar custos ou efeitos adicionais às conjurações pendentes no encerramento sem autorização normativa.
+
+Registrar separadamente o destino de cada conjuração e compromisso encerrado.
+16. MORIBUNDO NÃO É MORTE DEFINITIVA
+O rodapé atualmente afirma:
+
+Unidade com HP 0 é eliminada.
+
+Essa mensagem é incompatível com as exceções e estados da V109.
+
+Consultar Eq.55, 73, 84–86, 92–93, 95 e COND-42.
+
+Distinguir:
+- Vivo;
+- HP zero com sobrevivência especial;
+- Moribundo;
+- Retorno agendado;
+- Ressuscitado;
+- Morto definitivamente.
+Verificar passivas e exceções antes de confirmar Moribundo.
+
+Não usar exclusivamente HP > 0 como representação universal do estado de vida.
+
+Não apresentar KO como morte permanente.
+17. RECITAÇÃO E CONJURAÇÃO
+A interface apresenta Ignis Orbis — 2 Ticks.
+
+Verificar se isso é apenas uma nomenclatura incorreta ou um erro da implementação temporal.
+
+A Equação 6 determina:
+
+T = clamp(arred((Peso+1)×100/(100+Fé_ef)) − maior_redutor_elegível, 1, 10).
+
+A ativação ocupa o primeiro turno próprio.
+
+A execução ocorre no Tº turno próprio.
+
+Não reduzir automaticamente uma conjuração em um turno a cada Clocktick global.
+
+Exibir:
+- Habilidade;
+- Conjurador;
+- Alvo ou área registrada;
+- Turnos próprios necessários;
+- Turnos próprios concluídos;
+- Turnos próprios restantes;
+- Custo registrado;
+- Compromisso;
+- Estado da conjuração;
+- Próximo momento elegível.
+Condições com duração em Clockticks devem continuar utilizando Clockticks.
+
+Não confundir ambos os relógios.
+PARTE II — TELEMETRIA INTEGRAL
+18. REJEIÇÃO DO RELATÓRIO ATUAL
+O relatório fornecido possui somente 50 registros, iniciando em T+22.
+
+Investigar:
+- TakeLast(50);
+- Skip;
+- Take;
+- Buffers circulares;
+- Limites de ObservableCollection;
+- Limites de ListBox ou TextBox;
+- Remoção de eventos antigos;
+- Exportação baseada no painel visual;
+- Filtros ativos;
+- Limites de memória;
+- Falhas de flush;
+- Sobrescrita de arquivos.
+A existência dessas causas ainda precisa ser comprovada no código.
+
+Não limitar o arquivo oficial aos últimos eventos exibidos na interface.
+
+A interface pode utilizar paginação ou mostrar apenas os registros recentes.
+
+O armazenamento oficial não pode perder eventos por esse motivo.
+19. ARMAZENAMENTO PRIMÁRIO
+Implementar gravação incremental em:
+
+BattleLogs/<EncounterId>/events.jsonl
+
+O registro deve começar antes da inicialização da batalha.
+
+Cada evento deve possuir:
+- EventId;
+- Número sequencial;
+- ParentEventId;
+- RootCommandId;
+- CorrelationId;
+- SpanId;
+- ParentSpanId;
+- EncounterId;
+- SessionId;
+- Clocktick;
+- Rodada;
+- Turno próprio;
+- Fase;
+- Ordem dentro da fase;
+- Categoria;
+- Contexto;
+- Unidade emissora;
+- Unidade afetada;
+- Equipe;
+- Habilidade;
+- Condição;
+- Item;
+- Conjuração;
+- Namespace;
+- Classe;
+- Método;
+- Assinatura;
+- Arquivo;
+- Linha de código correspondente à revisão;
+- Equação;
+- Fonte normativa;
+- Parâmetros;
+- Resultado;
+- Estado anterior;
+- Estado posterior;
+- Alteração efetiva.
+Registrar eventos de rejeição, falha e ausência de alteração.
+
+Não registrar apenas eventos bem-sucedidos.
+20. RASTREAMENTO DAS FUNÇÕES REAIS
+Instrumentar cada método de produção relevante.
+
+Registrar:
+
+METHOD_ENTER.
+METHOD_RETURN.
+METHOD_EXCEPTION.
+
+Incluir:
+- Argumentos reais;
+- Variáveis de cálculo;
+- Validações;
+- Ramos condicionais;
+- Modificadores;
+- Métodos filhos;
+- Retorno;
+- Alterações de estado;
+- Exceções.
+Não utilizar somente uma mensagem genérica como PHYSICAL_ATTACK_EXECUTED.
+
+Não reconstruir artificialmente os cálculos depois da execução.
+
+Não inventar chamadas de métodos que não aconteceram.
+
+Registrar a árvore de chamadas realmente executada.
+21. INICIALIZAÇÃO COMPLETA DA BATALHA
+Antes do primeiro Clocktick, registrar:
+- Seed;
+- Revisão do código;
+- Hash da planilha;
+- Arena;
+- Dimensões;
+- Superfícies;
+- Alturas;
+- Obstáculos;
+- Participantes;
+- Equipamentos;
+- Atributos RAW;
+- Histórico de progressão;
+- Modificadores raciais;
+- Modificadores de Ofício;
+- Modificadores de skin;
+- Tríade;
+- Passivas;
+- Atributos naturais;
+- Atributos efetivos;
+- Condições iniciais;
+- Posições;
+- Orientações;
+- Estado inicial do RNG.
+Distinguir valores canônicos de valores definidos manualmente pelo modo DEBUG.
+21.1. Cabeçalho de auditoria: fichas completas antes do histórico de combate
+O relatório legível battle.log.txt deve começar com metadados e, imediatamente a seguir, um bloco COMPLETO para cada personagem, um a um, em sequência estável (equipe e ID permanente). Não imprimir somente a ficha final nem intercalar as fichas iniciais com os eventos de batalha. A ordem de impressão não altera a prioridade da fila atmosférica. Os dados devem vir de snapshots reais e imutáveis capturados na preparação e depois do rateio inicial, antes do primeiro Clocktick. Exibir ambos os saldos, identificando explicitamente os momentos PRE_RATEIO e POS_RATEIO_PRE_TICK1; não reconstituir retrospectivamente a ficha inicial a partir da ficha final.
+
+Para CADA unidade, imprimir:
+- Identificação: ID, nome, equipe, controle humano/IA, raça-base, identidade exibida, fisiologia, elemento inato, LVL, EXP no nível/requisito, Fama/FP, contadores permanentes e do encontro, skin e domínio.
+- Histórico de formação: atributos natais, sorte, RAW acumulado, histórico de Ofícios por nível, valores-base/naturais/efetivos de todos os atributos, modificadores individuais (raça, skin, equipamentos, condições, habilidades), equações, funções, entradas, etapas e resultados; distinguir valores de fixture DEBUG.
+- Recursos: HP atual/máximo, A_nat, A_ef, A normal pré e pós rateio, INL/max, penalidade de cada passiva e total, P, saldo livre, TA por item e total, S/L, elegibilidade, posição na fila, crédito inicial, G_A indicativo com contexto, regenerações, acumuladores fracionários.
+- Combate: PA/MA, AT físico/mágico, WP R/L, Move, Jump, Speed, CT, DEF base/efetiva, Ímpeto, Fé, Fervor, W/C/S/A-EV, S-MEV/A-MEV, resistências naturais, mitigações, imunidades, chance de Reação e de concentração contextual, posição e orientação.
+- Equipamentos e inventário: ID de cada item em cada slot, valores, material, condição funcional, requisitos, munição e quantidades; itens carregados separados dos equipados.
+- Ofícios e repertório: IDs, Grau, domínio, PO por Ofício, habilidades aprendidas e não aprendidas identificáveis, favoritos, habilidades ativas conhecidas com cotação inicial de custo/tempo, disponibilidade e motivo de bloqueio. Não confundir habilidade aprendida com equipada.
+- Slots: Movimento, Reação, Aura e Suporte, nome e ID, Ofício de origem, Grau/Peso, regra, gatilho, alvos/escopo, modificadores, penalidade de reserva, chance quando aplicável, estado ativo/inativo e motivo, efeitos iniciais de fato aplicados.
+- Condições, compromissos, invocações e efeitos persistentes iniciais, com fonte e temporizadores; campos BD e Ficha da seção 13.1. Para dados não disponíveis, escrever motivo em vez de fabricar zero.
+Depois da última ficha, apresentar a concentração, fila e rateio detalhados (seções 22–23), conciliação, estado inicial consolidado e marcador BATTLE_EVENTS_BEGIN. Somente então listar cronologicamente os eventos de combate até o resultado ou ponto de exportação. Ao final, imprimir fichas finais separadas e alterações acumuladas. Este formato textual não altera a ordem cronológica real da fonte events.jsonl: ela começa antes da inicialização, registra todos os cálculos e eventos de preparação na ordem em que ocorreram, e referencia os snapshots que alimentam o cabeçalho. Não atrasar ou falsificar eventos para agrupar as fichas.
+
+Exportar initial_unit_sheets.json e initial_unit_sheets.txt; incluir estados pré/pós rateio e IDs dos eventos que justificam cada dado calculado. O cabeçalho deve aparecer também em toda exportação parcial realizada durante uma batalha, identificando explicitamente o ponto de corte. Registrar novas unidades criadas durante a batalha quando aparecem, sem reescrever o cabeçalho inicial.
+22. CONCENTRAÇÃO NATURAL DO CENÁRIO
+Instrumentar Eq.117.
+
+Para cada quadrado:
+- Coordenadas;
+- Superfície;
+- Elegibilidade;
+- Fator G;
+- Contribuição;
+- Exclusão, se aplicável.
+Registrar:
+
+ΣG.
+5,625 × ΣG.
+Resultado antes do piso.
+Resultado após o piso.
+Concentração N.
+
+Não somar camadas gráficas como superfícies adicionais.
+
+Não aplicar piso de 80 ou teto de 650.
+23. RATEIO INICIAL DE AIONS
+Registrar integralmente Eq.12, 118 e 119.
+
+Para CADA unidade:
+Identificação e capacidade
+- ID;
+- Nome;
+- Equipe;
+- Fisiologia;
+- A_nat;
+- Passivas equipadas;
+- Grau e Peso de cada passiva;
+- Penalidade individual;
+- Penalidade acumulada;
+- Limite da penalidade;
+- A_ef;
+- INL_max.
+Inicialização fisiológica
+- Inalador: A inicial zero;
+- Desconexo: 70% de A_ef, com piso;
+- Exalador: 100% de A_ef;
+- INL inicial conforme norma.
+Potencial e prioridade
+Registrar:
+- Fervor efetivo;
+- Speed efetiva;
+- TA de cada equipamento;
+- TA total decimal;
+- S antes de qualquer arredondamento;
+- LVL;
+- A_ef/Speed;
+- ID permanente;
+- Critérios de desempate;
+- Posição na fila;
+- Modificador Etéreo;
+- L bruto;
+- L após piso.
+Distribuição
+Registrar:
+
+N antes.
+A antes.
+A_ef.
+Espaço disponível.
+L.
+Crédito efetivo = min(floor(N restante), floor(espaço), L).
+A depois.
+N depois.
+Motivo do limitador.
+
+Registrar também unidades excluídas e unidades com crédito zero.
+
+Ao final:
+
+N inicial = total distribuído em Aions normais + excedente transferido ao banco.
+
+Registrar transferência única para B.
+
+Não reinicializar o rateio ao avançar novamente a batalha.
+24. TELEMETRIA DE CADA CLOCKTICK
+Para todos os Clockticks, emitir:
+
+CLOCKTICK_BEGIN.
+CLOCKTICK_PHASE.
+CLOCKTICK_UNIT_STATE.
+CLOCKTICK_END.
+
+O início e fim precisam conter estado global, não mensagens vazias.
+
+Registrar a ordem efetiva dos eventos conforme Eq.93 e Eq.121.
+
+Para CADA unidade, inclusive as inelegíveis:
+- ID e nome;
+- Equipe;
+- Estado de vida;
+- HP antes/depois;
+- Aions normais antes/depois;
+- INL antes/depois;
+- CT antes/depois;
+- Speed;
+- Modificadores de Speed;
+- Incremento de CT;
+- Condições ativas;
+- Duração anterior e posterior;
+- Pulsos;
+- Expirações;
+- Conjurações pendentes;
+- Eventos programados;
+- Elegibilidade para turno.
+Uma unidade sem alteração também precisa possuir registro e motivo.
+25. CAPTAÇÃO DE INL POR UNIDADE
+O evento atual apresenta apenas B, I, L e Espaço.
+
+Isso é insuficiente.
+
+Implementar para cada unidade, a cada Clocktick:
+- Clocktick;
+- ID;
+- Nome;
+- Equipe;
+- Fisiologia;
+- Estado de vida;
+- Condições impeditivas;
+- Resultado de cada validação;
+- Fervor efetivo e seus modificadores;
+- Speed efetiva e seus modificadores;
+- TA individual dos equipamentos;
+- TA decimal total;
+- S;
+- LVL;
+- A_ef/Speed;
+- Ordem na fila;
+- Critério de desempate;
+- Etéreo;
+- L;
+- Aions normais atuais;
+- INL anterior;
+- INL máximo;
+- Espaço disponível;
+- Banco anterior;
+- Banco inteiro utilizável;
+- Crédito potencial;
+- Crédito efetivo;
+- Motivo do limitador;
+- INL posterior;
+- Banco posterior;
+- Fração preservada.
+Registrar as funções reais responsáveis por cada etapa.
+
+Para a captação normal:
+
+S = max(0,Fervor_ef) × max(0,Speed_ef) × (1+TA).
+
+L = floor(S/20 × m).
+
+Crédito = min(floor(B), L, floor(max(0,INL_max−I))).
+
+A atualização de INL não altera automaticamente os Aions normais.
+
+Exaladores, Moribundos e demais unidades inelegíveis devem possuir crédito zero com justificativa.
+
+Investigar a presença de cinco registros de captação por Clocktick na batalha finalizada em T+28.
+
+Confirmar quais unidades participaram efetivamente.
+
+Não presumir que todas estavam vivas.
+26. CONCILIAÇÃO ATMOSFÉRICA
+Criar ledger transacional para todos os movimentos de Aions.
+
+Registrar:
+- Rateio inicial;
+- Excedente inicial;
+- Consumo de Aions normais;
+- Consumo de INL;
+- Retorno fisiológico;
+- Cancelamento;
+- Interrupção;
+- Captação;
+- Regeneração racial;
+- Recuperação por item;
+- Drenagem;
+- Perda;
+- Descarte por redução de capacidade;
+- Criação especial;
+- Ajustes de depuração.
+Cada transação deve possuir origem, destino, valor, motivo e equação.
+
+Preservar frações internas.
+
+A conciliação do banco deve satisfazer:
+
+B_final = B_inicial + depósitos autorizados − captações − demais saídas autorizadas.
+
+Não impor conservação artificial ao sistema inteiro, pois existem fontes, descartes e ganhos especiais autorizados.
+
+Essas exceções precisam estar individualmente rastreadas.
+27. CONJURAÇÕES E COMPROMISSOS
+Registrar cada conjuração por ID único.
+Na declaração
+- Habilidade;
+- Grau;
+- Peso;
+- Fé;
+- Fervor;
+- A_nat;
+- A_ef;
+- Custo-base;
+- Modificadores;
+- Arredondamentos;
+- Custo bruto registrado;
+- Aions normais;
+- INL;
+- Compromissos existentes;
+- Saldo livre;
+- Resultado da validação.
+Eq.115:
+
+Declarar se A + I − P ≥ C.
+
+Não debitar recursos antecipadamente.
+Durante a recitação
+Registrar:
+- Clocktick;
+- Turno próprio;
+- Progresso anterior;
+- Progresso posterior;
+- Condições impeditivas;
+- Interrupções;
+- Próxima etapa.
+Na execução
+Registrar:
+- Custo aplicável;
+- Saldo pré-pagamento;
+- Snapshot G_A;
+- G_F;
+- Débito INL;
+- Débito Aions normais;
+- Compromisso liberado;
+- Depósito fisiológico;
+- Efeito executado.
+No cancelamento
+Registrar Eq.116:
+
+D = min(A+I, 0,30×C_bruto).
+
+dA = min(A,D).
+
+dI = D−dA.
+
+B recebe D integralmente.
+
+Identificar exatamente a conjuração cancelada.
+28. LOG DE ATAQUES FÍSICOS
+O último ataque apresentado registrou dano líquido 230 e HP do defensor 93→0.
+
+Esse registro não permite auditoria.
+
+Todo ataque físico deve registrar:
+Identificação
+- Atacante;
+- Defensor;
+- Arma utilizada;
+- Mão utilizada;
+- Família da arma;
+- WP;
+- PA;
+- Distância;
+- Direção;
+- Altura;
+- Elementos;
+- Condições;
+- Habilidades equipadas.
+Validação
+- Turno;
+- Alcance;
+- Arma;
+- Munição;
+- Condições;
+- Elegibilidade do alvo.
+Acerto e evasão
+- Chance inicial;
+- Modificadores ofensivos;
+- Cegueira;
+- Direção;
+- W-EV;
+- C-EV;
+- S-EV;
+- A-EV;
+- Bônus ordinários;
+- Bônus excepcionais;
+- Limites;
+- Probabilidades condicionais;
+- Ordem das rolagens;
+- Resultados;
+- Motivos das etapas ignoradas.
+Consultar Eq.43, 48, 98 e 105.
+Crítico
+- Elegibilidade;
+- Ímpeto efetivo;
+- Chance;
+- Sorteio;
+- Multiplicador;
+- Dano-base anterior;
+- Dano-base posterior.
+Mitigação e dano
+Registrar todas as etapas da Eq.53:
+
+D_bruto.
+DEF.
+D1.
+R_nat.
+D2.
+M_arm.
+D3.
+M_hab.
+D4.
+M_total.
+D_liq.
+
+Para cada mitigação, informar sua origem:
+- Raça;
+- Equipamento;
+- Condição;
+- Habilidade;
+- Passiva;
+- Outro modificador autorizado.
+Registrar quais modificadores foram avaliados e rejeitados.
+Alteração de estado
+- HP anterior;
+- Dano líquido calculado;
+- Redirecionamentos;
+- HP efetivamente perdido;
+- Dano excedente;
+- HP posterior;
+- Alterações de Aions;
+- Testes de concentração;
+- Reações;
+- Sobrevivência;
+- Moribundo;
+- Morte;
+- Vitória ou derrota.
+No exemplo registrado:
+
+Dano calculado = 230.
+HP anterior = 93.
+HP perdido = 93.
+Excedente = 137.
+HP posterior = 0.
+
+Não apresentar 230 como HP efetivamente perdido.
+29. LOG DE MAGIAS E MATRIZ ELEMENTAL
+Registrar:
+- MA efetivo;
+- Q;
+- Fervor;
+- G_F;
+- A_ef;
+- Aions pré-pagamento;
+- INL pré-pagamento;
+- G_A;
+- Dano bruto;
+- Elemento inato;
+- Elemento adicional;
+- Elemento do alvo;
+- Células consultadas na Matriz 18×18;
+- Multiplicadores individuais;
+- Composição final;
+- Ressonância;
+- Imunidades;
+- Resistência mágica;
+- Evasão mágica;
+- Mitigações;
+- Aplicação de condições;
+- Resultado por alvo.
+Se dois elementos forem distintos e elegíveis, demonstrar sua composição conforme Eq.3.
+
+Se a fonte possuir elemento único ou exceção, registrar a justificativa.
+
+Não registrar somente o multiplicador final.
+30. LOG DOS MODIFICADORES
+Cada modificador avaliado deve informar:
+- ID;
+- Tipo;
+- Fonte;
+- Unidade emissora;
+- Unidade beneficiada;
+- Atributo afetado;
+- Valor anterior;
+- Valor do modificador;
+- Operação;
+- Prioridade;
+- Duração;
+- Elegibilidade;
+- Valor posterior;
+- Motivo de aplicação ou rejeição.
+Distinguir:
+- Soma absoluta;
+- Soma percentual;
+- Pontos percentuais;
+- Multiplicação;
+- Substituição;
+- Limite;
+- Imunidade;
+- Redirecionamento;
+- Arredondamento.
+Não representar todas as alterações como uma porcentagem genérica.
+31. LOG DOS SORTEIOS
+O registro atual informa apenas:
+
+RNG_ROLL_INT: NATURAL_RNG (SUCCESS).
+
+Substituir por registros completos.
+
+Para cada sorteio:
+- ID;
+- Método responsável;
+- Ação;
+- Unidade;
+- Alvo;
+- Seed e referência ao estado RNG;
+- Índice da rolagem;
+- Intervalo utilizado;
+- Probabilidade;
+- Valor sorteado;
+- Comparação realizada;
+- Resultado;
+- Consequência.
+Não realizar sorteios adicionais apenas para gerar logs.
+
+A prévia não pode consumir o RNG de produção.
+32. LOG DE TURNOS
+Registrar obrigatoriamente:
+
+UNIT_TURN_STARTED.
+UNIT_COMMAND_DECLARED.
+UNIT_COMMAND_ACCEPTED ou REJECTED.
+UNIT_COMMAND_RESOLVED.
+UNIT_TURN_END_REQUESTED.
+UNIT_TURN_ENDED.
+CT_ADJUSTED.
+
+Registrar a origem de cada encerramento de turno.
+
+Na batalha analisada:
+
+T+25: Darin inicia turno.
+T+25: Darin move.
+T+26: começa novo Clocktick.
+
+Investigar por que a sequência não contém UNIT_TURN_ENDED.
+
+Confirmar se houve encerramento automático indevido ou simplesmente ausência de instrumentação.
+
+Não permitir que o turno desapareça silenciosamente.
+32.1. Telemetria adicional de ações, mira e orientação
+Registrar cada mudança lógica de seleção, não cada frame de renderização. Eventos sugeridos:
+- TURN_PERMISSIONS_INITIALIZED / TURN_PERMISSION_CONSUMED / TURN_PERMISSION_REJECTED: TurnId, unidade, tipo MOVE ou ACT, permissões antes/depois, comando, resultado, exceção normativa e método real responsável;
+- TARGET_HOVER_CHANGED / TARGET_PREVIEW_CALCULATED: habilidade, origem, alvo sob cursor, tipo de alvo, alcance, geometria, raio/dimensões, coordenadas de cada quadrado no alcance e na área de efeito, unidades elegíveis/excluídas, motivo de exclusão e função utilizada;
+- TARGET_SELECTED / TARGET_CONFIRMATION_REQUESTED / TARGET_CONFIRMED / TARGET_CANCELLED: alvo e área congelada, revisão do estado, parâmetros, confirmação ou rejeição, compromisso quando aplicável;
+- ACTION_AREA_RESOLVED: área prevista, área efetiva, unidades realmente afetadas, efeitos por alvo e justificativa das diferenças;
+- FACING_SELECTION_STARTED / FACING_PREVIEW_CHANGED / FACING_CONFIRMED: orientação anterior, proposta e final, coordenadas lógicas, função chamada e alteração aplicada;
+- TURN_END_REQUESTED / UNIT_TURN_ENDED / ACTIVE_UNIT_CHANGED: motivo (ambas as permissões utilizadas, Esperar, impedimento normativo, encontro encerrado etc.), permissões finais, orientação, CT antes/depois, unidade seguinte e ordem da timeline.
+Relacionar os eventos por TurnId, RootCommandId, EventId e, quando aplicável, CastId. Distinguir contexto PREVIEW/UI de EXECUTION: navegação e hover não são comandos de combate nem devem ser reproduzidos como ações que alteram o motor. Registrar as mudanças de mira relevantes em modo auditoria sem repetir entradas idênticas a cada frame. Preservar integralmente os eventos de execução, validação e transição de turno. Incluir os resultados nos arquivos de telemetria já exigidos (turns.csv, ui_state_transitions.csv, formula_trace.csv e commands.jsonl, conforme o contexto).
+33. LOG DE CONDIÇÕES E EVENTOS CONSEQUENTES
+Registrar:
+- Condição avaliada;
+- ID normativo;
+- Fonte;
+- Chance;
+- Sorteio;
+- Imunidade;
+- Aplicação;
+- Intensidade;
+- Duração;
+- Relógio;
+- Próximo pulso;
+- Acumulação;
+- Reaplicação;
+- Suspensão;
+- Expiração;
+- Remoção.
+Registrar eventos consequentes com causalidade.
+
+Exemplo:
+
+Ataque → dano efetivo → teste de concentração → interrupção → penalidade → depósito no banco.
+
+Cada evento filho precisa apontar para o evento que o originou.
+
+Não contabilizar a mesma alteração duas vezes.
+33.1. Telemetria de todas as habilidades equipadas e seus gatilhos
+Não registrar somente encantamentos manuais ou habilidades que dispararam com sucesso. O motor deve tornar auditáveis todas as avaliações REAIS de Movimento, Aura, Suporte e Reação, inclusive as que não resultaram em efeito. Na preparação, registrar a definição e a composição inicial de cada slot. A cada evento relevante (entrada em quadrado, declaração de ataque, acerto, dano efetivo, mudança de condição, crédito INL, início/fim de turno, rodada, etc.), registrar quais habilidades equipadas foram consideradas, se o evento satisfaz seus gatilhos e por quê. Não inventar avaliação ou sorteio a cada Clocktick para uma habilidade que só possui gatilho de ataque. Se houver ausência de avaliação quando ela deveria ocorrer, o verificador deve sinalizar a falha.
+
+Para cada avaliação, registrar identificador da avaliação, evento pai e comando raiz, Clocktick/fase/turno, dono da habilidade, ID e nome, Ofício/Grau/Peso/slot, função real com argumentos/retorno, referência da fonte (coluna H/I/K/L/M e equação quando pertinente), gatilho esperado e evento recebido, condições/arma/skin/alcance, estados anterior/posterior, candidatos a alvo e motivo de inclusão/exclusão, geometria e coordenadas quando aplicável, valores de entrada, fórmulas, modificadores (tipo, fonte, operação, ordem, resultado), chance aplicável, sorteio real ou razão de não sortear, resultado e alteração efetiva. Registrar custo de ativação e penalidade de reserva separadamente. Diferenciar avaliou, não elegível, elegível sem sorteio, falhou no sorteio, enfileirou, executou, cancelou antes da execução e não implementada. Usar N/A acompanhado de justificativa para habilidades contínuas sem sorteio ou sem alvo explícito. Não usar chance 100% como fallback.
+
+Movimento: registrar bônus contínuos de Move/Jump e seus operandos; gatilhos por quadrado efetivamente percorrido, deslocamento voluntário/forçado/teleporte, terreno e efeitos sobre a unidade ou alvos próprios. Não confundir slot Movimento com comando MOVE.
+
+Aura: registrar portador, alcance e geometria específicos, unidades avaliadas, entradas/saídas da área quando pertinentes, filtros de equipe, fonte de pulso, intensidade, duração, alvos e resultados. Não presumir que toda Aura é periódica, adjacente ou de ativação manual.
+
+Suporte: registrar cada contribuição efetiva na composição de atributos, permissões, custos, resistências e demais cálculos, inclusive quando reprovada por pré-requisito. Não somar o mesmo modificador duas vezes. Efeitos contínuos devem ser registrados quando compostos, aplicados, alterados ou retirados; não criar reativações artificiais por abrir ficha.
+
+Reação: registrar gatilho específico (declaração, acerto, dano, evasão ou outro definido), chance própria ou padrão elegível, todos os modificadores, RNG, alvo e resultado. Não presumir que toda Reação exige perda positiva de HP. Respeitar proteções preventivas e exceções de prioridade (Eq.48, 56 e regras particulares).
+
+Fila de ativações consequentes (Eq.49/56): avaliar simultaneamente os gatilhos elegíveis no momento correto, preservar snapshot das avaliações/sorteios, atacante antes do defensor; por lado, Movimento → Aura → Suporte → Reação salvo prioridade própria. Registrar fila criada, posição, regra de prioridade, revalidação antes de cada execução, motivo de cancelamento e resolução. Não refazer sorteios na revalidação. Preservar exceção póstuma Ultio Postuma! e as prioridades preventivas/declarativas homologadas. Reações e efeitos consequentes não consomem MOVE/ACT adicional por regra genérica.
+33.2. Rastreamento do menu Ofícios e cotações
+Registrar MENU_OPENED, JOB_FOLDER_OPENED, SKILL_QUOTED, SKILL_QUOTE_UPDATED, SKILL_BLOCKED, TARGET_PREVIEWED, TARGET_CONFIRMED e MENU_CLOSED (nomes sugeridos). Cada cotação de habilidade listada deve ter unidade, ID de Ofício e habilidade, Grau/Peso, parâmetros congelados e atuais, funções, equações e etapas de custo/tempo, saldo livre, restrições, status de implementação e resultado. Registrar mesmo as cotações bloqueadas, sem executar efeitos ou consumir RNG. Correlacionar cotação, declaração, execução e eventuais diferenças. Distinguir PREVIEW de EXECUTION e DEBUG. Registrar consultas de alvo/área no fluxo da REV2, sem alterar o estado nem repetir sorteios. Não criar eventos artificiais de resolução apenas porque o menu abriu.
+
+Exportar skill_quotes.csv, passive_evaluations.csv e passive_trigger_queue.csv derivados do log primário, com IDs de correlação, valores, gatilhos e alvos; permitir consultar pelo slot, unidade, habilidade, Ofício e evento pai.
+PARTE III — INTERFACE DE AUDITORIA E EXPORTAÇÃO
+34. REORGANIZAÇÃO DOS PAINÉIS
+Substituir o grande painel vazio por uma interface organizada e redimensionável.
+
+Painéis:
+- Controle da batalha;
+- Ficha da unidade;
+- Composição de atributos;
+- Prévia de ação;
+- Aions e INL;
+- Timeline;
+- Conjurações;
+- Equipamentos;
+- Condições;
+- Telemetria;
+- Auditoria.
+Não cortar abas importantes.
+
+Permitir ajustar a largura dos painéis.
+35. INSPETOR DE EVENTOS
+Cada evento deverá ser expansível.
+
+Hierarquia:
+
+Encontro → Clocktick → fase → turno → comando → função → equação → modificadores → resultado.
+
+Filtros:
+- Unidade;
+- Equipe;
+- Clocktick;
+- Habilidade;
+- Condição;
+- Equação;
+- Função;
+- Equipamento;
+- Categoria;
+- Erro;
+- Contexto;
+- Resultado.
+Permitir copiar um evento ou uma árvore completa.
+
+Selecionar um evento de dano deve exibir todos os cálculos intermediários.
+
+Selecionar um Clocktick deve exibir todas as unidades e suas respectivas alterações.
+36. PAINEL DE ECONOMIA ATMOSFÉRICA
+Disponibilizar abas internas:
+- Concentração natural;
+- Rateio inicial;
+- Fila atual;
+- Captação por Clocktick;
+- Ledger;
+- Compromissos;
+- Histórico por unidade;
+- Conciliação.
+Permitir selecionar qualquer personagem e consultar desde o início do encontro:
+- Aions obtidos no rateio;
+- INL obtido em cada Clocktick;
+- INL total captado;
+- Aions gastos;
+- INL gasto;
+- Recuperações;
+- Perdas;
+- Depósitos;
+- Compromissos;
+- Saldos.
+Não exibir somente o estado atual.
+37. EXPORTAÇÃO OBRIGATÓRIA
+Substituir a exportação isolada de TXT por:
+
+EXPORTAR AUDITORIA COMPLETA.
+
+Gerar um ZIP por encontro.
+
+Estrutura:
+
+BattleLogs/EncounterId/
+- manifest.json
+- events.jsonl
+- battle.log.txt
+- commands.jsonl
+- method_calls.csv
+- formula_trace.csv
+- modifier_trace.csv
+- rng_trace.csv
+- state_deltas.csv
+- clockticks.csv
+- unit_clockticks.csv
+- turns.csv
+- aions_initial_distribution.csv
+- aions_tick_absorption.csv
+- aions_ledger.csv
+- conjuration_commitments.csv
+- condition_events.csv
+- skill_quotes.csv
+- passive_evaluations.csv
+- passive_trigger_queue.csv
+- initial_unit_sheets.json
+- initial_unit_sheets.txt
+- ui_state_transitions.csv
+- initial_state.json
+- final_state.json
+- replay.json
+- audit_summary.md
+- audit_summary.json
+- snapshots/
+Todos os derivados devem utilizar os eventos reais como fonte.
+
+Não gerar resultados a partir de constantes esperadas ou textos da planilha.
+38. MANIFESTO DE INTEGRIDADE
+O manifesto deve informar:
+- Primeiro evento;
+- Último evento;
+- Quantidade total de eventos;
+- Quantidade exportada;
+- Eventos ausentes;
+- Sequências interrompidas;
+- Primeiro Clocktick;
+- Último Clocktick;
+- Seed;
+- Revisão do código;
+- Hash normativo;
+- Hash dos arquivos;
+- Estado terminal;
+- Exceções;
+- Resultado do verificador independente.
+Uma batalha iniciada em T+0 e encerrada em T+28 precisa possuir evidência de sua inicialização e de todos os Clockticks efetivamente processados.
+
+Se forem exportados somente os últimos 50 eventos, marcar EXPORT_INCOMPLETE e explicar a causa.
+
+Não denominar um relatório parcial como integral.
+39. VERIFICADOR INDEPENDENTE
+Implementar ou completar BattleTraceVerifier.
+
+O verificador deve detectar:
+- Sequências ausentes;
+- Eventos duplicados;
+- Alterações de estado sem origem;
+- Banco negativo;
+- Rateio repetido;
+- Captação inválida;
+- INL acima da capacidade sem autorização;
+- Conjuração no relógio incorreto;
+- Encerramento de turno ausente;
+- CT incompatível;
+- Modificadores duplicados;
+- RNG divergente;
+- Condição expirada ainda ativa;
+- Compromisso incorreto liberado;
+- Comando executado após término;
+- Interface incompatível com estado terminal;
+- Exportação incompleta.
+Não corrigir silenciosamente os dados para obter aprovação.
+
+Apresentar a divergência.
+PARTE IV — TESTES E ACEITAÇÃO
+40. TESTES OBRIGATÓRIOS DE INTERAÇÃO
+Executar testes reais pela mesma interface ou API utilizada pelo jogador:
+1. Selecionar unidade ativa.
+2. Inspecionar outra unidade sem transferir turno.
+3. Mover e continuar utilizando comandos permitidos.
+4. Cancelar seleção sem consumir recursos.
+5. Selecionar habilidade e cancelar alvo.
+6. Declarar conjuração e confirmar compromisso.
+7. Avançar Clockticks sem reduzir indevidamente turnos próprios de recitação.
+8. Cancelar conjuração registrada e aplicar penalidade correta.
+9. Impedir ações fora do turno.
+10. Impedir movimento inválido.
+11. Impedir ataque fora de alcance.
+12. Resolver ataque com modificadores.
+13. Encerrar turno e registrar CT.
+14. Executar turno da IA.
+15. Pausar Auto-Play.
+16. Resolver vitória.
+17. Bloquear comandos após vitória.
+18. Inspecionar fichas após vitória.
+19. Exportar logs completos.
+20. Reiniciar encontro sem misturar registros anteriores.
+21. Executar MOVE → ACT e confirmar orientação; verificar um único encerramento de turno.
+22. Executar ACT → MOVE e confirmar orientação; verificar a mesma disponibilidade inicial e ausência de troca de turno prematura.
+23. Tentar MOVE duas vezes e ACT duas vezes; rejeitar a segunda operação de cada tipo no turno padrão.
+24. Executar apenas MOVE, apenas ACT ou nenhuma das duas, escolher Esperar e confirmar orientação; validar CT conforme norma, sem inventar bônus.
+25. Passar o cursor por diferentes alvos legais; verificar que o alcance permanece e a área de efeito acompanha a mira sem alterar o estado lógico ou RNG.
+26. Testar alvo único, área de múltiplos quadrados, alvo inválido, borda do mapa, área que ultrapassa o alcance e filtros de aliados/inimigos conforme a habilidade.
+27. Clicar no alvo, voltar da confirmação, trocar a mira e confirmar; verificar ausência de custo, compromisso ou consumo de ACT antes da aceitação.
+28. Simular duplo clique/dupla confirmação; verificar uma única execução e um único consumo da permissão.
+29. Declarar uma conjuração que ocupa ACT, usar MOVE quando legal e confirmar orientação; verificar que não houve execução antecipada nem contagem por Clockticks indevidos.
+30. Confirmar orientação após a segunda ação, verificar a direção lógica usada em combate, o encerramento único, a transferência automática de foco e a atualização dos comandos.
+31. Girar a câmera durante a escolha da orientação; verificar que a direção lógica não é alterada pela câmera.
+32. Encerrar a batalha durante uma ação; garantir que não seja exigida orientação final nem aberto novo turno após o estado terminal.
+33. Executar esses fluxos tanto pelo Sandbox quanto pelos comandos de produção usados pela IA e testes, respeitando as exceções homologadas.
+40.1. Testes adicionais obrigatórios da REV3
+1. Personagem com dois ou mais Ofícios aprendidos: abrir Ofícios, listar pastas individuais, acessar encantamento de skin diferente quando permitido, sem mudar a skin. Testar restrição específica de arma/skin e habilidade não aprendida.
+2. Favoritos com até oito IDs, mesmas cotações e validações das pastas de origem; impedir nono favorito e atalho para habilidade não aprendida.
+3. Custo e tempo visíveis para todas as habilidades conhecidas da pasta antes da mira; comparar com o cálculo do Core e com o log; testar custo especial, piso/teto, saldo insuficiente, ACT usada, Silêncio, melhor redutor, T=1 e exceção de recitação. Atualizar valores dependentes do estado sem alterar bases de custo congeladas. Não executar handler ausente.
+4. Selecionar/trocar legalmente Aura, Reação e Suporte aprendidos; bloquear troca de Movimento; registrar penalidade da Eq.12 e revalidação de capacidade, sem gerar Aions indevidos.
+5. Executar efeitos reais de ao menos uma habilidade já implementada de cada categoria de slot, e casos de rejeição, ausência de gatilho, falha em sorteio quando aplicável e revalidação da fila. Se não houver habilidade funcional numa categoria, identificar como bloqueio, não simular. Verificar logs de valores, gatilhos, alvos e efeitos reais.
+6. Ficha de batalha: mapear cada BD existente e campos pertinentes de Ficha; validar atualização após dano, condição, ganho de INL, troca autorizada e mudança de turno; distinguir valores não aplicáveis/pendentes. Verificar os conflitos legados documentados.
+7. Exportação: cabeçalho com todas as unidades completas antes do histórico, snapshots pré e pós rateio correspondendo ao estado real; exportar após vários turnos e comprovar que ficha inicial não foi sobrescrita; validar contagem de fichas, ordem estável e eventos de inicialização preservados no JSONL.
+8. Demonstrar que abrir/fechar pastas, cotar habilidades, consultar passivas e mirar não altera estado, compromissos, ação ou RNG. Reproduzir a batalha com e sem consultas e verificar mesmo resultado lógico para os mesmos comandos de combate.
+Estes testes complementam os anteriores. Teste de lista ou cadastro não comprova execução de habilidade.
+41. TESTES DE INTEGRIDADE DOS LOGS
+Criar uma batalha com quantidade de eventos superior ao limite visual do painel.
+
+Verificar:
+- Nenhuma perda de eventos.
+- Registro desde a inicialização.
+- Exportação de todos os registros.
+- Preservação da ordem.
+- Rastreabilidade causal.
+- Igualdade entre estado real e deltas registrados.
+- Conciliação atmosférica.
+- Reprodução determinística.
+Executar também uma batalha com mais de 50 Clockticks, para evitar que a correção funcione apenas em encontros curtos.
+
+A ativação da telemetria não pode alterar os resultados da batalha.
+42. REPETIR A BATALHA ANALISADA
+Reproduzir, quando houver estado inicial suficiente, o encontro contendo:
+
+Equipe 1:
+
+C01 — Darin.
+M01 — Melissa.
+G01 — Kael.
+
+Equipe 2:
+
+K01 — Gorgoroth.
+A01 — Sylvana.
+N02 — Sariha.
+
+Utilizar o mesmo cenário, equipamentos, atributos, seed e comandos, caso estejam disponíveis.
+
+Se não houver dados suficientes para reprodução fiel, declarar essa limitação e criar um novo encontro determinístico documentado.
+
+Investigar especificamente:
+- Os cinco registros de captação por Clocktick;
+- A passagem do turno de Darin entre T+25 e T+26;
+- O contador de Ignis Orbis;
+- O ataque final de Kael;
+- O dano líquido de 230;
+- O encerramento FinishedVictoryTeam1;
+- A permanência dos controles ativos após vitória.
+Não forçar o novo teste a reproduzir o resultado anterior.
+
+Se a implementação anterior estava incorreta, o resultado corrigido poderá ser diferente.
+43. ENTREGÁVEIS
+Entregar:
+1. Código-fonte atualizado.
+2. Battle Sandbox executável.
+3. Relatório de correções da interação.
+4. Mapa de atalhos.
+5. Diagrama dos estados da interface.
+6. Testes de interação.
+7. Testes da telemetria.
+8. Schema dos registros.
+9. ZIP completo de uma batalha manual.
+10. ZIP completo de uma batalha IA contra IA.
+11. Resultado do verificador independente.
+12. Novo pacote de código para auditoria.
+13. Matriz de rastreabilidade BD → UI → Core → atualização → teste.
+14. Demonstração do menu universal com cotações reais e do seletor de slots.
+15. Fichas iniciais sequenciais e relatórios de avaliações de passivas e cotações, integrados ao ZIP de logs.
+Não entregar apenas capturas de tela.
+
+Não utilizar a quantidade de eventos como prova isolada de correção.
+44. CRITÉRIOS DE ACEITAÇÃO
+O laboratório somente será considerado funcional nesta etapa quando:
+- O jogador conseguir realizar ações de forma previsível;
+- Seleção, inspeção e turno ativo forem distintos;
+- Os comandos possuírem confirmação e cancelamento adequados;
+- Cada turno padrão oferecer uma MOVE e uma ACT independentes, em qualquer ordem;
+- A primeira ação não encerrar indevidamente o turno, e a segunda iniciar automaticamente a orientação final;
+- O hover exibir simultaneamente alcance e área de efeito correta, inclusive os quadrados vazios pertinentes;
+- A confirmação de alvo ocorrer explicitamente e não consumir recursos antes da aceitação pelo Core;
+- A escolha de orientação final persistir na lógica do combate e, após confirmação, o turno encerrar uma única vez e o foco passar automaticamente à próxima unidade elegível;
+- Todos os passos de seleção, permissões e orientação possuírem telemetria rastreável;
+- O tempo respeitar os estados do motor e as decisões do jogador;
+- Conjurações utilizarem o relógio correto;
+- A interface refletir integralmente o encerramento;
+- Aions e INL forem exibidos separadamente;
+- Cada função relevante for rastreável;
+- Cada cálculo puder ser reconstruído;
+- Cada modificador possuir origem;
+- Cada sorteio possuir evidência;
+- Cada Clocktick apresentar todas as alterações;
+- O rateio inicial estiver completamente registrado;
+- Nenhum evento for perdido;
+- A exportação contiver toda a batalha;
+- O menu Ofícios expuser o repertório aprendido por pasta e Favoritos, sem trocar skin;
+- Todas as linhas de habilidades conhecidas exibirem custo/tempo aplicáveis e motivo de bloqueio antes da mira;
+- Os campos BD da aba Menu - SD Batalha estiverem mapeados e consultáveis, com pendências explícitas;
+- As fichas iniciais de todos os participantes precederem os eventos de combate no relatório legível;
+- As avaliações reais de Movimento, Aura, Suporte e Reação tiverem gatilhos, funções, valores, alvos, decisões e efeitos rastreáveis, inclusive falhas e exclusões.
+Não expandir o catálogo de habilidades nesta etapa.
+
+Não investir em acabamento gráfico antes dessas correções.
+
+O objetivo é transformar o Battle Sandbox em um laboratório confiável de interação e auditoria do motor real de Sangue de Fera, Nome de Lenda.
+
+
+@[c:\Users\theho\OneDrive\Desktop\Modelo Log.txt] 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-30T11:40:09-03:00.
+
+The user has mentioned some items in the form @[ITEM]. Here is extra information about the items that were mentioned by the user, in the order that they appear:
+
+@[c:\Users\theho\OneDrive\Desktop\Modelo Log.txt] is a [File]:
+c:\Users\theho\OneDrive\Desktop\Modelo Log.txt
+
+The user has uploaded 5 image(s):
+- C:/Users/theho/.gemini/antigravity/brain/11ca9e90-d64f-424b-905c-0161f459ce14/.user_uploaded/media_1796049213224_5522cd67.png
+- C:/Users/theho/.gemini/antigravity/brain/11ca9e90-d64f-424b-905c-0161f459ce14/.user_uploaded/media_1796049414878_c966062d.png
+- C:/Users/theho/.gemini/antigravity/brain/11ca9e90-d64f-424b-905c-0161f459ce14/.user_uploaded/media_1796049548374_4fec91f5.png
+- C:/Users/theho/.gemini/antigravity/brain/11ca9e90-d64f-424b-905c-0161f459ce14/.user_uploaded/media_1796049586148_96c5b61c.png
+- C:/Users/theho/.gemini/antigravity/brain/11ca9e90-d64f-424b-905c-0161f459ce14/.user_uploaded/media_1796049603722_b8277614.png
+You can embed these images in an artifact if you need the USER to review them.
+</ADDITIONAL_METADATA>

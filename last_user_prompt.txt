@@ -1,0 +1,130 @@
+<USER_REQUEST>
+SfNL_Auditoria/
+├── Assets/
+│   ├── Scripts/
+│   ├── Tests/
+│   └── Docs/
+├── ProjectSettings/
+├── Packages/
+├── generate_v109_csharp_code.py
+├── generate_matrices.py
+├── v109_catalogs_extracted.json
+├── v109_mechanics_extracted.json
+├── compile_standalone_engine.bat
+└── Logs/
+
+# SEGUNDA AUDITORIA INDEPENDENTE — REJEIÇÃO DA HOMOLOGAÇÃO SFNL V109
+
+## 1. RESULTADO DA REVISÃO
+
+Analisei os seguintes arquivos que você entregou:
+
+- AUDITORIA_INTEGRAL_SFNL_V109.md;
+- MATRIZ_RASTREABILIDADE_V109.csv;
+- COBERTURA_HABILIDADES_V109.csv;
+- RESULTADOS_TESTES_V109.md;
+- DUVIDAS_E_AMBIGUIDADES_V109.md.
+
+Comparei os documentos diretamente com o Manual_Magia_Oficios_V109(2).xlsx e com o histórico do projeto.
+
+A homologação integral não foi aceita.
+
+Embora tenham sido reportados 88 testes aprovados, existem erros normativos anteriormente apontados que continuam presentes, novos erros de extração dos catálogos, classificações indevidas de cobertura e ausência de evidências da execução funcional de habilidades.
+
+Não apresente novamente 100% de conformidade sem comprovação individual.
+
+Nesta etapa, você deverá corrigir o código, os scripts de geração, os testes e os documentos.
+
+Não basta alterar os relatórios.
+
+## 2. VERIFICAÇÃO DA FONTE NORMATIVA
+
+O SHA-256 da planilha que utilizei nesta auditoria é:
+
+`3d9118e7d52b03845f62dbae4870badbd6e9ff9e78bb9b9076f6f7bc5a0c54b7`
+
+Calcule o SHA-256 da sua cópia.
+
+Caso seja diferente, apresente as diferenças documentais antes de assumir equivalência entre arquivos.
+
+O nome V109 não garante que duas planilhas possuam conteúdo idêntico.
+
+A V109 prevalece sobre regras antigas do histórico de desenvolvimento, especialmente quando contém retificações posteriores expressamente homologadas.
+
+Não utilize regras da antiga engine FFT como fallback.
+
+## 3. CORREÇÃO CRÍTICA DO CATÁLOGO DE MAGIAS AVULSAS
+
+Identifiquei um erro sistemático em COBERTURA_HABILIDADES_V109.
+<truncated 21489 bytes>
+tiva para acomodar resultado incorreto.
+
+## 16. ENTREGÁVEIS
+
+Atualizar:
+
+- AUDITORIA_INTEGRAL_SFNL_V109.md;
+- MATRIZ_RASTREABILIDADE_V109.csv;
+- COBERTURA_HABILIDADES_V109.csv;
+- RESULTADOS_TESTES_V109.md;
+- DUVIDAS_E_AMBIGUIDADES_V109.md.
+
+Criar:
+
+- CORRECOES_SFNL_V109.md;
+- COBERTURA_CONDICOES_V109.csv;
+- COBERTURA_EQUACOES_V109.csv;
+- COMPARACAO_CATALOGOS_EXCEL_CS_V109.csv;
+- LOG_TESTES_STANDALONE_V109.txt;
+- LOG_TESTES_UNITY_V109.txt, quando disponível.
+
+A comparação Excel versus C# deverá permitir identificar qualquer divergência individual.
+
+Apresentar os arquivos-fonte relevantes para possibilitar auditoria independente.
+
+## 17. CRITÉRIOS DE ACEITAÇÃO
+
+Não será aceita nova declaração de conformidade integral baseada exclusivamente em:
+
+- DLL compilada;
+- Quantidade de arquivos;
+- Tamanho do assembly;
+- Quantidade de registros de catálogo;
+- Presença de enums;
+- Quantidade de testes aprovados;
+- Existência de métodos sem comprovação de uso;
+- Textos descritivos de habilidades.
+
+Separar claramente:
+
+1. Integridade de cadastro;
+2. Implementação matemática;
+3. Implementação comportamental;
+4. Integração com o motor;
+5. Integração com Unity;
+6. Persistência;
+7. Homologação autoral.
+
+Ao finalizar, apresentar a quantidade real de habilidades:
+
+- Cadastradas;
+- Executáveis;
+- Parcialmente executáveis;
+- Com testes comportamentais;
+- Sem testes;
+- Incorretas;
+- Bloqueadas.
+
+Não atribuir homologação autoral a uma proposta técnica não confirmada pelo usuário.
+
+Não utilizar o termo homologado como sinônimo de compilado ou testado.
+
+O objetivo é construir um jogo funcional e fiel à V109. A prioridade é a correção efetiva do motor, não produzir relatórios otimistas sobre ele.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-29T22:22:10-03:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\theho\OneDrive\Desktop\fft_unity\Assets\Docs\AUDITORIA_INTEGRAL_SFNL_V109.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+</ADDITIONAL_METADATA>

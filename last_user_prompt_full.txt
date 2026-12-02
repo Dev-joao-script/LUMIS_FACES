@@ -1,0 +1,974 @@
+<USER_REQUEST>
+SfNL_Auditoria/
+├── Assets/
+│   ├── Scripts/
+│   ├── Tests/
+│   └── Docs/
+├── ProjectSettings/
+├── Packages/
+├── generate_v109_csharp_code.py
+├── generate_matrices.py
+├── v109_catalogs_extracted.json
+├── v109_mechanics_extracted.json
+├── compile_standalone_engine.bat
+└── Logs/
+
+# SEGUNDA AUDITORIA INDEPENDENTE — REJEIÇÃO DA HOMOLOGAÇÃO SFNL V109
+
+## 1. RESULTADO DA REVISÃO
+
+Analisei os seguintes arquivos que você entregou:
+
+- AUDITORIA_INTEGRAL_SFNL_V109.md;
+- MATRIZ_RASTREABILIDADE_V109.csv;
+- COBERTURA_HABILIDADES_V109.csv;
+- RESULTADOS_TESTES_V109.md;
+- DUVIDAS_E_AMBIGUIDADES_V109.md.
+
+Comparei os documentos diretamente com o Manual_Magia_Oficios_V109(2).xlsx e com o histórico do projeto.
+
+A homologação integral não foi aceita.
+
+Embora tenham sido reportados 88 testes aprovados, existem erros normativos anteriormente apontados que continuam presentes, novos erros de extração dos catálogos, classificações indevidas de cobertura e ausência de evidências da execução funcional de habilidades.
+
+Não apresente novamente 100% de conformidade sem comprovação individual.
+
+Nesta etapa, você deverá corrigir o código, os scripts de geração, os testes e os documentos.
+
+Não basta alterar os relatórios.
+
+## 2. VERIFICAÇÃO DA FONTE NORMATIVA
+
+O SHA-256 da planilha que utilizei nesta auditoria é:
+
+`3d9118e7d52b03845f62dbae4870badbd6e9ff9e78bb9b9076f6f7bc5a0c54b7`
+
+Calcule o SHA-256 da sua cópia.
+
+Caso seja diferente, apresente as diferenças documentais antes de assumir equivalência entre arquivos.
+
+O nome V109 não garante que duas planilhas possuam conteúdo idêntico.
+
+A V109 prevalece sobre regras antigas do histórico de desenvolvimento, especialmente quando contém retificações posteriores expressamente homologadas.
+
+Não utilize regras da antiga engine FFT como fallback.
+
+## 3. CORREÇÃO CRÍTICA DO CATÁLOGO DE MAGIAS AVULSAS
+
+Identifiquei um erro sistemático em COBERTURA_HABILIDADES_V109.csv.
+
+Todas as 130 Magias Avulsas receberam Peso 3.
+
+Nenhuma das 130 possui Peso 3 no catálogo oficial.
+
+Distribuição correta:
+
+| Peso | Quantidade |
+|---|---:|
+| 1 | 1 |
+| 2 | 29 |
+| 3 | 0 |
+| 4 | 12 |
+| 5 | 43 |
+| 6 | 6 |
+| 7 | 14 |
+| 8 | 3 |
+| 9 | 11 |
+| 10 | 3 |
+| 11 | 5 |
+| 12 | 3 |
+
+Total: 130.
+
+Exemplos:
+
+- Magias Avulsas!G2: Peso 5;
+- Magias Avulsas!G3: Peso 7;
+- Magias Avulsas!G4: Peso 5.
+
+Investigue imediatamente:
+
+- v109_catalogs_extracted.json;
+- generate_v109_csharp_code.py;
+- generate_matrices.py;
+- SpellsCatalogV109.cs;
+- SpellDefinition.cs;
+- Classes de execução;
+- Consumidores dos valores de Peso.
+
+Determine se o erro está restrito ao CSV ou se contaminou o catálogo C# e a execução das magias.
+
+Não presuma que o código esteja correto.
+
+É proibido utilizar Peso 3 como fallback para as Magias Avulsas.
+
+Se uma propriedade não puder ser extraída, interrompa a geração daquele registro, registre o erro e preserve o estado não homologado.
+
+### 3.1. Mapeamento correto das colunas
+
+A aba Magias Avulsas possui:
+
+- A: Nome do encantamento;
+- B: Personagem / Criatura;
+- C: Descrição original;
+- D: Encantamento / chave latina;
+- E: Alvo;
+- F: Slot;
+- G: Peso oficial;
+- H: Funcionamento claro;
+- I: Fórmula detalhada;
+- J: Exemplo de cálculo / execução;
+- K: Matriz 18×18 / elemento;
+- L: Item / equipamento obrigatório;
+- M: Unidade criada / controle.
+
+Preserve esses campos separadamente.
+
+Não fundir nome e chave latina em uma única propriedade.
+
+Não eliminar origem quando ela estiver preenchida.
+
+Não substituir indiscriminadamente os valores da coluna F por AvulsaSemSlot.
+
+O fato de uma magia avulsa não possuir aquisição autônoma não autoriza descartar suas características operacionais.
+
+Todos os 130 registros atuais possuem a coluna Descricao_Operacional vazia.
+
+Corrija essa extração.
+
+Crie testes automatizados comparando os 130 registros gerados com as respectivas células originais.
+
+O teste precisa conferir cada campo, não apenas a quantidade de registros.
+
+## 4. CORREÇÃO DO CATÁLOGO DE ENCANTAMENTOS DE OFÍCIO
+
+Os 288 registros apresentaram pesos, alvos, slots e chaves latinas correspondentes à planilha.
+
+Entretanto, Descricao_Operacional contém a coluna C, Descrição original, e não a coluna H, Funcionamento claro.
+
+Preserve ambas.
+
+Também devem ser preservados:
+
+- Fórmula detalhada;
+- Exemplo de execução;
+- Elementos e Matriz;
+- Equipamento obrigatório;
+- Unidade criada;
+- Controle da unidade;
+- Exceções;
+- Referências normativas;
+- Custos e pré-requisitos.
+
+Consulte Encantamentos x Ofícios, colunas A:M.
+
+Não considere uma descrição textual como implementação da fórmula.
+
+Não considere uma fórmula armazenada em string como fórmula executável.
+
+Cada habilidade deve estar associada ao método ou pipeline que efetivamente executa seu comportamento.
+
+Chaves latinas repetidas não são identificadores únicos. Por exemplo, as cinco habilidades do Alquimista compartilham a mesma chave latina.
+
+Utilize IDs estáveis e independentes das chaves.
+
+## 5. CORREÇÃO DE ERROS ANTERIORMENTE APONTADOS
+
+### 5.1. Oni
+
+O novo RESULTADOS_TESTES_V109.md mantém:
+
+Test 2.2: Oni com +20% HP.
+
+INCORRETO.
+
+Raças!B11: +10%.
+
+A regra correta é:
+
+- HP bruto desenvolvido +10%;
+- Aions +0%;
+- PA +2;
+- Fogo recebido 0×;
+- Família Vital recebida 1×;
+- Sem novo bônus racial de TA.
+
+Aplicar o bônus de HP uma única vez sobre a capacidade desenvolvida.
+
+Teste de regressão:
+
+HP bruto desenvolvido = 1000.
+
+Resultado racial esperado = 1100.
+
+Não 1200.
+
+Corrigir catálogo racial, crescimento, atributos efetivos, testes, serialização e interface.
+
+Apresente evidência de execução do teste corrigido.
+
+### 5.2. Golem de Defesa
+
+O novo RESULTADOS_TESTES_V109.md mantém:
+
+Test 6.5: Golem de Defesa com 40% de mitigação.
+
+INCORRETO.
+
+Golens!M5 = 50%.
+
+Os cinco valores corretos são:
+
+- Ward: 30%;
+- Assalto: 40%;
+- Artilharia: 45%;
+- Defesa: 50%;
+- Arma Final: 55%.
+
+Teste de regressão isolando mitigação de outras propriedades:
+
+Dano de entrada = 1000.
+
+Golem de Defesa: mitigação de 500, dano restante de 500.
+
+Arma Final: mitigação de 550, dano restante de 450.
+
+Não limitar a auditoria aos valores armazenados nas propriedades.
+
+Execute o caminho real de recebimento de dano.
+
+### 5.3. Ressonância elemental
+
+O relatório estabelece coincidência tripla obrigatória entre elemento da habilidade, elemento inato e arma.
+
+A fonte vigente em Mecânicas Gerais, linha 7, estabelece correspondência entre arma e elemento inato.
+
+Não acrescentar a exigência universal de um terceiro elemento coincidente.
+
+Preservar a elegibilidade do evento, as exceções e o limite de uma bonificação por evento.
+
+Distinguir imunidade da matriz, imunidade racial absoluta e imunidade específica de condições.
+
+Não declarar que todas as imunidades absolutas são perfuráveis.
+
+### 5.4. Escudos
+
+A regra histórica DEC-13 foi utilizada como fonte de verdade, mas a V109 estabelece regras posteriores de evasão de escudo.
+
+Consultar:
+
+- LEIA PRIMEIRO v44, linha 10;
+- Mecânicas Gerais, linha 109;
+- Equações 37, 48, 105 e 111.
+
+Escudos podem fornecer S-EV física cadastrada e S-MEV mágica cadastrada.
+
+Pontos de Defesa são propriedades distintas.
+
+Não converter automaticamente S-EV em mitigação.
+
+Não aplicar o mesmo benefício duas vezes.
+
+O Brocquel de Madeira deve preservar seus 12% de evasão física caso esse valor seja confirmado no catálogo vigente de itens.
+
+Não classificá-lo como relíquia excepcional apenas para justificar uma regra antiga.
+
+Auditar EquipmentSystem.cs, CombatEngine.cs, CombatFormulas.cs e os catálogos de equipamentos.
+
+### 5.5. Veneno
+
+AUDITORIA_INTEGRAL_SFNL_V109.md classifica Veneno como dano de início do turno.
+
+INCORRETO.
+
+Condições!F13 determina:
+
+Final de cada turno próprio; duração em Clockticks globais.
+
+A Eq.93 preserva essa distinção.
+
+Não aplicar dano de Veneno no início do turno ou a cada Clocktick.
+
+Teste de integração:
+
+- Aplicar Veneno;
+- Avançar Clockticks;
+- Confirmar ausência de pulsos indevidos;
+- Iniciar turno próprio;
+- Confirmar ausência de pulso antecipado;
+- Encerrar turno próprio;
+- Confirmar o dano correto;
+- Testar imunidade, expiração e possibilidade de morte.
+
+### 5.6. Evocare Sanctus
+
+O relatório classifica os estágios como:
+
+I = Grau 1;
+II = Grau 3;
+III = Grau 5.
+
+INCORRETO.
+
+Equações Vigentes!B112:
+
+- Estágio I: LVL 1–40;
+- Estágio II: LVL 41–80;
+- Estágio III: LVL 81–120.
+
+A progressão pertence ao nível do personagem, não ao domínio do Ofício Paladino.
+
+Testar LVL 1, 40, 41, 80, 81 e 120.
+
+O vínculo é permanente e irreversível.
+
+A entidade executa seu efeito na entrada e desaparece.
+
+Os cinco modelos são referências para entidades futuras. Não são cinco criaturas definitivas disponíveis para contratação.
+
+O teste que escolhe o modelo Destruição e bloqueia sua alteração demonstra apenas uma trava de vínculo.
+
+Não comprova a manifestação, seus efeitos, alvos, custo ou integração com combate.
+
+### 5.7. Arauto da Luz
+
+Ofícios!D56 determina Fama Beato.
+
+O relatório apresenta Beato / Herói.
+
+Corrigir.
+
+Herói não satisfaz o requisito de Fama do Arauto da Luz.
+
+Requisitos:
+
+- Inalador;
+- Religioso com domínio 5;
+- Mais de 100 abates;
+- Fama Beato;
+- Guilda secreta desbloqueada;
+- Convite secreto individual.
+
+Criar testes específicos para este Ofício, ausentes no grupo 15.
+
+Testar 100 abates versus 101 abates.
+
+Testar Herói versus Beato.
+
+Remover individualmente cada requisito e confirmar bloqueio.
+
+Não confundir cinco habilidades aprendidas com cinco triângulos. Domínio 5 corresponde a Ascendente, representado por uma estrela.
+
+## 6. AUDITORIA COMPLETA DOS COMPROMISSOS DE CONJURAÇÃO
+
+A nova documentação descreve como verificação de declaração:
+
+A + I ≥ C.
+
+Essa expressão é insuficiente.
+
+Eq.115:
+
+P = soma dos custos registrados de todas as conjurações ativas.
+
+Declaração permitida somente quando:
+
+A + I − P ≥ C.
+
+Na execução:
+
+A + I ≥ C.
+
+A diferença entre essas duas verificações é obrigatória.
+
+### Teste 1: compromisso virtual
+
+A = 60;
+I = 40;
+P = 0.
+
+Declarar conjuração de custo 70.
+
+Resultado:
+
+- A permanece 60;
+- I permanece 40;
+- P passa a 70;
+- Banco atmosférico não recebe depósito.
+
+### Teste 2: nova declaração incompatível
+
+Mantendo o estado anterior, tentar declarar outra conjuração de custo 40.
+
+Saldo livre = 100 − 70 = 30.
+
+Resultado esperado: declaração rejeitada.
+
+Nenhum recurso debitado.
+
+### Teste 3: cancelamento
+
+Cancelar a conjuração de custo 70.
+
+Perda = 21.
+
+Debitar Aions normais primeiro.
+
+Resultado:
+
+- A = 39;
+- I = 40;
+- P = 0;
+- Banco recebe 21.
+
+### Teste 4: pagamento normal
+
+A = 60;
+I = 40;
+C = 70.
+
+Na execução normal:
+
+- Consumir 40 INL;
+- Consumir 30 Aions normais;
+- A final = 30;
+- I final = 0.
+
+Depósito fisiológico:
+
+- Inalador: 15;
+- Desconexo: 21;
+- Exalador: 30, em cenário de teste isolando a função de reciclagem.
+
+Para Exaladores em batalha real, preservar sua capacidade INL padrão igual a zero.
+
+### Teste 5: snapshot de potência
+
+A_ef = 100;
+A = 50;
+I = 50.
+
+G_A antes do pagamento = 1.
+
+Capturar esse valor durante a execução.
+
+Não recalcular G_A utilizando os saldos após o pagamento.
+
+### Teste 6: potência acima da reserva normal
+
+A_ef = 100;
+A = 100;
+I = 100.
+
+G_A = 1,5.
+
+Não limitar G_A artificialmente a 1.
+
+### Teste 7: integração em arena metálica
+
+- Concentração inicial N = 0;
+- Inalador inicia sem Aions normais;
+- Exalador gasta 40 Aions em ação elegível;
+- Banco recebe 40;
+- Inalador absorve no Clocktick seguinte, conforme prioridade, taxa e espaço disponível.
+
+O teste deve executar a timeline real do combate.
+
+Não chamar manualmente apenas a função de crédito e declarar a integração concluída.
+
+## 7. CORRIGIR REFERÊNCIAS ÀS EQUAÇÕES
+
+A numeração vigente é:
+
+- Eq.115: pagamento combinado e compromisso;
+- Eq.116: cancelamento e interrupção;
+- Eq.117: concentração natural;
+- Eq.118: inicialização e excedentes;
+- Eq.119: potencial, fila e TA;
+- Eq.120: banco INL e captação;
+- Eq.121: elegibilidade e fase global;
+- Eq.122: escopo das duas barras;
+- Eq.123: Ofícios secretos, PO e domínio;
+- Eq.124: Litch;
+- Eq.125: Grão Lorde;
+- Eq.126: Arauto da Luz;
+- Eq.127: Infame do Caos.
+
+Corrija as referências incorretas em documentação, comentários e testes.
+
+## 8. REVISÃO DO ARQUIVO COBERTURA_HABILIDADES_V109.csv
+
+A classificação atual contém:
+
+- 410 registros CADASTRADO COM FORMULA HOMOLOGADA;
+- 8 registros HOMOLOGADO NO MOTOR E TESTADO.
+
+Entretanto, os oito registros declarados como testados estão associados principalmente a testes de catálogo, busca, desbloqueio ou Peso.
+
+### 8.1. Alquimista
+
+HAB-OF-001 a HAB-OF-005.
+
+Associadas aos testes 4.2 e 4.3.
+
+Esses testes verificam a quantidade de habilidades e a existência da chave latina.
+
+Não comprovam individualmente:
+
+- Consumo de poção;
+- Recuperação de HP;
+- Dano e condições;
+- Recuperação de Aions;
+- Remoção de condições;
+- Ressurreição;
+- Inventário;
+- Matriz aplicável;
+- Elegibilidade do alvo.
+
+Reclassificar conforme evidência funcional disponível.
+
+### 8.2. Umbra Nexus
+
+HAB-OF-121.
+
+Teste 4.4 comprova busca no catálogo.
+
+Não comprova:
+
+- Conjuração;
+- Pagamento;
+- Dano;
+- Elemento Sombras;
+- Cegueira;
+- Duração;
+- Matriz;
+- Alvos;
+- Mitigação.
+
+Criar teste comportamental real.
+
+### 8.3. Aions Radioativos
+
+HAB-OF-287.
+
+Teste 15.6 verifica desbloqueio do Infame do Caos.
+
+Não verifica Aions Radioativos.
+
+Teste obrigatório:
+
+Inimigo recebe efetivamente 60 INL.
+
+Resultado: dano direto de 30 HP.
+
+Inimigo recupera efetivamente 40 HP.
+
+Resultado: dano direto de 20 HP.
+
+Não gerar recursão.
+
+Não utilizar valor potencial de ganho quando a barra limita o crédito efetivo.
+
+### 8.4. Contagioso
+
+HAB-OF-288.
+
+Teste 18.3 verifica Peso 15.
+
+Não comprova propagação de condições.
+
+Criar testes de:
+
+- Aproximação;
+- Propagação;
+- Duplicação da duração restante;
+- Dois inimigos com mesma condição;
+- Imunidade;
+- Permanência em adjacência;
+- Afastamento;
+- Nova aproximação;
+- Recursão.
+
+### 8.5. Bênção
+
+Teste 18.1 verifica o texto de alvo Global.
+
+Criar um encontro com:
+
+- Aliado adjacente;
+- Aliado a dez quadrados;
+- Aliado sem linha de visão;
+- Inimigo;
+- Aliado sob condição impeditiva, quando aplicável.
+
+Executar Bênção.
+
+Confirmar a aplicação efetiva das condições aos alvos elegíveis.
+
+Verificar duração, pulsos, Barreira Mágica de 1/3, Regeneração divina de 40%, Matriz e interações com Veneno.
+
+Não considerar a string de alcance suficiente.
+
+## 9. RECONSTRUÇÃO DA MATRIZ DE RASTREABILIDADE
+
+O arquivo atual possui 148 registros, todos classificados como HOMOLOGADO E TESTADO.
+
+Essa classificação não é aceita.
+
+Problemas identificados:
+
+1. As 52 condições estão associadas aos mesmos três testes.
+2. Quarenta e uma regras de Aions/INL estão associadas aos testes 10.1–10.3, que verificam somente inicialização fisiológica.
+3. OS-01 a OS-13 apresentam nomes de catálogos no campo de evidência de testes, sem identificar testes efetivamente executados.
+4. VAMP-01 a VAMP-06 possuem apenas dois-pontos como descrição.
+5. OS-01 a OS-13 possuem descrições vazias.
+6. AION-INL-01 possui descrição vazia.
+7. EQP-10 está homologado apesar de reconhecer pendência de munição.
+8. Todos os Golens estão associados ao mesmo grupo, inclusive a Arma Final, sem teste comportamental específico demonstrado.
+9. DEC-13 aponta para testes de terreno metálico e restrição de equipamento do Monge, que não demonstram a regra de evasão ou mitigação de escudos.
+10. Não existe rastreabilidade individual de todas as equações vigentes.
+
+Corrigir o gerador da matriz.
+
+Não atribuir um conjunto genérico de testes a todos os registros de um sistema.
+
+Cada associação deve demonstrar que o teste verifica aquela regra.
+
+Não marcar um registro como implementado e testado apenas porque pertence a um componente que possui algum teste.
+
+### Campos obrigatórios
+
+- ID estável;
+- Sistema;
+- Submecânica;
+- Aba;
+- Célula;
+- Equação;
+- Descrição normativa completa;
+- Classe responsável;
+- Arquivo;
+- Método;
+- Linha de código;
+- Evento disparador;
+- Condições de elegibilidade;
+- Alterações de estado;
+- Dependências;
+- Exceções;
+- Teste específico;
+- Resultado esperado;
+- Resultado obtido;
+- Estado real;
+- Pendência.
+
+Crie também uma matriz específica para as equações vigentes.
+
+## 10. CORREÇÃO DA COBERTURA DAS 52 CONDIÇÕES
+
+Os testes 5.1, 5.2 e 5.3 não homologam as demais 49 condições.
+
+Mesmo para Paralisia Temporal, Sono e Aniquilador, a evidência precisa demonstrar comportamento, não apenas identificação do enum.
+
+### Exemplo: Sono
+
+COND-02:
+
+- CT continua acumulando;
+- Não age;
+- Não se move;
+- Não reage;
+- Não desvia;
+- Acerto físico válido acorda mesmo quando D_HP = 0;
+- Erro não acorda;
+- Bloqueio integral não acorda;
+- Inalação bloqueada.
+
+Cada característica deve possuir teste adequado.
+
+### Exemplo: Silêncio
+
+COND-10:
+
+- Movimento permitido;
+- Ataque básico permitido;
+- Itens permitidos;
+- Suporte passivo permitido;
+- Reação permitida;
+- Novas ativações de Ofício e Aura bloqueadas;
+- Recitação interrompida;
+- Inalação permanece permitida.
+
+Não confundir Silêncio com Desabilitar.
+
+### Exemplo: Petrificação
+
+COND-03:
+
+- Imunidade a dano;
+- Imunidade a Letal;
+- CT congelado;
+- Sem ações;
+- Obstáculo sólido;
+- Remoção de condições temporárias;
+- Preservação de identidades Zombie e Vampiro;
+- Suspensão de seus efeitos;
+- Imunidade do inato Terra;
+- Exceções de deslocamento;
+- Exceção dos Golens do Golemista.
+
+Testar todas as características e exceções homologadas.
+
+Aplicar o mesmo procedimento às 52 condições.
+
+Criar COBERTURA_CONDICOES_V109.csv.
+
+## 11. REVISÃO DAS AMBIGUIDADES
+
+### 11.1. Brocquel de Madeira
+
+Consultar as retificações da V109.
+
+Não aplicar automaticamente DEC-13 histórica como regra vigente.
+
+Preservar S-EV cadastrada, S-MEV cadastrada e Defesa em pontos como propriedades distintas.
+
+### 11.2. Escala TA
+
+O HISTORICO_COMPLETO_CONVERSA.md, linhas 8194–8204, contém a representação histórica ×10000.
+
+A conversão documentada é:
+
+TA_decimal = TA_item / 10000.
+
+Exemplos:
+
+- 250 → 0,025;
+- 150 → 0,015;
+- 455 → 0,0455.
+
+Registrar essa fundamentação.
+
+A elegibilidade e a aplicação seguem Eq.119 e CN08 da V109.
+
+Caso o catálogo vigente de itens apresente outra unidade expressa, registrar conflito antes de alterar seus valores.
+
+### 11.3. Cobertura solar
+
+Permanece pendente de decisão autoral.
+
+Não implementar proteção por iluminação gráfica.
+
+Não inventar proteção lógica antes da homologação específica.
+
+### 11.4. Bestas e pistolas
+
+Permanece pendente de catálogo e decisão autoral.
+
+Não presumir que utilizam flechas.
+
+Não inventar munições, capacidades ou preços definitivos.
+
+### 11.5. Sprites V e W
+
+A instrução direta na interação 27 do histórico estabelece A até U, com oito direções.
+
+U = Conversando/Gesticulando.
+
+V e W não possuem definição confirmada.
+
+Não criar exigência de produção para V e W.
+
+Não excluir arquivos existentes com essas identificações.
+
+Manter o padrão A–U enquanto não houver expansão autoral confirmada.
+
+### 11.6. Pendências omitidas
+
+Reintroduzir no documento:
+
+- EQP-07: sorteio de arma não física pelo Suporte Psíonico;
+- EQP-09: contagem de escudos na carga;
+- EQP-09: limite padrão de consumíveis;
+- Eq.112: fichas definitivas das entidades sagradas;
+- Eq.113: fichas definitivas das montarias.
+
+Verificar se existe definição documental complementar para:
+
+- HP atual ou máximo na investida do Golem de Assalto;
+- Base de HP da autodestruição da Arma Final.
+
+Não declarar que existem apenas cinco ambiguidades sem revisar todas as ressalvas e pendências explícitas do Manual.
+
+## 12. AUDITORIA DOS SCRIPTS GERADORES
+
+Realizar revisão obrigatória dos scripts responsáveis por extrair e gerar código e documentação.
+
+Investigar especialmente:
+
+- Índices de coluna incorretos;
+- Valores padrão indevidos;
+- Propriedades com nomes divergentes;
+- Descrições vazias;
+- Fórmulas armazenadas somente como texto;
+- IDs duplicados;
+- Perda de origem;
+- Normalização indevida de slots;
+- Referências genéricas de testes;
+- Classificação automática como homologado;
+- Sobrescrita de correções manuais quando o gerador é executado novamente.
+
+Um erro corrigido manualmente em SpellsCatalogV109.cs não pode reaparecer na próxima geração do catálogo.
+
+A correção precisa atingir também a origem da geração.
+
+Crie testes que comparem automaticamente os valores do Excel com os objetos C# gerados.
+
+## 13. DEMONSTRAÇÃO DA EXECUÇÃO FUNCIONAL DAS HABILIDADES
+
+Para cada um dos 418 registros, determine o caminho real de execução:
+
+1. ID da habilidade.
+2. Registro no catálogo.
+3. Validação de disponibilidade.
+4. Validação de alvo.
+5. Validação de equipamento.
+6. Declaração ou gatilho.
+7. Custo, compromisso e conjuração, quando aplicável.
+8. Método de execução.
+9. Cálculo dos efeitos.
+10. Alterações reais do estado.
+11. Interações com condições.
+12. Reações e eventos consequentes.
+13. Testes.
+
+Se o registro não possuir um caminho funcional completo, classifique de acordo com sua situação.
+
+Não use nomes de arquivos de catálogo como evidência de execução.
+
+Não crie um executor genérico que retorna sucesso sem produzir o efeito documentado.
+
+Não declare Suporte implementado apenas porque é possível equipá-lo.
+
+O efeito passivo deve modificar efetivamente o comportamento correspondente.
+
+## 14. EXECUÇÃO REAL NO UNITY
+
+A compilação standalone não comprova a execução do jogo dentro do Unity.
+
+A migração de namespaces também não garante, por si só, integridade de referências serializadas.
+
+Apresente evidências de:
+
+- Compilação dos assemblies no Unity;
+- Ausência de erros de scripts;
+- Ausência de Missing Script em cenas e prefabs;
+- Integridade dos ScriptableObjects;
+- Carregamento de uma batalha;
+- Execução de ações;
+- Atualização de HP, Aions e INL;
+- Aplicação de condições;
+- Alterações refletidas na interface;
+- Salvamento e carregamento;
+- Testes Edit Mode e Play Mode;
+- Build Windows efetivamente executado;
+- Build Android efetivamente executado.
+
+Se não houver Unity disponível no ambiente, declare essa limitação.
+
+Scripts preparados para gerar APK e EXE não equivalem a builds compiladas e testadas.
+
+A afirmação de zero C legado refere-se ao nosso motor de regras, e não deve ser interpretada como ausência de componentes nativos internos do próprio Unity.
+
+## 15. EVIDÊNCIAS REPRODUZÍVEIS
+
+Forneça:
+
+- Hash da planilha;
+- Identificação da revisão do código;
+- Comando de compilação utilizado;
+- Saída original da compilação;
+- Código de saída do processo;
+- Logs originais dos testes;
+- Código-fonte dos testes;
+- Resultado esperado e resultado obtido;
+- Lista de arquivos modificados;
+- Diff das correções;
+- Resultado das verificações no Unity;
+- Identificação das funcionalidades não testadas.
+
+Não escrever manualmente um arquivo de resultados reutilizando mensagens antigas de sucesso.
+
+Gerar o relatório a partir dos resultados efetivamente executados.
+
+Se um teste falhar, registrar a falha.
+
+Não alterar a expectativa para acomodar resultado incorreto.
+
+## 16. ENTREGÁVEIS
+
+Atualizar:
+
+- AUDITORIA_INTEGRAL_SFNL_V109.md;
+- MATRIZ_RASTREABILIDADE_V109.csv;
+- COBERTURA_HABILIDADES_V109.csv;
+- RESULTADOS_TESTES_V109.md;
+- DUVIDAS_E_AMBIGUIDADES_V109.md.
+
+Criar:
+
+- CORRECOES_SFNL_V109.md;
+- COBERTURA_CONDICOES_V109.csv;
+- COBERTURA_EQUACOES_V109.csv;
+- COMPARACAO_CATALOGOS_EXCEL_CS_V109.csv;
+- LOG_TESTES_STANDALONE_V109.txt;
+- LOG_TESTES_UNITY_V109.txt, quando disponível.
+
+A comparação Excel versus C# deverá permitir identificar qualquer divergência individual.
+
+Apresentar os arquivos-fonte relevantes para possibilitar auditoria independente.
+
+## 17. CRITÉRIOS DE ACEITAÇÃO
+
+Não será aceita nova declaração de conformidade integral baseada exclusivamente em:
+
+- DLL compilada;
+- Quantidade de arquivos;
+- Tamanho do assembly;
+- Quantidade de registros de catálogo;
+- Presença de enums;
+- Quantidade de testes aprovados;
+- Existência de métodos sem comprovação de uso;
+- Textos descritivos de habilidades.
+
+Separar claramente:
+
+1. Integridade de cadastro;
+2. Implementação matemática;
+3. Implementação comportamental;
+4. Integração com o motor;
+5. Integração com Unity;
+6. Persistência;
+7. Homologação autoral.
+
+Ao finalizar, apresentar a quantidade real de habilidades:
+
+- Cadastradas;
+- Executáveis;
+- Parcialmente executáveis;
+- Com testes comportamentais;
+- Sem testes;
+- Incorretas;
+- Bloqueadas.
+
+Não atribuir homologação autoral a uma proposta técnica não confirmada pelo usuário.
+
+Não utilizar o termo homologado como sinônimo de compilado ou testado.
+
+O objetivo é construir um jogo funcional e fiel à V109. A prioridade é a correção efetiva do motor, não produzir relatórios otimistas sobre ele.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-29T22:22:10-03:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\theho\OneDrive\Desktop\fft_unity\Assets\Docs\AUDITORIA_INTEGRAL_SFNL_V109.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+</ADDITIONAL_METADATA>
