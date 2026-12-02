@@ -1,0 +1,38 @@
+Requisito,Origem Normativa V110,Classe C#,Metodo / Propriedade,Status Implementacao,Teste Associado
+Nomenclatura Temporal Padronizada,Secao 3 / Decisoes 30-11,BattleApplication,GlobalClocktick,CONFORME,Teste 28.12B
+Nomenclatura Unidade CT,Secao 3 / Decisoes 30-11,BattleUnitState,UnitCT,CONFORME,Teste 28.12B
+Indice de Turno Proprio,Secao 3 / Decisoes 30-11,BattleUnitState,OwnTurnIndex,CONFORME,Teste 28.12B
+Total de Turnos Proprios Conjuracao,Secao 3 / Decisoes 30-11,BattleUnitState,CastTotalOwnTurns,CONFORME,Teste 28.12B
+Rodada Global (100 ticks),Secao 3 / Decisoes 30-11,BattleApplication,GlobalRound (PROVISORIA: GL-P07),CONFORME,Teste 28.12B e 28.15
+Resolucao de Fases GlobalClocktick,Secao 5 / GL-002,BattleApplication,AdvanceOneClocktick,CONFORME,Teste 28.01 e 29.01
+Prioridade 0 da Eq. 93 (Letal COND-41),Eq. 93 / COND-41,BattleApplication,AdvanceOneClocktick (Priority 0),CONFORME,Teste 29.01 e 29.03
+Prioridade 1 da Eq. 93 (Encantamentos),Eq. 93,BattleApplication,AdvanceOneClocktick (Priority 1),CONFORME,Teste 29.01
+Prioridade 2 da Eq. 93 (Dano Periodico),Eq. 93,BattleApplication,AdvanceOneClocktick (Priority 2),CONFORME,Teste 29.01
+Prioridade 3 da Eq. 93 (Retornos e Auto-Revive),Eq. 92 e 93,BattleApplication,AdvanceOneClocktick (Priority 3),CONFORME,Teste 29.01
+Prioridade 4 da Eq. 93 (Recuperacao Periodica),Eq. 93,BattleApplication,AdvanceOneClocktick (Priority 4),CONFORME,Teste 29.01
+Prioridade 5 da Eq. 93 (Expiracao de Condicoes),Eq. 91 e 93,BattleApplication,AdvanceOneClocktick (Priority 5),CONFORME,Teste 28.09 e 29.02
+Prioridade 6 da Eq. 93 (Vitoria ou Derrota),Eq. 55 e 56 / Eq. 93,BattleApplication,AdvanceOneClocktick (Priority 6),CONFORME,Teste 28.17 e 29.16
+Desvinculacao Clocktick vs Turno,Secao 6 / GL-004,BattleApplication,CommandMove / CommandAttack,CONFORME,Teste 28.02
+Incremento Estrito de CT por Speed_ef,Secao 8 / GL-006,BattleApplication,AdvanceOneClocktick (Fases 5 e 6),CONFORME,Teste 28.03
+Modificadores Temporais D64,Secao 9 / Decisoes 30-11,BattleUnitState,CalculateEffectiveSpeed,CONFORME,Teste 28.07
+Economia MOVE e ACT Independentes,Secao 12 / Decisoes 30-11,BattleUnitState,CanMove / CanAct,CONFORME,Teste 28.04 e 29.12
+Execucao ACT antes de MOVE,Secao 6 da Retificacao,BattleApplication,CommandAttack -> CommandMove,CONFORME,Teste 29.13
+Transicao Automatica para Orientacao,Secao 6 da Retificacao,BattleApplication,CheckAutoOrientationTransition,CONFORME,Teste 29.15
+Formula Eq. 6 Corrigida com (Peso+1),Eq. 6 / Secao 2 da Retificacao,IncantationSplitter,CalculateCastTurns,CONFORME,Teste 29.04
+Encantamento T=1 Sem Recitacao Intermediaria,Secao 9 da Retificacao,BattleApplication,CommandExecuteSkill,CONFORME,Teste 29.05
+Excecao Portal da Estrela Sombria 15 turnos,Magias Avulsas G120,BattleApplication,QuoteSkill,CONFORME,Teste 29.06
+Recitacao Dinamica Ocupa ACT,Secao 15 / GL-011,BattleApplication,ProcessRecitationTurn,CONFORME,Teste 28.10 e 28.12A
+Deducao 80 CT Recitacao Parada,Secao 11 da Retificacao,BattleApplication,CommandEndTurn,CONFORME,Teste 29.07
+Deducao 100 CT Recitacao com Movimento,Secao 11 da Retificacao,BattleApplication,CommandEndTurn,CONFORME,Teste 29.08
+Interrupcao de Conjuracao e Multa 30%,Secao 9 da Retificacao,BattleApplication,InterruptRecitation,CONFORME,Teste 29.09
+Veneno COND-12 Dano Base 12.5% M18,COND-12 / Secao 3 da Retificacao,BattleApplication,CommandEndTurn (Veneno),CONFORME,Teste 28.08 e 29.10
+Mapeamento Canônico COND-01 a COND-30,Catalogo Condicoes / Secao 4,ConditionCatalog,RegistrarTodasCondicoes,CONFORME,Teste 29.11
+Revalidacao Previa de Turno Proprio,Secao 5 da Retificacao,BattleApplication,TryOpenTurnForReadyUnit,CONFORME,Teste 29.16
+Ciclo Completo Procella Farum Ludibria,Encantamentos x Oficios H225:J225,BattleApplication,CommandExecuteSkill / CommandEndTurn,CONFORME,Teste 28.13 e 29.17
+Procella Reinicia apos Turno Alheio,H225:J225 / Secao 8 da Retificacao,BattleApplication,TryOpenTurnForReadyUnit,CONFORME,Teste 29.18
+Herdanca de CT em Clones e Invocacoes,Encantamentos x Oficios H161:J165,BattleApplication,AdvanceSummonQueue,CONFORME,Teste 28.14 e 29.19
+Previsao AT List com Expiracao de Condicoes,Secao 11 da Retificacao,BattleApplication,GetTimelineForecast,CONFORME,Teste 28.16 e 29.20
+Previsao AT List com 80 CT de Recitacao,Secao 11 da Retificacao,BattleApplication,GetTimelineForecast,CONFORME,Teste 29.21
+Conciliacao das Reservas A B I,Secao 10 da Retificacao,AionsEconomy,Captação Atmosférica,CONFORME,Teste 28.11 e 29.22
+Determinismo e Equivalencia entre Modos,Secao 23 / GL-017,BattleApplication,Seed Rastreavel,CONFORME,Teste 28.19 e 29.23
+Telemetria Completa e Canonica,Secao 25 / REV3,BattleLogWriter,WriteCanonicalTelemetry,CONFORME,Teste 28.20 e 29.24

@@ -1,0 +1,44 @@
+# Logs de batalha gerados em tempo de execucao
+BattleLogs/
+bin/BattleLogs/
+
+# Saidas temporarias da suite de testes
+bin/TestArenaOut/
+bin/TestAuditOutput/
+bin/TestSnapOutput/
+bin/TestViolationsOut/
+bin/*.old*
+bin/*_prev.exe
+bin/*_check.exe
+bin/_smoke_*
+bin/RunSampleBattle.exe
+bin/TestDebug*.exe
+bin/FFT_Tactics_Engine.dll
+runner_startup_error.txt
+
+# Artefatos de debug avulsos
+TestDebug*.exe
+TestDebug*.cs
+
+# Unity / IDE / Python cache
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+MemoryCaptures/
+.vs/
+*.csproj.user
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

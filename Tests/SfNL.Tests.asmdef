@@ -1,0 +1,16 @@
+{
+    "name": "SfNL.Tests",
+    "rootNamespace": "SfNL.Tests",
+    "references": [
+        "SfNL.Scripts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

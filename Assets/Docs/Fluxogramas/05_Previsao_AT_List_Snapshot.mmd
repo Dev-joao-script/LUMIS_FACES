@@ -1,0 +1,29 @@
+flowchart TD
+    A["Solicitação da AT List (GetTimelineForecast(count))"] --> B["Snapshot Isolado Profundo de Todas as Unidades Vivas"]
+    B --> C["Clonagem de ID, Equipe, CT atual, Speed base, Modificadores,\nStatus de Recitação e Duração em Ticks das Condições Ativas"]
+    C --> D["Criação da Linha do Tempo Virtual (simTick = GlobalClocktick)"]
+
+    D --> E{"Total de Entradas Projetadas < count?"}
+    E -- "Não" --> RET["Retorno da Lista Imutável de Eventos Projetados"]
+
+    E -- "Sim" --> F{"Existe Unidade Simulada com CT >= 100?"}
+
+    F -- "Não" --> G["Avanço de 1 Tick Virtual (simTick++)"]
+    G --> H["Decaimento Simulado: Duração em ticks das Condições Ativas decrementa"]
+    H --> I["Recálculo Dinâmico de Speed efetiva ao expirar Aceleração/Lentidão"]
+    I --> J["Incremento: CT += Speed_ef virtual para todas as unidades vivas"]
+    J --> E
+
+    F -- "Sim" --> K["Seleção de Unidade com Maior CT (Desempate FIFO / ID Spawn)"]
+    K --> L["Registro de Entrada Projetada: UnitID, simTick, Próximo Turno Próprio"]
+    L --> M{"Unidade Simulada está em Recitação Ativa?"}
+
+    M -- "Sim" --> N["Dedução Simulada de 80 CT\n(Premissa normativa de recitação parada per Seção 11)"]
+    M -- "Não" --> O{"Unidade Simulada é Passista da Morte em Procella?"}
+
+    O -- "Sim" --> P["Aplica Ciclo Especial de Procella (+50 CT, +40 CT, 0 CT)"]
+    O -- "Não" --> Q["Dedução Padrão de 100 CT (Premissa MOVE + ACT)"]
+
+    N --> E
+    P --> E
+    Q --> E

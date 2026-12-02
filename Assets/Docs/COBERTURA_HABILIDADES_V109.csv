@@ -1,0 +1,1052 @@
+﻿Codigo,Tipo,Oficio_ou_Origem,Grau_Tier,Nome,Chave_Latina,Peso_Oficial,Custo_PO,Status_Implementacao,Classe_Motor_CS,Metodo_Execucao,Teste_Verificacao,Evidencia_Funcional
+HAB-OF-001,Ofício,Alquimista,1,Alquimista Grau 1,Maleficia Tollantur!,2,48,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,AlchemyPotionSystem,ExecuteHealingPotion,Test 12.1a,Restaura HP consumindo poção física do inventário com base em Potência e Pureza+Fé
+HAB-OF-002,Ofício,Alquimista,2,Alquimista Grau 2,Maleficia Tollantur!,2,72,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,AlchemyPotionSystem,ExecuteAionEther,Test 12.1b,Restaura Aions normais até o teto de MaxMP consumindo éter do inventário
+HAB-OF-003,Ofício,Alquimista,3,Alquimista Grau 3,Maleficia Tollantur!,2,96,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,AlchemyPotionSystem,ExecutePoisonFlaskThrow,Test 12.1c,Dano de arremesso calculado via Matriz 18x18 e aplicação da condição Veneno
+HAB-OF-004,Ofício,Alquimista,4,Alquimista Grau 4,Maleficia Tollantur!,2,120,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,AlchemyPotionSystem,ExecuteAntidote,Test 12.1d,Purifica e remove a condição Veneno do alvo consumindo antídoto físico
+HAB-OF-005,Ofício,Alquimista,5,Alquimista Grau 5,Maleficia Tollantur!,3,164,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,AlchemyPotionSystem,ExecutePhoenixResurrection,Test 12.1e,Ressuscita aliado em KO com 50% HPmax do Alquimista; rejeita alvo com status Zombie
+HAB-OF-006,Ofício,Escudeiro,1,Escudeiro Grau 1,Rima Ostende,2,48,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-007,Ofício,Escudeiro,2,Escudeiro Grau 2,Orbis Sarcinae,5,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-008,Ofício,Escudeiro,3,Escudeiro Grau 3,Tria Dono,1,84,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-009,Ofício,Escudeiro,4,Escudeiro Grau 4,Manus Armaria!,1,105,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-010,Ofício,Escudeiro,5,Escudeiro Grau 5,Res Quaerantur!,3,163,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-011,Ofício,Soldado,1,Soldado Grau 1,Ferrum Custodiat!,1,43,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-012,Ofício,Soldado,2,Soldado Grau 2,Tela Repellantur!,2,74,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-013,Ofício,Soldado,3,Soldado Grau 3,Vis Exhauriatur!,3,111,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-014,Ofício,Soldado,4,Soldado Grau 4,Passus Celerior!,1,107,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-015,Ofício,Soldado,5,Soldado Grau 5,Vulnus Differatur!,3,165,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-016,Ofício,Mago,1,Mago Grau 1,"Chamas ancestrais que dormem nas profundezas do mundo, despertem ao meu chamado! 
+Concentrem sua fúria em um núcleo ardente, devastando tudo em seu caminho! 
+Pelo poder da conflagração, que a terra seja testemunha de sua dança incandescente. 
+Incendeie e reduza ao nada! Ignis Orbis!",2,47,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-017,Ofício,Mago,2,Mago Grau 2,"Frio eterno que repousa no coração do vazio, atenda ao meu chamado! 
+Converta o calor em cristal e teça sua geada ao meu comando. 
+Forme uma esfera de gelo implacável, que congele o tempo e os espíritos ao seu toque. 
+Pela fúria do inverno eterno, glacie orbis!",2,70,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-018,Ofício,Mago,3,Mago Grau 3,"Ventos errantes que percorrem os confins da criação, abandonem os horizontes e atendam à minha invocação!
+
+Reúnam suas correntes em uma esfera de agitação, que mil vendavais despertem em seu coração!
+
+Que o ar se torne lâmina e a brisa, devastação, rasgando os céus e a terra em sua violenta rotação!
+
+Que a tempestade avance sem conhecer contenção!
+
+**Ventus Orbis!**",2,93,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-019,Ofício,Mago,4,Mago Grau 4,"Sombras esquecidas que habitam o coração da escuridão, despertem do abismo e atendam à minha invocação!
+
+Devorai a luz e silenciai a criação, reunindo o vazio em uma esfera de perdição!
+
+Que sua passagem mergulhe os vivos na desolação, consumindo toda esperança em sua negra imensidão!
+
+Que a própria noite se torne a sentença da criação!
+
+**Umbra Orbis!**",3,132,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-020,Ofício,Mago,5,Mago Grau 5,"Relâmpagos ancestrais que rasgam os céus da criação, despertem das nuvens e atendam à minha invocação!
+
+Reúnam seus clarões em uma esfera de pura destruição, que mil trovões ecoem em seu coração!
+
+Que a fúria das tempestades percorra a imensidão, rompendo carne e aço com sua fulminante explosão!
+
+Que o firmamento desça sobre a terra em condenação!
+
+**Fulmen Orbis!**",3,158,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-021,Ofício,Religioso,1,Religioso Grau 1,"Que a luz divina fortaleça minha devoção,  
+que nenhuma sombra abale minha convicção,  
+que a fé floresça no âmago do coração!
+
+**Fides Crescat!**",2,50,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-022,Ofício,Religioso,2,Religioso Grau 2,"Que a chama da coragem desperte em meu coração,  
+que meu espírito arda além de toda razão,  
+que o fervor se erga em ardente exaltação!
+
+**Ardor Crescat!**",2,75,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-023,Ofício,Religioso,3,Religioso Grau 3,"Que meus passos rompam toda contenção,  
+que minha força avance sem hesitação,  
+que nenhum obstáculo detenha minha investida em ação!
+
+**Impetus Crescat!**",2,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-024,Ofício,Religioso,4,Religioso Grau 4,"Que o vigor desperte em cada pulsação,  
+que minha carne resista à destruição,  
+que a vida transborde além de sua limitação!
+
+**Vita Augeatur!**",2,125,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-025,Ofício,Religioso,5,Religioso Grau 5,"Que os Aions despertem em minha imensidão,  
+que seus rios transbordem além da contenção,  
+que meu espírito acolha o poder da criação!
+
+**Vis Arcana Crescat!**",2,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-026,Ofício,Cavaleiro,1,Cavaleiro Grau 1,Galea Excutiatur!,3,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-027,Ofício,Cavaleiro,2,Cavaleiro Grau 2,Hostes Taceant!,3,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-028,Ofício,Cavaleiro,3,Cavaleiro Grau 3,Impetus Feratur!,3,200,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-029,Ofício,Cavaleiro,4,Cavaleiro Grau 4,Usus Interdicatur!,3,250,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-030,Ofício,Cavaleiro,5,Cavaleiro Grau 5,Arma Excutiantur!,3,300,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-031,Ofício,Clérigo,1,Clérigo Grau 1,"Que a luz desperte em minha oração,  
+que a dor se dissolva em sua compaixão,  
+que a carne encontre sua restauração.
+
+Que o sangue retome sua pulsação,  
+que as feridas se fechem sob minha mão,  
+que a vida floresça em sua criação.
+
+**Vulnera Sanentur!**",2,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-032,Ofício,Clérigo,2,Clérigo Grau 2,"Que a vida renasça em cada pulsação,  
+que a carne desperte sua renovação,  
+que o tempo conduza a restauração.
+
+Que o vigor retorne em lenta ascensão,  
+que cada ferida encontre reparação,  
+que a existência resista à destruição.
+
+**Vita Renascatur!**",2,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-033,Ofício,Clérigo,3,Clérigo Grau 3,"Que toda bênção perca sua proteção,  
+que todo poder abandone sua criação,  
+que os dons concedidos encontrem dissolução.
+
+Que os encantos se desfaçam sem distinção,  
+que os Aions retornem à dispersão,  
+que reste somente a condição da criação.
+
+**Benedictiones Solvantur!**",2,200,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-034,Ofício,Clérigo,4,Clérigo Grau 4,"Que os céus rejeitem tua invocação,  
+que nenhuma graça alcance tua mão,  
+que toda bênção encontre negação.
+
+Que os dons se afastem de teu coração,  
+que os Aions recusem tua súplica em vão,  
+que permaneças privado de sua proteção.
+
+**Gratia Negata!**",2,250,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-035,Ofício,Clérigo,5,Clérigo Grau 5,"Que as sombras abandonem este coração,  
+que toda maldição encontre sua expiação,  
+que o espírito se liberte da corrupção.
+
+Que os males se desfaçam em purificação,  
+que os grilhões se rompam diante da oração,  
+que a alma retorne à sua condição.
+
+**Mala Expellantur!**",2,300,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-036,Ofício,Bruxo,1,Bruxo Grau 1,"Que os Aions despertem em minha pulsação,  
+que meu espírito transcenda sua limitação,  
+que a força se multiplique em cada ação.
+
+Que meu poder floresça na confrontação,  
+que cada instante alimente minha ascensão,  
+que o ímpeto cresça até a última respiração.
+
+**Impetus Perpetuus!**",2,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-037,Ofício,Bruxo,2,Bruxo Grau 2,"Que tua forma abandone a própria criação,  
+que teus ossos se curvem à transformação,  
+que tua grandeza se perca na mutação.
+
+Que tua voz se reduza à lamentação,  
+que tua carne conheça outra condição,  
+que um pequeno anfíbio tome tua posição.
+
+**Forma Bufonis!**",2,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-038,Ofício,Bruxo,3,Bruxo Grau 3,"Que a vida apodreça em lenta corrupção,  
+que o vigor se desfaça em decomposição,  
+que a própria existência alimente sua destruição.
+
+Que cada pulsar aprofunde a aflição,  
+que a força restante sustente a maldição,  
+que a carne definhe em gradual dissolução.
+
+**Vita Tabescat!**",2,200,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-039,Ofício,Bruxo,4,Bruxo Grau 4,"Que a dor desperte em cada pulsação,  
+que os nervos se contorçam em aflição,  
+que a carne conheça a própria condenação.
+
+Que nenhuma força conceda proteção,  
+que o sofrimento persista sem interrupção,  
+que a agonia floresça em cada respiração.
+
+**Dolor Perennis!**",2,250,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-040,Ofício,Bruxo,5,Bruxo Grau 5,"Que toda maldição encontre oposição,  
+que o mal lançado conheça sua reflexão,  
+que nenhum encanto alcance meu coração.
+
+Que o feitiço retorne à sua invocação,  
+que seu criador receba a própria punição,  
+que a origem conheça sua condenação.
+
+**Maleficium Redeat!**",2,300,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-041,Ofício,Tharnatos,1,Tharnatos Grau 1,Ictus Repellens!,3,100,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-042,Ofício,Tharnatos,2,Tharnatos Grau 2,Impetus Exaltetur!,3,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-043,Ofício,Tharnatos,3,Tharnatos Grau 3,Robur Augeatur!,3,200,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-044,Ofício,Tharnatos,4,Tharnatos Grau 4,Vita Exuberet!,3,250,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-045,Ofício,Tharnatos,5,Tharnatos Grau 5,Corpus Muniatur!,3,300,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-046,Ofício,Arqueiro,1,Arqueiro Grau 1,Aether Ventus!,2,81,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-047,Ofício,Arqueiro,2,Arqueiro Grau 2,Ictus Triplex!,6,185,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-048,Ofício,Arqueiro,3,Arqueiro Grau 3,Ultio Remota!,1,141,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-049,Ofício,Arqueiro,4,Arqueiro Grau 4,Vis Aether Ventus,4,255,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-050,Ofício,Arqueiro,5,Arqueiro Grau 5,Impetus Multiplex!,5,338,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-051,Ofício,Mercenário,1,Mercenário Grau 1,Artes Simul Crescant!,4,91,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-052,Ofício,Mercenário,2,Mercenário Grau 2,Victoria Praemia Multiplicet!,4,137,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-053,Ofício,Mercenário,3,Mercenário Grau 3,Sanguine Impetum Redimant!,4,183,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-054,Ofício,Mercenário,4,Mercenário Grau 4,Hostes Ictus Errent!,4,229,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-055,Ofício,Mercenário,5,Mercenário Grau 5,Hostis Socius Resurgat!,7,360,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-056,Ofício,Ladrão,1,Ladrão Grau 1,Hostis Rem Abiciat!,4,91,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-057,Ofício,Ladrão,2,Ladrão Grau 2,Arca Se Aperiat!,4,137,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-058,Ofício,Ladrão,3,Ladrão Grau 3,Aurum Damnum Solvat!,4,183,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-059,Ofício,Ladrão,4,Ladrão Grau 4,Ictus Aurum Generet!,4,229,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-060,Ofício,Ladrão,5,Ladrão Grau 5,Aurum Hostium Fluatur!,7,360,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-061,Ofício,Feiticeiro,1,Feiticeiro Grau 1,Spatium Mihi Cedat!,3,119,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-062,Ofício,Feiticeiro,2,Feiticeiro Grau 2,"Chamas ancestrais que dormem nas profundezas do mundo, despertem ao meu chamado! 
+Concentrem sua fúria em um núcleo ardente, devastando tudo em seu caminho! 
+Pelo poder da conflagração, que a terra seja testemunha de sua dança incandescente. 
+Incendeie e reduza ao nada! Orbis Ignis Ardeat!!",4,199,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-063,Ofício,Feiticeiro,3,Feiticeiro Grau 3,Tempus Incantationis Brevietur!,8,376,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-064,Ofício,Feiticeiro,4,Feiticeiro Grau 4,Dolor Vim Restituat!,5,366,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-065,Ofício,Feiticeiro,5,Feiticeiro Grau 5,Hostis Procul Transferatur!,5,440,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-066,Ofício,Profano,1,Profano Grau 1,Circulus Damnationis!,3,103,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-067,Ofício,Profano,2,Profano Grau 2,"Forças ancestrais da terra, endureçam a carne e aprisionem o espírito! 
+Pelo toque do chão e o vínculo do olhar, transforme este ser em estátua viva, 
+enquanto ele permanecer sob meu domínio. 
+Mas cuidado, pois se romper os limites do meu poder, sua liberdade será restaurada. 
+Saxum Vinculum!",7,227,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-068,Ofício,Profano,3,Profano Grau 3,"Correntes invisíveis que prendem os ventos e atrasam os passos, escutem minha voz! 
+Envolvam este alvo com o peso do tempo, desacelerem cada movimento e tornem cada passo um fardo. 
+Mas cuidado, destino frágil, que não ultrapasse os limites do meu domínio, ou sua força será perdida no vazio. 
+Vinculum Tardum!""",7,302,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-069,Ofício,Profano,4,Profano Grau 4,"Que minha quietude se torne tua prisão,  
+que teu corpo obedeça à minha imobilização,  
+que nenhum gesto desperte de tua intenção,  
+que enquanto eu permaneça imóvel, cesse tua ação!
+
+**Motus Sistatur!**",7,378,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-070,Ofício,Profano,5,Profano Grau 5,Mors Communis!,8,490,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-071,Ofício,Conde / Condessa,1,Conde / Condessa Grau 1,Vita Absorbeatur!,6,212,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-072,Ofício,Conde / Condessa,2,Conde / Condessa Grau 2,Vulnera Potentiam Augeant!,4,263,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-073,Ofício,Conde / Condessa,3,Conde / Condessa Grau 3,Vita Redeat!,7,460,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-074,Ofício,Conde / Condessa,4,Conde / Condessa Grau 4,Salus Differatur!,5,484,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-075,Ofício,Conde / Condessa,5,Conde / Condessa Grau 5,Motus Sanet!,5,581,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-076,Ofício,Psíonico,1,Psíonico Grau 1,Duo Ferri Regnant!,6,131,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-077,Ofício,Psíonico,2,Psíonico Grau 2,Animus Arma,8,230,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-078,Ofício,Psíonico,3,Psíonico Grau 3,Reddo Manus,2,172,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-079,Ofício,Psíonico,4,Psíonico Grau 4,Volitant Tela,10,440,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-080,Ofício,Psíonico,5,Psíonico Grau 5,Pugiones Sine Limite!,10,527,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-081,Ofício,Corruptor,1,Corruptor Grau 1,"Que esta terra seja marcada pelo selo da corrupção,  
+que todo aquele que cruzar seus limites conheça a punição!
+
+**Terra Maledicta!**",5,147,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-082,Ofício,Corruptor,2,Corruptor Grau 2,"Que a morte de um inimigo desperte uma nova aflição,  
+que sua última força alcance outro corpo em condenação!
+
+**Mors Serpat!**",5,220,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-083,Ofício,Corruptor,3,Corruptor Grau 3,"Que a pedra se erga da terra em imponente formação,  
+que sua figura permaneça imóvel, impedindo a passagem e a invasão!
+
+**Statua Surgat!**",2,211,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-084,Ofício,Corruptor,4,Corruptor Grau 4,"Que meus passos avancem além de toda contenção,  
+que a distância se curve diante da minha intenção!
+
+**Passus Accelerentur!**",6,401,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-085,Ofício,Corruptor,5,Corruptor Grau 5,"Que cada passo meu semeie a mais profunda corrupção,  
+que aqueles que seguirem meu caminho definhem sob a maldição!
+
+**Vestigia Maledicta!**",7,521,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-086,Ofício,Astro-Maga,1,Astro-Maga Grau 1,"""Marte acorda no sangue e faz do peito um tambor, e cada batida chama a queda, chama o tremor. Que a guarda se rache, que a coragem perca armadura, e a força do céu desça reta, como sentença dura. Mars Ruptur!""",7,150,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-087,Ofício,Astro-Maga,2,Astro-Maga Grau 2,"Saturno fecha seu anel e o tempo fica mais pesado, o passo vira promessa, e o impulso fica amarrado. Se tenta fugir, retorna ao centro, retorna ao limite, pois toda órbita é lei, e toda lei é um convite. Saturnus Vinculum",5,189,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-088,Ofício,Astro-Maga,3,Astro-Maga Grau 3,"A trilha do mensageiro risca o ar e encurta a distância, e o mundo aprende depressa a ceder passagem à constância. Pés não correm: obedecem ao desenho do destino ligeiro, e onde eu não estava, eu estou, no mesmo sopro primeiro. Mercurius Cursus",8,324,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-089,Ofício,Astro-Maga,4,Astro-Maga Grau 4,"Júpiter ergue seu selo no alto e firma o ar ao redor, e o peso do céu vira escudo, vira vigor. Que o golpe chegue e se curve, que a maldição se desfaça, pois onde há trono no espírito, a ruína não passa. Iuppiter Aegis",5,316,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-090,Ofício,Astro-Maga,5,Astro-Maga Grau 5,"Netuno abandona seus mares e desperta a desolação, onde havia água, ergue-se a areia em turbilhão.  
+Que os grãos devorem a esperança e sufoquem a restauração, pois nem toda tempestade traz consigo a salvação.
+
+**Neptunus Ariditas!**",9,521,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-091,Ofício,Astro-Maga,6,Astro-Maga Grau 6,"Terra, mãe dos caminhos, desperta tua atração, que os passos dos errantes se curvem à tua convocação.  
+Que a distância se renda ao peso da criação, pois tudo que caminha sobre o mundo obedece à sua gravitação.
+
+**Terra Attrahat!**",10,1058,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-092,Ofício,Astro-Maga,7,Astro-Maga Grau 7,"Urano, senhor dos céus distantes, desperta tua fria criação, que o sopro do infinito se transforme em cristalização.  
+Que o gelo ganhe corpo, vontade e determinação, e caminhe sob meu comando até cumprir sua missão.
+
+**Uranus Glacialis!**",9,990,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-093,Ofício,Astro-Maga,8,Astro-Maga Grau 8,"Plutão, guardião do invisível, estende teu véu de escuridão, que os olhos do mundo se esqueçam desta presença em ocultação.  
+Que o silêncio seja abrigo e a quietude, proteção, pois aquilo que não se move escapa à própria percepção.
+
+**Pluto Occultatio!**",5,720,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-094,Ofício,Astro-Maga,9,Astro-Maga Grau 9,"Vênus desperta seu encanto e faz da beleza uma prisão, onde a vontade se dissolve em doce contemplação.  
+Que os corações se curvem à sedução, pois até o mais feroz dos inimigos pode render-se à fascinação.
+
+**Venus Fascinatio!**",9,990,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-095,Ofício,Sacerdotiza do Véu,1,Sacerdotiza do Véu Grau 1,Fingo Ergo Specto!,6,121,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-096,Ofício,Sacerdotiza do Véu,2,Sacerdotiza do Véu Grau 2,"Que minha imagem se fragmente na imensidão,  
+que três reflexos despertem da imaginação,  
+que meus passos se multipliquem sem distinção.
+
+Que o verdadeiro se esconda entre a ilusão,  
+que cada espelho obedeça à minha intenção,  
+que nenhum olhar descubra minha posição.
+
+**Una Mens, Quattuor Imagines!**",5,165,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-097,Ofício,Sacerdotiza do Véu,3,Sacerdotiza do Véu Grau 3,"Que teus olhos desconheçam a própria razão,  
+que um novo inimigo desperte tua obsessão,  
+que tua vontade se curve à minha imposição.
+
+Que teu ódio encontre outra direção,  
+que teus passos obedeçam à falsa percepção,  
+que somente o escolhido conheça tua agressão.
+
+**Mens Tua Mihi Pareat!**",7,262,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-098,Ofício,Sacerdotiza do Véu,4,Sacerdotiza do Véu Grau 4,"Que a vida se confunda com a percepção,  
+que a dor se perca nas profundezas da ilusão,  
+que nossos destinos troquem de condição.
+
+Que o véu se rompa ao despertar da razão,  
+que tua existência conheça minha aflição,  
+que minha realidade se torne tua sensação.
+
+**Vita Mea Tua Fiat!**",10,405,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-099,Ofício,Sacerdotiza do Véu,5,Sacerdotiza do Véu Grau 5,"Que a forma observada desperte na criação,  
+que carne e aço renasçam da imaginação,  
+que nenhum detalhe escape à reprodução.
+
+Que o reflexo herde força, poder e intenção,  
+que a mentira caminhe vestida de perfeição,  
+que o impossível se manifeste em minha invocação.
+
+**Imago Vera Ex Mendacio!**",12,547,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-100,Ofício,Sacerdotiza do Fogo,1,Sacerdotiza do Fogo Grau 1,Ignis Mihi Nocere Nequit!,7,162,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-101,Ofício,Sacerdotiza do Fogo,2,Sacerdotiza do Fogo Grau 2,Tres Orbes Ignis Volent!,3,166,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-102,Ofício,Sacerdotiza do Fogo,3,Sacerdotiza do Fogo Grau 3,Murus Ignis Iter Claudat!,5,273,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-103,Ofício,Sacerdotiza do Fogo,4,Sacerdotiza do Fogo Grau 4,Vestigia Mea Ignem Parient!,6,373,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-104,Ofício,Sacerdotiza do Fogo,5,Sacerdotiza do Fogo Grau 5,Ex Igne Spiritus Surgant!,8,526,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-105,Ofício,Sacerdotiza da Agua,1,Sacerdotiza da Agua Grau 1,Aqua Vulnera Mea Sanet!,7,148,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-106,Ofício,Sacerdotiza da Agua,2,Sacerdotiza da Agua Grau 2,Pluvia Omnium Passus Tardet!,9,257,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-107,Ofício,Sacerdotiza da Agua,3,Sacerdotiza da Agua Grau 3,Tela Longinqua Aqua Dissolvat!,8,320,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-108,Ofício,Sacerdotiza da Agua,4,Sacerdotiza da Agua Grau 4,Orbis Aquae Mentes Turbet!,8,400,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-109,Ofício,Sacerdotiza da Agua,5,Sacerdotiza da Agua Grau 5,Super Aquas Incedens Saner!,5,375,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-110,Ofício,Sacerdotiza da Terra,1,Sacerdotiza da Terra Grau 1,Terra Mihi Nocere Nequit!,7,152,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-111,Ofício,Sacerdotiza da Terra,2,Sacerdotiza da Terra Grau 2,Terra Corpus Meum Muniat!,8,246,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-112,Ofício,Sacerdotiza da Terra,3,Sacerdotiza da Terra Grau 3,Terra Ictum Hosti Referat!,5,256,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-113,Ofício,Sacerdotiza da Terra,4,Sacerdotiza da Terra Grau 4,Terra Actus Meos Repetat!,5,320,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-114,Ofício,Sacerdotiza da Terra,5,Sacerdotiza da Terra Grau 5,Gigas Ex Terra Surgat!,9,526,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-115,Ofício,Sacerdotiza do Vento,1,Sacerdotiza do Vento Grau 1,Ventus Vulnera Mea Sanet!,7,159,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-116,Ofício,Sacerdotiza do Vento,2,Sacerdotiza do Vento Grau 2,Ventus Gradus Meos Acceleret!,8,258,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-117,Ofício,Sacerdotiza do Vento,3,Sacerdotiza do Vento Grau 3,Ventus Tela Hostibus Retorqu(e)at!,5,269,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-118,Ofício,Sacerdotiza do Vento,4,Sacerdotiza do Vento Grau 4,Ventus Me Alio Transferat!,5,336,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-119,Ofício,Sacerdotiza do Vento,5,Sacerdotiza do Vento Grau 5,Ictus Meus Vocem Eripiat!,7,478,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-120,Ofício,Sacerdotiza das Sombras,1,Sacerdotiza das Sombras Grau 1,Umbra Nutriat!,7,147,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-121,Ofício,Sacerdotiza das Sombras,2,Sacerdotiza das Sombras Grau 2,Umbra Nexus!,5,185,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,CombatEngine,ExecuteUmbraNexus,"Test 12.2, 20.4c-e","Compromisso virtual 50, dano Sombras per Eq. 53 e aplicação de Cegueira por 8 Clockticks"
+HAB-OF-122,Ofício,Sacerdotiza das Sombras,3,Sacerdotiza das Sombras Grau 3,Umbra Salto!,8,316,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-123,Ofício,Sacerdotiza das Sombras,4,Sacerdotiza das Sombras Grau 4,Umbra Protegat!,5,308,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-124,Ofício,Sacerdotiza das Sombras,5,Sacerdotiza das Sombras Grau 5,Spectrum Surgat!,10,544,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-125,Ofício,Xamã,1,Xamã Grau 1,"Que tua carne abandone a própria condição,  
+que teus ossos se dissolvam na imensidão,  
+que teu corpo se desprenda da criação.
+
+Que teus golpes atravessem sem causar destruição,  
+que a magia encontre tua alma sem proteção,  
+que teu espírito conheça a própria aflição.
+
+**Corpus Fiat Spiritus!**",7,146,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-126,Ofício,Xamã,2,Xamã Grau 2,"Que os caídos despertem sua última pulsação,  
+que seus ecos atravessem o véu da criação,  
+que os Aions abandonados atendam à invocação.
+
+Que cada morte alimente minha ascensão,  
+que os espíritos concedam sua força em comunhão,  
+que do silêncio renasça minha restauração.
+
+**Mortui Vim Praebeant!**",6,202,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-127,Ofício,Xamã,3,Xamã Grau 3,"Que minha carne se liberte da prisão,  
+que o aço atravesse minha manifestação,  
+que nenhum golpe alcance minha condição.
+
+Que meu espírito transcenda a percepção,  
+que a matéria não encontre oposição,  
+que eu caminhe além da física criação.
+
+**Corpus Meum Evanescat!**",5,246,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-128,Ofício,Xamã,4,Xamã Grau 4,"Que a morte não encerre minha jornada,  
+que minha alma resista à noite derradeira,  
+que a esperança permaneça mesmo apagada.
+
+Que três instantes guardem minha existência,  
+que meu espírito retorne de sua ausência,  
+que a vida desperte novamente em minha essência.
+
+**Anima Mea Redeat!**",7,365,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-129,Ofício,Xamã,5,Xamã Grau 5,"Que a terra devolva os corpos à criação,  
+que os ossos despertem da decomposição,  
+que a carne morta obedeça à invocação.
+
+Que o silêncio abandone a sepultura,  
+que os mortos caminhem sem alma pura,  
+que a existência retorne em forma obscura.
+
+**Mortuus Sine Anima!**",10,541,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-130,Ofício,Rei / Rainha,1,Rei / Rainha Grau 1,"Pela coroa que ordena e pela mão que executa, eu te marco na lei do castigo — immisericors!",10,234,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-131,Ofício,Rei / Rainha,2,Rei / Rainha Grau 2,Manus Rēgis,7,284,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-132,Ofício,Rei / Rainha,3,Rei / Rainha Grau 3,Rex Bis Peti Nequit!,7,379,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-133,Ofício,Rei / Rainha,4,Rei / Rainha Grau 4,Magia Sociorum Regem Sanet!,5,399,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-134,Ofício,Rei / Rainha,5,Rei / Rainha Grau 5,Contra Regem Incantatio Ne Repetatur!,10,704,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-135,Ofício,Hierofante,1,Hierofante Grau 1,Artes Tuae Sileant Cras!,11,216,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-136,Ofício,Hierofante,2,Hierofante Grau 2,Viae Tuae Mihi Pareant!,5,208,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-137,Ofício,Hierofante,3,Hierofante Grau 3,Sex Sortes Fatum Decernant!,12,458,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-138,Ofício,Hierofante,4,Hierofante Grau 4,Tria Signa Mortem Decernant!,10,508,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-139,Ofício,Hierofante,5,Hierofante Grau 5,Vita Socii Hostem Percutiat!,10,610,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-140,Ofício,Primaz,1,Primaz Grau 1,"Pela palavra que governa a criação,  
+Que tua vontade se curve à minha mão,  
+Entre tantos dons, imponho a restrição,  
+E selo teu destino nesta condição.
+
+Que duas voltas cumpram meu decreto,  
+Que apenas uma arte encontre seu trajeto,  
+Que as demais se calem sob meu preceito,  
+E nenhuma rompa o pacto que foi feito.
+
+**Artes Restringantur!**",9,241,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-141,Ofício,Primaz,2,Primaz Grau 2,"Pela fé que sustenta o juramento,  
+Que tua espada se detenha neste momento,  
+Que teu ódio se perca no firmamento,  
+E teu golpe se desfaça como vento.
+
+Por duas voltas, esta vida será guardada,  
+Por minha palavra, não será alcançada,  
+Que tua violência encontre a estrada fechada,  
+E tua intenção permaneça condenada.
+
+**Foedus Custodiae!**",8,337,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-142,Ofício,Primaz,3,Primaz Grau 3,"Que a força superior encontre resistência,  
+Que o golpe mais cruel perca sua potência,  
+Que toda vantagem se curve à minha presença,  
+E a própria natureza negue sua sentença.
+
+Que o poder destinado à minha destruição,  
+Seja desfeito antes de alcançar meu coração,  
+Que o excesso se converta em negação,  
+E a força desmedida encontre a anulação.
+
+**Vis Negatur!**",7,416,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-143,Ofício,Primaz,4,Primaz Grau 4,"Que a dor abandone aquele que protejo,  
+Que a praga se desprenda de seu ensejo,  
+Que a aflição obedeça ao meu desejo,  
+E encontre outro corpo como despejo.
+
+Que o mal atravesse o véu da criação,  
+Que deixe meu aliado livre da maldição,  
+Que recaia sobre o inimigo a condenação,  
+E nele permaneça toda a corrupção.
+
+**Maledictio Transferatur!**",6,479,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-144,Ofício,Primaz,5,Primaz Grau 5,"Que a chama sagrada desperte em meu peito,  
+Que minha crença se erga acima do defeito,  
+Que nenhuma dúvida destrua meu preceito,  
+E minha alma permaneça no caminho perfeito.
+
+Que a fé floresça em sua imensidão,  
+Que a esperança fortaleça minha oração,  
+Que o divino responda à invocação,  
+E quarenta bênçãos alimentem meu coração.
+
+**Fides Augeatur!**",5,527,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-145,Ofício,Arcebispo,1,Arcebispo Grau 1,"Que da carne se desprenda o calor,
+Que o sangue testemunhe seu valor,
+Que cada vida oferecida ao Criador,
+Alimente em meu peito o santo fervor.
+
+Que a dor se converta em devoção,
+Que o sofrimento encontre redenção,
+Que a chama desperte em meu coração,
+E arda diante de toda a criação.
+
+Fervor Accendatur!",9,190,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-146,Ofício,Arcebispo,2,Arcebispo Grau 2,"Que cada vida ofereça sua parcela,
+Que a chama da crença permaneça bela,
+Que o sangue derramado alimente a vela,
+E a luz do divino se revele através dela.
+
+Recebo da carne a sagrada oferenda,
+Que minha alma aos céus ascenda,
+Que nenhuma dúvida minha crença ofenda,
+E que minha fé sobre todos se estenda.
+
+Decima Vitalis!
+
+Dízimo da vida!",10,305,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-147,Ofício,Arcebispo,3,Arcebispo Grau 3,"Que minha fé encontre novos corações,
+Que minha voz fortaleça suas convicções,
+Que meus irmãos superem suas aflições,
+E avancem unidos em minhas orações.
+
+Que seus passos desconheçam o temor,
+Que seus braços carreguem meu valor,
+Que suas almas rejeitem o opressor,
+E que minha crença se transforme em vigor.
+
+Impetus Fidei!",9,381,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-148,Ofício,Arcebispo,4,Arcebispo Grau 4,"Que a chama que habita minha essência,
+Desperte nos fiéis sua magnificência,
+Que nenhum inimigo apague sua ardência,
+E que o fogo consagre nossa existência.
+
+Que meus irmãos compartilhem meu ardor,
+Que suas almas se inflamem em louvor,
+Que cada coração se torne abrasador,
+E todos sejam um perante o Criador.
+
+Fervor Communis!",9,476,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-149,Ofício,Arcebispo,5,Arcebispo Grau 5,"Que a carne seja o altar da devoção,
+Que o sangue seja o vinho da comunhão,
+Que cada vida entregue em consagração,
+Alimente a grande obra da destruição.
+
+Que nossas feridas anunciem a sentença,
+Que nossa dor manifeste a divina presença,
+Que o inimigo conheça nossa penitência,
+E pereça sob o peso de nossa crença.
+
+Sacrificium Ultoris!",11,648,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-150,Ofício,Bispo,1,Bispo Grau 1,Aiones Sociorum Renoventur!,6,173,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-151,Ofício,Bispo,2,Bispo Grau 2,Vis Debilis Evanescat!,9,326,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-152,Ofício,Bispo,3,Bispo Grau 3,Sanatio Fidem Augeat!,10,464,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-153,Ofício,Bispo,4,Bispo Grau 4,Vita Tua Renovetur!,6,432,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-154,Ofício,Bispo,5,Bispo Grau 5,Omnis Reactio Cesset!,8,605,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-155,Ofício,Conde-Bispo,1,Conde-Bispo Grau 1,Vita Mea Tibi!,6,202,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-156,Ofício,Conde-Bispo,2,Conde-Bispo Grau 2,Sanatio Me Roboret!,8,355,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-157,Ofício,Conde-Bispo,3,Conde-Bispo Grau 3,Sanatio Vim Pariet!,7,439,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-158,Ofício,Conde-Bispo,4,Conde-Bispo Grau 4,Sanguis Meus Sanet!,9,636,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-159,Ofício,Conde-Bispo,5,Conde-Bispo Grau 5,Sanguis Hostem Iudicet!,11,868,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-160,Ofício,Comandante-Militar,1,Comandante-Militar Grau 1,Vulnus Imaginem Gignat!,8,234,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-161,Ofício,Comandante-Militar,2,Comandante-Militar Grau 2,Ictus Imaginem Gignat!,8,351,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-162,Ofício,Comandante-Militar,3,Comandante-Militar Grau 3,Tempus Invocantis Sequimini!,7,433,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-163,Ofício,Comandante-Militar,4,Comandante-Militar Grau 4,Invocati Statim Agite!,9,627,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-164,Ofício,Comandante-Militar,5,Comandante-Militar Grau 5,Imagines Imagines Gignant!,11,855,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-165,Ofício,Chanceler,1,Chanceler Grau 1,Natura Restituatur!,10,282,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-166,Ofício,Chanceler,2,Chanceler Grau 2,Augmenta Evanescant!,8,370,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-167,Ofício,Chanceler,3,Chanceler Grau 3,Lux Praevaleat!,9,529,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-168,Ofício,Chanceler,4,Chanceler Grau 4,Virtutes Decrescant!,6,526,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-169,Ofício,Chanceler,5,Chanceler Grau 5,Benedictiones Participentur!,9,793,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-170,Ofício,Vanguarda,1,Vanguarda Grau 1,Aiones Crescant!,11,228,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-171,Ofício,Vanguarda,2,Vanguarda Grau 2,Scutum Hastae,8,281,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-172,Ofício,Vanguarda,3,Vanguarda Grau 3,Vigor Durans,10,429,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-173,Ofício,Vanguarda,4,Vanguarda Grau 4,Attraho Ferrum,9,502,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-174,Ofício,Vanguarda,5,Vanguarda Grau 5,Aiones Exhaurio!,8,560,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-175,Ofício,Samurai,1,Samurai Grau 1,Iai Celer,6,169,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-176,Ofício,Samurai,2,Samurai Grau 2,Sectio Cruenta,8,297,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-177,Ofício,Samurai,3,Samurai Grau 3,Fatum Incisum,11,483,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-178,Ofício,Samurai,4,Samurai Grau 4,Gradus Fallax!,7,458,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-179,Ofício,Samurai,5,Samurai Grau 5,Ferrum Transiens!,8,593,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-180,Ofício,Senhor da Guerra,1,Senhor da Guerra Grau 1,Sit Bellī,12,234,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-181,Ofício,Senhor da Guerra,2,Senhor da Guerra Grau 2,Clamor Dominatoris!,8,271,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-182,Ofício,Senhor da Guerra,3,Senhor da Guerra Grau 3,Ictus Geminus!,10,415,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-183,Ofício,Senhor da Guerra,4,Senhor da Guerra Grau 4,Ferrum Ultrix!,7,419,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-184,Ofício,Senhor da Guerra,5,Senhor da Guerra Grau 5,Mors Differatur!,11,661,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-185,Ofício,Artífice,1,Artífice Grau 1,Ars Creationis!,7,176,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-186,Ofício,Artífice,2,Artífice Grau 2,Ars Universalis!,7,264,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-187,Ofício,Artífice,3,Artífice Grau 3,Sigillum Fabri!,11,462,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-188,Ofício,Artífice,4,Artífice Grau 4,Materia Restituatur!,6,405,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-189,Ofício,Artífice,5,Artífice Grau 5,Materia Transcendat!,11,693,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-190,Ofício,Encantador,1,Encantador Grau 1,Cor Tuum Capio!,8,196,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-191,Ofício,Encantador,2,Encantador Grau 2,Fides Tua Mutetur!,10,338,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-192,Ofício,Encantador,3,Encantador Grau 3,Divitiae Mihi Crescant!,6,335,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-193,Ofício,Encantador,4,Encantador Grau 4,Mens Tua Erret!,7,455,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-194,Ofício,Encantador,5,Encantador Grau 5,Misericordia Mortem Veto!,10,676,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-195,Ofício,Druida,1,Druida Grau 1,Terra Resonat!,12,225,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-196,Ofício,Druida,2,Druida Grau 2,Falco Vigilet!,7,242,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-197,Ofício,Druida,3,Druida Grau 3,"Que meu chamado atravesse a vastidão,
+Que as feras despertem ao som da invocação,
+E lutem ao meu lado em selvagem comunhão.
+
+Bestia Veniat!",9,373,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-198,Ofício,Druida,4,Druida Grau 4,"Que sob meus pés desperte o vigor,
+Que minhas feras me concedam seu furor,
+E que a natureza fortaleça meu valor.
+
+Fortitudo Ferarum!",12,562,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-199,Ofício,Druida,5,Druida Grau 5,"Que das raízes floresça a restauração,
+Que cada folha carregue minha bênção,
+E que seus galhos abriguem a vida em proteção.
+
+Arbor Vitae!",10,598,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-200,Ofício,Umbra,1,Umbra Grau 1,Kokuen no Jutsu! (黒煙の術),7,168,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-201,Ofício,Umbra,2,Umbra Grau 2,Ningu no Jutsu! (忍具の術),6,232,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-202,Ofício,Umbra,3,Umbra Grau 3,Kakuremi no Jutsu! (隠れ身の術),11,442,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-203,Ofício,Umbra,4,Umbra Grau 4,Kawarimi no Jutsu! (変わり身の術),8,454,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-204,Ofício,Umbra,5,Umbra Grau 5,Kage no Mai! (影の舞),12,704,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-205,Ofício,Monge,1,Monge Grau 1,Pugnus Ventorum,5,141,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-206,Ofício,Monge,2,Monge Grau 2,Corpus Adamantinum!,8,270,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-207,Ofício,Monge,3,Monge Grau 3,Mens Inexpugnabilis!,9,387,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-208,Ofício,Monge,4,Monge Grau 4,Pugnus Ultor!,12,582,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-209,Ofício,Monge,5,Monge Grau 5,Silentium Potentiae!,10,620,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-210,Ofício,Paladino,1,Paladino Grau 1,Ignis Arma,11,246,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-211,Ofício,Paladino,2,Paladino Grau 2,Scutum Lux!,9,325,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-212,Ofício,Paladino,3,Paladino Grau 3,Evocare Bestia,11,493,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-213,Ofício,Paladino,4,Paladino Grau 4,Lux Crescens!,12,653,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-214,Ofício,Paladino,5,Paladino Grau 5,"Luz das alturas, mensageiro do amanhecer, desce ao meu círculo, escuta o meu chamar, traz tua paz, tua lâmina, teu saber. Com tua asa, sela o medo e a sombra ao chão; guia meus passos, guarda meu nome e meu destino, por luz e silêncio, vem e habita esta invocação. - Evocare Sanctus",12,783,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-215,Ofício,Campeão Arcano (Adepto da Dama) [O uso dessa skin fornece +2 de PA][O uso dessa skin considera a unidade como exaladora para efeitos de quantiade de aions],1,Campeão Arcano (Adepto da Dama) [O uso dessa skin fornece +2 de PA][O uso dessa skin considera a unidade como exaladora para efeitos de quantiade de aions] Grau 1,Ignis Regina!,11,249,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-216,Ofício,Campeão Arcano (Adepto da Dama),2,Campeão Arcano (Adepto da Dama) Grau 2,Glacies Regina!,10,350,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-217,Ofício,Campeão Arcano (Adepto da Dama),3,Campeão Arcano (Adepto da Dama) Grau 3,Tempestas Regina!,12,527,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-218,Ofício,Campeão Arcano (Adepto da Dama),4,Campeão Arcano (Adepto da Dama) Grau 4,Montis Regina!,10,584,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-219,Ofício,Campeão Arcano (Adepto da Dama),5,Campeão Arcano (Adepto da Dama) Grau 5,Ventōrum Regina,12,790,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-220,Ofício,Passista da Morte,1,Passista da Morte Grau 1,Recipiēns Ferrum,11,237,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-221,Ofício,Passista da Morte,2,Passista da Morte Grau 2,Impulsus Ferri,10,334,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-222,Ofício,Passista da Morte,3,Passista da Morte Grau 3,Ferrum Incessans!,12,503,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-223,Ofício,Passista da Morte,4,Passista da Morte Grau 4,Calx Resonantiae,12,629,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-224,Ofício,Passista da Morte,5,Passista da Morte Grau 5,Procella Fārum Ludibria,13,797,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-225,Ofício,Campeão da Forja,1,Campeão da Forja Grau 1,Fractum Arma,10,279,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-226,Ofício,Campeão da Forja,2,Campeão da Forja Grau 2,Scutum Frangatur!,8,366,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-227,Ofício,Campeão da Forja,3,Campeão da Forja Grau 3,Lorica Frangatur!,8,488,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-228,Ofício,Campeão da Forja,4,Campeão da Forja Grau 4,Ars Permutationis!,5,476,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-229,Ofício,Campeão da Forja,5,Campeão da Forja Grau 5,Metallum Vorax!,11,891,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-230,Ofício,Campeão da Arca [Essa skin equipada consede +2 de Speed],1,Campeão da Arca [Essa skin equipada consede +2 de Speed] Grau 1,Nictare,7,194,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-231,Ofício,Campeão da Arca,2,Campeão da Arca Grau 2,Mors Negata!,12,406,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-232,Ofício,Campeão da Arca,3,Campeão da Arca Grau 3,Tela Fallantur!,9,449,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-233,Ofício,Campeão da Arca,4,Campeão da Arca Grau 4,Ultio Gemina!,11,638,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-234,Ofício,Campeão da Arca,5,Campeão da Arca Grau 5,Ultio Absoluta!,12,813,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-235,Ofício,Atirador Arcano,1,Atirador Arcano Grau 1,Venatrix Aionum,8,195,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-236,Ofício,Atirador Arcano,2,Atirador Arcano Grau 2,Sagitta Fulminis,11,357,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-237,Ofício,Atirador Arcano,3,Atirador Arcano Grau 3,Radius Siderum!,11,476,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-238,Ofício,Atirador Arcano,4,Atirador Arcano Grau 4,Sagitta Ignifera!,12,630,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-239,Ofício,Atirador Arcano,5,Atirador Arcano Grau 5,"Que a primeira flecha anuncie minha intenção,
+Que a segunda encontre a mesma direção,
+Que cada acerto renove minha precisão,
+E que nenhum disparo encerre a conjuração.
+
+Enquanto minha flecha encontrar seu destino,
+Enquanto meu arco sustentar seu desatino,
+Que os céus testemunhem meu poder assassino,
+E que a morte percorra cada novo caminho.
+
+Pluvia Sagittarum!",14,842,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-240,Ofício,Grã-Espada,1,Grã-Espada Grau 1,Dominium Gladiorum!,8,251,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-241,Ofício,Grã-Espada,2,Grã-Espada Grau 2,Vitalitas Damnanda!,10,432,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-242,Ofício,Grã-Espada,3,Grã-Espada Grau 3,Ferrum Indestructibile!,9,539,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-243,Ofício,Grã-Espada,4,Grã-Espada Grau 4,Pretium Arcanum!,13,858,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-244,Ofício,Grã-Espada,5,Grã-Espada Grau 5,Aiones Diripio!,11,920,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-245,Ofício,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham][Vampiro é uma condição permanente assim como Zombie],1,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham][Vampiro é uma condição permanente assim como Zombie] Grau 1,Vita Hausta!,12,330,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-246,Ofício,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham],2,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham] Grau 2,Sanguis Fluens!,11,467,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-247,Ofício,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham],3,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham] Grau 3,Furor Sanguinis!,10,585,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-248,Ofício,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham],4,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham] Grau 4,Sacrificium Cruentum!,9,685,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-249,Ofício,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham][Cavaleiro do sangue tem imunidade contra ataques de vampiros não podendo ser tarjado por esse tipo de unidade],5,Cavaleiros de Sangue [Todas as condições negativas de cavaleiro do sangue podem ser removidas com uma cura total. Se o hp atual se igualar ao maximo as condições são removidas ou falham][Cavaleiro do sangue tem imunidade contra ataques de vampiros não podendo ser tarjado por esse tipo de unidade] Grau 5,Osculum Vampyri!,11,933,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-250,Ofício,Assassinos/Assassinas,1,Assassinos/Assassinas Grau 1,Sententia Mortis!,13,325,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-251,Ofício,Assassinos/Assassinas,2,Assassinos/Assassinas Grau 2,Silentium Letale!,14,514,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-252,Ofício,Assassinos/Assassinas,3,Assassinos/Assassinas Grau 3,Ultio Postuma!,12,616,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-253,Ofício,Assassinos/Assassinas,4,Assassinos/Assassinas Grau 4,Laqueus Immobilitatis!,11,726,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-254,Ofício,Assassinos/Assassinas,5,Assassinos/Assassinas Grau 5,Laqueus Mortis!,10,819,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-255,Ofício,Golemista [Todos os golens ao entrar em campo causam dano de impacto em area +1 em qualquer unidade nessa area. Dano igual a 30% do HP do golem invocado],1,Golemista [Todos os golens ao entrar em campo causam dano de impacto em area +1 em qualquer unidade nessa area. Dano igual a 30% do HP do golem invocado] Grau 1,Custos Surgat!,8,236,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-256,Ofício,Golemista,2,Golemista Grau 2,Vastator Surgat!,10,406,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,GolemInvocationManager,TrySpawnNext,Test 21.6a-c,Golens: fila FIFO na timeline e dissolução imediata em caso de morte do invocador
+HAB-OF-257,Ofício,Golemista,3,Golemista Grau 3,Ballista Vivens!,11,576,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-258,Ofício,Golemista,4,Golemista Grau 4,Bastion Immotum!,12,763,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-259,Ofício,Golemista,5,Golemista Grau 5,Ultimum Arcanum!,14,1019,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-260,Ofício,"Campeão do Tempo [Skin feminina: +8 Speed e Float, imune a armadilhas e condições de terreno enquanto Float for aplicável. Skin masculina: sem +8 Speed; pode mover-se e atacar normalmente durante conjurações, conforme regra própria.]",1,"Campeão do Tempo [Skin feminina: +8 Speed e Float, imune a armadilhas e condições de terreno enquanto Float for aplicável. Skin masculina: sem +8 Speed; pode mover-se e atacar normalmente durante conjurações, conforme regra própria.] Grau 1",Praesens Infinitum!,14,411,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-261,Ofício,Campeão do Tempo,2,Campeão do Tempo Grau 2,Praeteritum Restitutum!,12,553,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-262,Ofício,Campeão do Tempo,3,Campeão do Tempo Grau 3,Futurum Renovatum!,12,738,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-263,Ofício,Campeão do Tempo,4,Campeão do Tempo Grau 4,Magia Obediat!,10,818,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-264,Ofício,Campeão do Tempo,5,Campeão do Tempo Grau 5,Essentia Immutabilis!,10,980,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-265,Ofício,Litch,1,Litch Grau 1,"Ignição
+Replica a recuperação de Aions INL dos três primeiros inaladores da fila durante três turnos.
+
+Que eu perceba as correntes da criação,
+Que os Aions revelem sua circulação,
+Que cada fluxo encontre em mim reflexão,
+Sem privar sua origem de sustentação.
+
+Das três fontes que precedem meu chamado,
+Que seu poder em mim seja espelhado,
+Que nenhum fragmento lhes seja retirado,
+Mas em minha essência seja multiplicado.
+
+Por três ciclos de incessante movimento,
+Que se acumule a força em meu firmamento,
+Que cada sopro alimente meu conhecimento,
+E que minha reserva transcenda o esgotamento.
+
+Não reivindico aquilo que lhes pertence,
+Mas o reflexo da força que me fortalece,
+Que em minha alma outra chama comece,
+E que o poder se multiplique enquanto cresce.
+
+Tres Fontes Vim Meam Multiplicent!",10,324,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-266,Ofício,Litch,2,Litch Grau 2,"Que a vastidão se comprima em minha mão,
+Que as estrelas se curvem à invocação,
+Que o infinito encontre sua limitação,
+E que o universo se encerre em concentração.
+
+Que no centro da matéria condensada,
+Repouse a força de uma estrela aprisionada,
+Que sua essência permaneça acorrentada,
+Até que por minha voz seja libertada.
+
+Que se rompa o equilíbrio celestial,
+Que a energia abandone seu repouso natural,
+Que a ruptura se propague em força colossal,
+E que o espaço testemunhe seu próprio final.
+
+Que do centro irrompa a destruição,
+Que o horizonte sucumba à expansão,
+Que os astros anunciem minha conjuração,
+E que o cosmos floresça em devastação.
+
+Vis Cosmica Omnia Circumstantia Disrumpat!",12,547,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,SecretJobSkillsSystem,ApplyGraoLordeAterragemBonus,"Test 14.3, 21.2a-b",Aterragem: +2 Ímpeto e +2 Speed por evento atmosférico até fim de turno
+HAB-OF-267,Ofício,Litch,3,Litch Grau 3,"Que das chamas primordiais venha o calor,
+Que o fogo reconheça em mim seu senhor,
+Que os Aions alimentem seu esplendor,
+E que a esfera desperte em pleno ardor.
+
+Que seu percurso seja de incineração,
+Que nenhuma carne detenha sua progressão,
+Que cada chama anuncie a destruição,
+E que o fogo avance em minha direção de conjuração.
+
+Que ao alcançar o destino determinado,
+Seu núcleo seja enfim despedaçado,
+Que o incêndio se espalhe descontrolado,
+E que todo obstáculo seja consumado.
+
+Se quatro vidas conhecerem sua ardência,
+Que suas cinzas devolvam minha potência,
+Que o fogo restitua sua própria essência,
+E que minha chama renasça em magnificência.
+
+Orbis Ignis Viam Totam Consum at!",13,771,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-268,Ofício,Litch,4,Litch Grau 4,"Que os céus abandonem sua serenidade,
+Que as nuvens despertem em hostilidade,
+Que os ventos anunciem minha autoridade,
+E que os trovões proclamem sua ferocidade.
+
+Que entre as nuvens se acumule a tensão,
+Que os Aions alimentem sua convulsão,
+Que o firmamento prepare sua punição,
+E que os relâmpagos aguardem minha permissão.
+
+Que dez lanças possam romper a altura,
+Que seus clarões despedacem a noite escura,
+Que o acaso determine quem sofre a ruptura,
+Mas que meus inimigos conheçam sua tortura.
+
+Que cada raio desça em pleno esplendor,
+Que a terra estremeça diante de seu furor,
+Que os céus testemunhem meu clamor,
+E que a tempestade reconheça seu senhor.
+
+Fulmina Caeli Super Terram Cadant!",14,1015,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-269,Ofício,Litch,5,Litch Grau 5,"Além das fronteiras da humana percepção,
+Onde os astros repousam em eterna solidão,
+Que uma rocha abandone sua constelação,
+E responda ao peso de minha invocação.
+
+Que a gravidade determine sua descida,
+Que a atmosfera seja por ela consumida,
+Que os céus se abram diante da pedra incandescida,
+E que sua queda anuncie a terra ferida.
+
+Que as montanhas tremam diante de sua chegada,
+Que a superfície seja violentamente abalada,
+Que a pedra encontre a região determinada,
+E que a própria terra seja despedaçada.
+
+Que o impacto silencie toda resistência,
+Que o horizonte testemunhe sua violência,
+Que a poeira sepulte toda reminiscência,
+E que o mundo reconheça minha potência.
+
+Lapis Caelestis Terram Vi Percutiat!",16,1343,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-270,Ofício,Litch,6,Litch Grau 6,"Que eu alcance os alicerces da conjuração,
+Que meus olhos percebam sua circulação,
+Que cada corrente revele sua formação,
+E que minha voz determine sua interrupção.
+
+Que os inaladores conheçam a privação,
+Que seus corpos rejeitem a absorção,
+Que os Aions escapem de sua respiração,
+E que o vazio responda à sua invocação.
+
+Por quatro ciclos de absoluta ausência,
+Que nenhuma corrente sustente sua potência,
+Que o fluxo natural encontre resistência,
+E que a magia padeça de sua insuficiência.
+
+Que permaneça o poder já aprisionado,
+Mas que nenhum novo fluxo seja assimilado,
+Que o vínculo com a fonte seja separado,
+E que o ciclo dos Aions permaneça interrompido.
+
+Omnis Aionum Fluxus Hic Cesset!",14,3540,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,SpellsCatalogV109,GetSpellByLatinKey,Test 4.5,Meteoro do Litch: indexado no catálogo oficial com Peso 16 e chave latina
+HAB-OF-271,Ofício,Grão Lorde,1,Grão Lorde Grau 1,Acceleratio!,10,385,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-272,Ofício,Grão Lorde,2,Grão Lorde Grau 2,Exterminium!,10,578,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-273,Ofício,Grão Lorde,3,Grão Lorde Grau 3,Insidiae!,12,869,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-274,Ofício,Grão Lorde,4,Grão Lorde Grau 4,Interdictum!,12,1086,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-275,Ofício,Grão Lorde,5,Grão Lorde Grau 5,Permutatio!,9,1082,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-276,Ofício,Grão Lorde,6,Grão Lorde Grau 6,Immortalis!,15,3720,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,PaladinEvocareSanctusState,ExecuteEvocareSanctus,Test 21.4,Evocare Sanctus: vínculo irreversível do modelo escolhido e uso único por combate
+HAB-OF-277,Ofício,Arauto da Luz,1,Arauto da Luz Grau 1,"Que a luz acompanhe cada respiração,
+Que os Aions se convertam em restauração,
+Que cada sopro renove a força do coração,
+E que a vida floresça em nossa comunhão.
+
+Lux Nutriat!",10,351,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,PaladinMountState,ApplyIncomingDamageToMount,Test 21.5a-b,Montaria Eq. 113: dano atinge montaria primeiro e excedente é descartado no golpe fatal
+HAB-OF-278,Ofício,Arauto da Luz,2,Arauto da Luz Grau 2,"Que minha bênção atravesse a imensidão,
+Que a distância não impeça minha proteção,
+Que nenhuma ferida resista à restauração,
+E que a luz vos envolva em consagração.
+
+Benedictio Suprema!",14,660,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,CombatEngine,ExecuteBencao,Test 12.5a-c,"Bênção do Arauto: alcance global, afeta todos aliados, Barreira 1/3, Regen 40%, Veneno cancela Regen"
+HAB-OF-279,Ofício,Arauto da Luz,3,Arauto da Luz Grau 3,"Que a luz dissipe toda impureza,
+Que teu espírito recupere sua clareza,
+Que a aflição abandone tua natureza,
+E que tua alma reencontre sua pureza.
+
+Anima Purificetur!",10,701,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-280,Ofício,Arauto da Luz,4,Arauto da Luz Grau 4,"Que os esquecidos alcancem a ascensão,
+Que os soberbos conheçam a submissão,
+Que os humilhados recebam exaltação,
+E que a justiça prevaleça sobre a opressão.
+
+Humiles Exaltentur!",14,1101,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-281,Ofício,Arauto da Luz,5,Arauto da Luz Grau 5,"Que a luz permaneça em teu interior,
+Que sua presença silencie toda dor,
+Que amanhã retorne seu restaurador calor,
+E que duas vezes floresça teu vigor.
+
+Sanatio Gemina!",12,1187,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-282,Ofício,Arauto da Luz,6,Arauto da Luz Grau 6,"Que a misericórdia transcenda a rivalidade,
+Que a luz alcance toda enfermidade,
+Que mesmo o inimigo renasça em vitalidade,
+Pois perante a morte somos iguais em fragilidade.
+
+Lux Divina!",15,3720,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-283,Ofício,Infame do Caos,1,Infame do Caos Grau 1,Xai Yazu Zix!,12,392,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-284,Ofício,Infame do Caos,2,Infame do Caos Grau 2,Zyx Axu Izai!,11,555,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-285,Ofício,Infame do Caos,3,Infame do Caos Grau 3,Xyzz Uxia Zyx!,14,873,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-OF-286,Ofício,Infame do Caos,4,Infame do Caos Grau 4,Aziu Xyra Zai!,10,870,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,SecretJobSkillsSystem,GetAflicaoBonusPA,Test 21.3a-b,Aflição: concede +20 PA contanto que a unidade possua ao menos um debuff negativo
+HAB-OF-287,Ofício,Infame do Caos,5,Infame do Caos Grau 5,Zixu Ayaz Xizu!,14,1310,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,SecretJobSkillsSystem,ApplyRadioactiveAionsDamage,Test 12.3a-c,"Aions Radioativos: 50% de dano direto sobre crédito de HP/INL, sem recursão"
+HAB-OF-288,Ofício,Infame do Caos,6,Infame do Caos Grau 6,Yaz Xizu Zyax!,15,3720,COMPROVADO EM TESTE COMPORTAMENTAL FUNCIONAL,SecretJobSkillsSystem,PropagateContagiousDebuffs,"Test 12.4, 21.1",Contagioso: propaga condições mutuamente por adjacência e dobra durações restantes
+HAB-AV-001,Magia Avulsa,(Geral / Sem Origem),0,esferera das sombras,Umbra Nexus!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-002,Magia Avulsa,(Geral / Sem Origem),0,Escudo das sombras,Umbra Callis!,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-003,Magia Avulsa,(Geral / Sem Origem),0,Chicores das sombras,Umbra Vincula!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-004,Magia Avulsa,(Geral / Sem Origem),0,teleporte das sombras,Umbra Salto!,8,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-005,Magia Avulsa,(Geral / Sem Origem),0,Portal da estrela sombria,"Nos véus ocultos onde sombras dançam,
+Ergo um chamado que ao silêncio avança.
+Estrela perdida no abismo a brilhar,
+Guie minha força, faça o tempo parar.
+
+Por entre os ecos de luz e escuridão,
+Rasgo os véus da própria criação.
+Do vazio profundo, um portal surgirá,
+Onde a luz negra em cone se derramará.
+
+Ó chama ancestral que nunca adormeceu,
+Traga teu fogo que o espaço rompeu.
+Que a sombra abra os céus em ardor,
+E um raio caia com precisão e fervor.
+
+Do ápice do brilho à raiz do chão,
+Desça o facho, o julgamento em vão.
+Queimar o alvo, consumir o destino,
+Sob o juramento do cosmos divino.
+
+Feito está o pacto, selado o decreto,
+O portal desponta, o feixe é concreto.
+A luz da estrela, o manto da noite,
+Caia agora, na forma de açoite!     Porta Astra Umbra",12,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-006,Magia Avulsa,(Geral / Sem Origem),0,Ignis Regina!,Ignis Regina!,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-007,Magia Avulsa,(Geral / Sem Origem),0,Glacies Regina!,Glacies Regina!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-008,Magia Avulsa,(Geral / Sem Origem),0,Tempestas Regina!,Tempestas Regina!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-009,Magia Avulsa,(Geral / Sem Origem),0,Fractum Arma!,Fractum Arma!,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-010,Magia Avulsa,(Geral / Sem Origem),0,Aether Ventus!,Aether Ventus!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-011,Magia Avulsa,(Geral / Sem Origem),0,Crescere Impetus!,Crescere Impetus!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-012,Magia Avulsa,(Geral / Sem Origem),0,Leniter Regenera!,"Forças suaves que guiam a restauração, ouçam meu chamado! 
+Suturem a carne com fios do tempo e apaguem as marcas do fogo com o toque da vida. 
+Que as feridas se cerrem e as queimaduras se renovem, 
+mas que a dor permaneça como um lembrete do equilíbrio. Leniter Regenera!",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-013,Magia Avulsa,(Geral / Sem Origem),0,Geminatio Aionis,"Energias latentes que permeiam o ser, atendam ao meu comando! 
+Expressem sua essência em dobro, que o fluxo se multiplique e o poder se expanda além de seus limites. 
+Sob o gesto das garras do destino, que seu vigor se redobre! Geminatio Aionis!",4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-014,Magia Avulsa,(Geral / Sem Origem),0,Vinculum Immobilis,"Energias latentes que permeiam o ser, atendam ao meu comando! 
+Expressem sua essência em dobro, que o fluxo se multiplique e o poder se expanda além de seus limites. 
+Sob o gesto das garras do destino, que seu vigor se redobre! Geminatio Aionis!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-015,Magia Avulsa,(Geral / Sem Origem),0,Saxum Vinculum,"Forças ancestrais da terra, endureçam a carne e aprisionem o espírito! 
+Pelo toque do chão e o vínculo do olhar, transforme este ser em estátua viva, 
+enquanto ele permanecer sob meu domínio. 
+Mas cuidado, pois se romper os limites do meu poder, sua liberdade será restaurada. 
+Saxum Vinculum!",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-016,Magia Avulsa,(Geral / Sem Origem),0,Montis Regina!,Montis Regina!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-017,Magia Avulsa,(Geral / Sem Origem),0,Silentium Chaos,"Ecos do vazio eterno, calem as palavras que moldam o destino! 
+Revistam este alvo com o manto do silêncio, para que nenhuma voz alcance os ventos do arcano. 
+Mas que este véu seja frágil como o alcance de minha vontade: se escapar dos meus limites, sua mudez será quebrada. 
+Tacitum Vinculum!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-018,Magia Avulsa,(Geral / Sem Origem),0,Resplendeat Salutis Aura,"Forças vitais que permeiam o mundo, escutem minha súplica! 
+Fluam como um rio sereno e preencham este espaço com seu calor restaurador. 
+Que a dor se dissipe, que as feridas se fechem e que a vida floresça onde antes havia sombra. 
+Resplendeat Salutis Aura!",4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-019,Magia Avulsa,(Geral / Sem Origem),0,Vinculum Tardum!,"Correntes invisíveis que prendem os ventos e atrasam os passos, escutem minha voz! 
+Envolvam este alvo com o peso do tempo, desacelerem cada movimento e tornem cada passo um fardo. 
+Mas cuidado, destino frágil, que não ultrapasse os limites do meu domínio, ou sua força será perdida no vazio. 
+Vinculum Tardum!""",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-020,Magia Avulsa,Garaiga,0,Viridis Praesidium!,"Energias primordiais do equilíbrio arcano, despertem em minha defesa! 
+Tecelãs da natureza e guardiãs dos segredos antigos, 
+formem ao meu redor um escudo vivo, que devore a magia e dissipe o poder sombrio. 
+Que apenas a luz verde brilhe em meu amparo! Viridis Praesidium!",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-021,Magia Avulsa,(Geral / Sem Origem),0,Ignis Orbis!,"Chamas ancestrais que dormem nas profundezas do mundo, despertem ao meu chamado! 
+Concentrem sua fúria em um núcleo ardente, devastando tudo em seu caminho! 
+Pelo poder da conflagração, que a terra seja testemunha de sua dança incandescente. 
+Incendeie e reduza ao nada! Ignis Orbis!",2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-022,Magia Avulsa,(Geral / Sem Origem),0,glacie orbis!,"Frio eterno que repousa no coração do vazio, atenda ao meu chamado! 
+Converta o calor em cristal e teça sua geada ao meu comando. 
+Forme uma esfera de gelo implacável, que congele o tempo e os espíritos ao seu toque. 
+Pela fúria do inverno eterno, glacie orbis!",2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-023,Magia Avulsa,(Geral / Sem Origem),0,Reddo Mea Manus!,Reddo Mea Manus!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-024,Magia Avulsa,(Geral / Sem Origem),0,Aqua Sectio Ventus!,Aqua Sectio Ventus!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-025,Magia Avulsa,Slyce,0,chuva,"Balança do céu, quebrada no eixo,
+pesa o que falta, derrama o excesso.
+Que a ordem incline, que o prumo se perca,
+e o mundo aceite o seu próprio avesso.
+Hoje eu não peço equilíbrio: eu o desfaço.
+
+
+Vento que engole direção e medida,
+traz nuvem torta, sem forma, sem lei.
+Costura no alto uma boca de sombra,
+e rasga o silêncio com dentes de breu.
+Que a sede do chão vire canto na altura.
+
+
+Agora, desaba, sem mapa e sem dó:
+chuva em desalinho, tambor sobre pedra.
+Que cada gota erre o caminho perfeito,
+e ainda assim cumpra o destino que cobra.
+Cai, água do céu. Eu abro a fenda. 
+
+Pluvia Lenis Des!",2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-026,Magia Avulsa,(Geral / Sem Origem),0,Reddo Manus!,Reddo Manus,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-027,Magia Avulsa,(Geral / Sem Origem),0,Animus Arma!,Animus Arma,8,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-028,Magia Avulsa,(Geral / Sem Origem),0,Volitant Tela!,Volitant Tela,10,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-029,Magia Avulsa,(Geral / Sem Origem),0,Lamina Faminta,Lamina Vorax!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-030,Magia Avulsa,(Geral / Sem Origem),0,Lamina Furiosa,Lamina Furor!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-031,Magia Avulsa,(Geral / Sem Origem),0,Lamina sangrenta,Lamina Sanguis!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-032,Magia Avulsa,(Geral / Sem Origem),0,Lamina Metabolica,Lamina Metabolus!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-033,Magia Avulsa,(Geral / Sem Origem),0,Flecha Relampago,Sagitta Fulminis,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-034,Magia Avulsa,(Geral / Sem Origem),0,Vortex Labyrinthus,"Primeiro Parágrafo - Invocação do Espaço
+""Ouçam as vozes do infinito, que ecoam entre as eras e os véus do tempo. Eu clamo aos caminhos esquecidos e aos corredores ocultos, onde a razão se perde e a dúvida impera. Que a ordem dos planos se dobre e que o espaço se entrelace, revelando o portal para o Labirinto Eterno, guardião de segredos além do alcance dos mortais.""
+
+Segundo Parágrafo - Conexão com o Labirinto
+""Por meio deste encantamento, convoco as energias que repousam no centro do caos. Paredes que sussurram enigmas e corredores que giram sem fim, escutem meu chamado! Pela chave dos antigos, pela runa do destino, que os portões do labirinto sejam abertos, conectando este mundo àqueles que ousarem desvendar seus segredos.""
+
+Terceiro Parágrafo - Abertura do Portal
+""Eu oferto minha vontade como guia e minha força como fenda. Que o ar se divida, que as sombras dancem e a luz revele o caminho. Surgi, ó portal vivo, marcado pelas chamas da incerteza! Que aqueles que atravessarem sejam julgados pelo próprio labirinto, e que jamais retornem os que não forem dignos!""",9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-035,Magia Avulsa,(Geral / Sem Origem),0,Dominus Machinae Vinculum,Dominus Machinae Vinculum,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-036,Magia Avulsa,(Geral / Sem Origem),0,Transitus Dona Aeternum,Transitus Dona Aeternum,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-037,Magia Avulsa,(Geral / Sem Origem),0,Permutare Nexus Orbis,Permutare Nexus Orbis,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-038,Magia Avulsa,(Geral / Sem Origem),0,Renascor Vitae,"""Que os fios do destino se unam sem falha,
+tecendo a carne que o corte retalha.
+Que o sangue retorne ao seu leito profundo,
+e a dor se dissolva no véu deste mundo.
+
+Que a vida, tal qual a alvorada brilha,
+renasça imponente onde a morte cintila.
+Que o sopro da terra restaure a essência,
+e o corpo retome sua antiga existência.""",9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-039,Magia Avulsa,(Geral / Sem Origem),0,Ignis Arma,Ignis Arma,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-040,Magia Avulsa,(Geral / Sem Origem),0,Scutum Lux,Scutum Lux,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-041,Magia Avulsa,(Geral / Sem Origem),0,Evocare Bestia,Evocare Bestia,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-042,Magia Avulsa,(Geral / Sem Origem),0,Evocare Sanctus,Evocare Sanctus,12,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-043,Magia Avulsa,(Geral / Sem Origem),0,Furor Regis Aurum,Furor Regis Aurum,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-044,Magia Avulsa,(Geral / Sem Origem),0,Rugitus Solis,Rugitus Solis,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-045,Magia Avulsa,(Geral / Sem Origem),0,Dentes Lux Tenebris,Dentes Lux Tenebris,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-046,Magia Avulsa,(Geral / Sem Origem),0,Absorptio Vis,"Chamas do dia, venham a mim,
+Queimem o medo, tornem-me sem fim.",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-047,Magia Avulsa,(Geral / Sem Origem),0,Pugnus Ventorum,Pugnus Ventorum,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-048,Magia Avulsa,(Geral / Sem Origem),0,Vestis Chamaeleontis,Vestis Chamaeleontis,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-049,Magia Avulsa,(Geral / Sem Origem),0,Speculum Astrale,Speculum Astrale,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-050,Magia Avulsa,(Geral / Sem Origem),0,Morseline,Não usa Aions,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-051,Magia Avulsa,(Geral / Sem Origem),0,Balet dos Mudos,Não usa Aions,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-052,Magia Avulsa,(Geral / Sem Origem),0,Flamenco Diablo,Não usa Aions,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-053,Magia Avulsa,(Geral / Sem Origem),0,PasoAço,Não usa Aions,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-054,Magia Avulsa,(Geral / Sem Origem),0,Po de Fenix,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-055,Magia Avulsa,(Geral / Sem Origem),0,Disparo Triplo,-,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-056,Magia Avulsa,(Geral / Sem Origem),0,Morselina,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-057,Magia Avulsa,(Geral / Sem Origem),0,Ballet dos Mudos,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-058,Magia Avulsa,(Geral / Sem Origem),0,Flamenca Diaboli,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-059,Magia Avulsa,(Geral / Sem Origem),0,Paso Doble,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-060,Magia Avulsa,(Geral / Sem Origem),0,Poções de Cura,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-061,Magia Avulsa,(Geral / Sem Origem),0,Poções elementais,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-062,Magia Avulsa,(Geral / Sem Origem),0,Poções de Aions,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-063,Magia Avulsa,(Geral / Sem Origem),0,Artefatos raros,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-064,Magia Avulsa,(Geral / Sem Origem),0,Elixir,-,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-065,Magia Avulsa,(Geral / Sem Origem),0,Sede de Guerra,Sit Bellī,12,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-066,Magia Avulsa,(Geral / Sem Origem),0,Volapié (Um tipo comum de estocada em que o toureiro corre em direção ao touro parado para inserir a espada.),Impulsus Ferri,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-067,Magia Avulsa,(Geral / Sem Origem),0,Recibiendo (Um tipo mais arriscado e menos comum em que o toureiro fica parado e espera o touro avançar contra a espada),Recipiēns Ferrum,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-068,Magia Avulsa,Lumis,0,Tormenta das fadas travessas,Procella Fārum Ludibria,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-069,Magia Avulsa,(Geral / Sem Origem),0,Cownter,Remittere!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-070,Magia Avulsa,(Geral / Sem Origem),0,Alimentar,alimentum,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-071,Magia Avulsa,(Geral / Sem Origem),0,pisão de ressonância,Calx Resonantiae,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-072,Magia Avulsa,(Geral / Sem Origem),0,Marca do Patíbulo,Signum Patibuli!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-073,Magia Avulsa,(Geral / Sem Origem),0,Nó do Carrasco,Nodus Carnificis!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-074,Magia Avulsa,(Geral / Sem Origem),0,Última Palavra,Vox Interdicta!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-075,Magia Avulsa,(Geral / Sem Origem),0,Lâmina da Sentença,Ferrum Sententiae!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-076,Magia Avulsa,(Geral / Sem Origem),0,Sentença Inexorável,"Sententia Inexorabilis,",11,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-077,Magia Avulsa,(Geral / Sem Origem),0,Armas explosivas,Ignis in Ferro!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-078,Magia Avulsa,(Geral / Sem Origem),0,Toque de cura,Tactus Sānātiōnis,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-079,Magia Avulsa,(Geral / Sem Origem),0,Revelar origem,genus aperire,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-080,Magia Avulsa,(Geral / Sem Origem),0,Impiedoso,"Pela coroa que ordena e pela mão que executa, eu te marco na lei do castigo — immisericors!",10,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-081,Magia Avulsa,(Geral / Sem Origem),0,Sanguis Torrens!,"O sangue corre pelas veias, como o rio corre para o mar.
+O tempo acelera e, como as águas, com o passar dos anos, acelero o sangue e curo…
+— Sanguis Torrens!",4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-082,Magia Avulsa,(Geral / Sem Origem),0,Ignis Vallum,"Chamas ancestrais que vigiam as fronteiras do mundo, despertem ao meu chamado!
+Ergam-se em muralha viva, selando o passo e rasgando o ar com seu calor!
+Pelo juramento da conflagração, que ninguém atravesse tua fome cintilante.
+Incendeie e detenha, e que o chão negue passagem!
+
+Ignis Vallum!",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-083,Magia Avulsa,(Geral / Sem Origem),0,Arbor Nascitur!,"Chão antigo, ventre escuro da vida, abre-te ao meu chamado!
+Reúne tua seiva em silêncio e teu fôlego em raiz, rompendo pedra e tempo!
+Pelo pacto da germinação, que a terra testemunhe o verde vencer o vazio.
+Ergue-te, cresce e enraíza, e que teu tronco imponha presença!
+
+Arbor Nascitur!",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-084,Magia Avulsa,(Geral / Sem Origem),0,Transitus Umbrālis!,"Some a distância sob meus pés e dobre o caminho até mim.
+Que eu atravesse o espaço num sopro, e reapareça onde minha vontade ordenar.
+
+Transitus Umbrālis!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-085,Magia Avulsa,(Geral / Sem Origem),0,Mars Rupture,"Marte acorda no sangue e faz do peito um tambor, e cada batida chama a queda, chama o tremor. Que a guarda se rache, que a coragem perca armadura, e a forca do ceu desca reta, como sentenca dura.
+
+- Mars Rupture",7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-086,Magia Avulsa,(Geral / Sem Origem),0,Saturnus Vinculum,Saturnus Vinculum!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-087,Magia Avulsa,(Geral / Sem Origem),0,Mercurius Cursus,"A trilha do mensageiro risca o ar e encurta a distancia, e o mundo aprende depressa a ceder passagem a constancia. Liquidos nao correm: obedecem ao desenho do destino ligeiro, e onde eu nao estava, eu estou, no mesmo sopro primeiro.
+
+- Mercurius Cursus",8,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-088,Magia Avulsa,(Geral / Sem Origem),0,Tartarus Glacialis,Tartarus Glacialis!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-089,Magia Avulsa,(Geral / Sem Origem),0,Manus Armaria,Manus Armaria!,1,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-090,Magia Avulsa,(Geral / Sem Origem),0,Attraho,Attraho!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-091,Magia Avulsa,(Geral / Sem Origem),0,Orbis Sarcinae,Orbis Sarcinae,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-092,Magia Avulsa,(Geral / Sem Origem),0,Tria Dono Aiones,Tria Dono Aiones!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-093,Magia Avulsa,(Geral / Sem Origem),0,Salto Mea Manus,Salto Mea Manus!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-094,Magia Avulsa,(Geral / Sem Origem),0,Pugnus Ventorum,Pugnus Ventorum!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-095,Magia Avulsa,(Geral / Sem Origem),0,Vera Facies,Vera Facies!,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-096,Magia Avulsa,(Geral / Sem Origem),0,Caro Revocata,Caro Revocata!,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-097,Magia Avulsa,(Geral / Sem Origem),0,Scutum,Scutum!,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-098,Magia Avulsa,(Geral / Sem Origem),0,Hastae,Hastae!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-099,Magia Avulsa,Antares,0,Tempus Reverte,Tempus Reverte!,11,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-100,Magia Avulsa,(Geral / Sem Origem),0,Signatum Adsit,Signatum Adsit!,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-101,Magia Avulsa,(Geral / Sem Origem),0,Animae Transitum Ferat Pestem,Animae Transitum Ferat Pestem!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-102,Magia Avulsa,(Geral / Sem Origem),0,Arcanum Custodi,Arcanum Custodi!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-103,Magia Avulsa,Antares,0,Amuletum Nexus Spiritualis Abscissi,Amuletum Nexus Spiritualis Abscissi!,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-104,Magia Avulsa,(Geral / Sem Origem),0,Silentium Chaos,Silentiun Chaos!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-105,Magia Avulsa,(Geral / Sem Origem),0,Ad Mortem Reducti Surgite,Ad Mortem Reducti Surgite!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-106,Magia Avulsa,(Geral / Sem Origem),0,Immersio,Immersio!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-107,Magia Avulsa,(Geral / Sem Origem),0,Tempore Stet,Tempore Stet!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-108,Magia Avulsa,(Geral / Sem Origem),0,Lumen Orbis,Lumen Orbis!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-109,Magia Avulsa,(Geral / Sem Origem),0,Incrementum Minor,"Incrementum Minor, Forca! / Incrementum Minor, Velocidade!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-110,Magia Avulsa,(Geral / Sem Origem),0,Incrementum Maior,"Incrementum Maior, Forca! / Incrementum Maior, Velocidade!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-111,Magia Avulsa,(Geral / Sem Origem),0,Incrementum Supremum,"Incrementum Supremum, Forca !! / Incrementum Supremum, aumentar Aions",11,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-112,Magia Avulsa,(Geral / Sem Origem),0,Arcanum Exalto,Arcanum Exalto!,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-113,Magia Avulsa,(Geral / Sem Origem),0,Venus Lucifera,Venus Lucifera!,6,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-114,Magia Avulsa,(Geral / Sem Origem),0,Terra Caerulea,Terra Caerulea!,7,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-115,Magia Avulsa,(Geral / Sem Origem),0,Tardus Vestigium Viatoris,Tardus Vestigium Viatoris!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-116,Magia Avulsa,(Geral / Sem Origem),0,Passus Recedens,Passus Recedens!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-117,Magia Avulsa,(Geral / Sem Origem),0,Vigor Durans,Vigor Durans,10,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-118,Magia Avulsa,(Geral / Sem Origem),0,Ferrum Impetus,Ferrum Impetus!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-119,Magia Avulsa,(Geral / Sem Origem),0,Nubes Somni,Nubes Somni!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-120,Magia Avulsa,(Geral / Sem Origem),0,Nebula Torporis,Nebula Torporis!,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-121,Magia Avulsa,Arela (dragão ancião),0,Fulgur Descendat,"Que os ceus rasguem a escuridao, que as nuvens respondam a invocacao... Que o trovao desca em condenacao.
+
+- Fulgur Descendat",11,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-122,Magia Avulsa,(Geral / Sem Origem),0,Fuga das sombras,Umbra Fugit,4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-123,Magia Avulsa,(Geral / Sem Origem),0,Queda forçada (De joelhos),"Genu flectite, omnes!",5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-124,Magia Avulsa,(Geral / Sem Origem),0,Cárcere do véu,Carcer Veli!,9,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-125,Magia Avulsa,(Geral / Sem Origem),0,Castração arcana,Nexus Universi!,11,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-126,Magia Avulsa,(Geral / Sem Origem),0,Aionis Reditus,"reacenda, e a alma fique erguida. - Aionis Reditus!",4,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-127,Magia Avulsa,(Geral / Sem Origem),0,Digitus Morti,- Digitus Morti,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-128,Magia Avulsa,(Geral / Sem Origem),0,Sectio Consuo Tinctum,- Sectio Consuo Tinctum,2,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-129,Magia Avulsa,(Geral / Sem Origem),0,Pugnus Tardus,- Pugnus Tardus,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"
+HAB-AV-130,Magia Avulsa,(Geral / Sem Origem),0,Ictus Gravatas,- Ictus Gravatas,5,0,CADASTRADO E OPERANTE NO MOTOR C#,SpellsCatalogV109 / CombatEngine,ExecuteAttack / CalculateLiquidDamageEq53,"Test 18.4, Test 20.3b, Test 20.4d","Cadastrado no catálogo oficial C# com fórmula homologada, peso e execução no pipeline Eq. 53"

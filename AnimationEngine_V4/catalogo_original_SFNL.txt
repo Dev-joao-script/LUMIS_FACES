@@ -1,0 +1,430 @@
+Estado do personagem:
+
+1. CONDIÇÕES POSTURAIS
+CPA | Condição normal | Mantém a aparência e a postura naturais, sem alterações físicas.
+CPB | HP crítico | Permanece abaixado, com uma mão no peito e sinais de fraqueza quando está em repouso.
+CPC | Adormecendo | Perde a consciência e abaixa o corpo até assumir a posição de sono.
+CPD | Dormindo | Permanece adormecido, com olhos fechados e movimentos respiratórios discretos.
+CPE | Despertando | Abre os olhos e recupera gradualmente a postura normal.
+CPF | Paralisando | Enrijece progressivamente até perder a capacidade de movimentar o corpo.
+CPG | Paralisado | Permanece rígido e imóvel.
+CPH | Recuperando da paralisia | Recupera gradualmente a mobilidade dos membros.
+CPI | Morrendo | Perde as forças e cai ao chão.
+CPJ | Morto | Permanece caído, sem movimentos.
+CPK | Ressuscitando | Recupera a consciência e se ergue do chão.
+CPL | Sendo suspenso | É erguido involuntariamente, perdendo o contato com o chão.
+CPM | Suspenso no ar | Permanece no ar, sem apoio e com os membros pendentes fica se movendo agitando braços e pernas com cara assutada.
+CPN | Caindo de altura | Desce involuntariamente pelo ar em direção ao chão.
+CPO | Aterrissando | Toca o chão e absorve o impacto da queda.
+
+2. RESTRIÇÕES FÍSICAS
+
+RFA | Congelamento dos pés: entrada | Cristais de gelo crescem ao redor dos membros inferiores e os prendem ao chão.
+RFB | Congelamento dos pés: repouso | Permanece com os membros inferiores congelados, mantendo o tronco livre.
+RFC | Congelamento dos pés: ataques por arma | Executa o ataque correspondente à arma sem deslocar os membros inferiores presos.
+RFD | Congelamento dos pés: conjuração | Executa os gestos de conjuração mantendo os membros inferiores presos.
+RFE | Congelamento dos pés: sofrer dano | Reage ao impacto com o tronco e os braços, mantendo a base presa ao gelo.
+RFF | Congelamento dos pés: libertação | O gelo se rompe ou desaparece, liberando os membros inferiores.
+RFG | Sombras: aprisionamento | Sombras envolvem e prendem os membros afetados do personagem.
+RFH | Sombras: repouso aprisionado | Permanece preso pelas sombras, respeitando os limites de movimento dos membros afetados.
+RFI | Sombras: ataques permitidos | Executa ataques compatíveis com os membros que permanecem livres.
+RFJ | Sombras: sofrer dano | Reage ao impacto sem atravessar ou romper as sombras que o prendem.
+RFK | Sombras: libertação | As sombras se desfazem, permitindo recuperar a mobilidade.
+RFL | Braços aprisionados (proposta) | Permanece com os braços contidos, limitando gestos e empunhaduras.
+RFM | Corpo completamente aprisionado (proposta) | Permanece com tronco e membros contidos, sem movimentos voluntários amplos.
+
+3. TRANSFORMAÇÕES
+
+TRA | Zombie: transformação e biblioteca corporal | Assume aparência morta-viva, preservando essa aparência em todas as ações compatíveis.
+TRB | Vampiro: transformação e biblioteca corporal | Assume aparência palida e ganha azinhas de morcego (bem pequenas) pequenas nas costas , preservando essa aparência em todas as ações compatíveis.
+TRD | Petrificado | Permanece com aparência de pedra, respeitando as ações permitidas para sua unidade.(4 frames parado. não fabricar ações para ele).
+TRG | Sapo: biblioteca compartilhada | Utiliza a aparência e as animações compartilhadas de sapo nas ações permitidas.(este so se move Pulando e fica parado. não criar outras ações alem dessas duas)
+TRJ | Etéreo: aparência persistente | Mantém aparência espiritual e translúcida durante as ações compatíveis.
+
+4. FORMAS EXCLUSIVAS (exclusivo de alguns personagens, quando forem ser feitas será avisado)
+
+FEA | Procella normal | Assume a forma fantasmagórica da Procella a partir da aparência normal, durante a técnica.
+FEB | Paladino montaria 1: Normal/Zombie/Vampiro | Executa as ações montadas na primeira criatura, preservando a aparência normal, morta-viva ou vampírica.
+FEC | Paladino montaria 2: Normal/Zombie/Vampiro | Executa as ações montadas na segunda criatura, preservando a aparência normal, morta-viva ou vampírica.
+FED | Paladino montaria 3: Normal/Zombie/Vampiro | Executa as ações montadas na terceira criatura, preservando a aparência normal, morta-viva ou vampírica.
+FEE | Float normal | Mantém a aparência normal enquanto flutua e executa as ações compatíveis sem apoio no chão.
+FEF | Float Vampiro | Mantém a aparência vampírica enquanto flutua e executa as ações compatíveis sem apoio no chão.
+
+Ações em cada estado:
+
+pra cada conição acima deve haver 8 folhas de sprites em angulos diferentes manter sempre a fidelidade do personagem e da condição visual acima em que ele se encontra.: 
+
+
+1. PERMANÊNCIAS (IDLE) 4 frames Cada folha PNG possui 8192 × 1024 pixels, divididos em oito quadros de 1024 × 1024, com transparência real (SEM BG).
+O personagem so pode ser desenhado com arma em sprites que sitem uma arma.
+
+001 | Parado normalmente | Permanece em pé, relaxado, com movimentos naturais.
+002 | Gingado de combate | Mantém postura de combate, piscando e respirando.
+003 | HP crítico | Permanece abaixado, com a mão no peito.
+004 | Postura defensiva | Mantém o corpo preparado para bloquear ataques.
+005 | Concentrado em conjuração | Sustenta a postura de concentração mágica.
+006 | Mirando com arma | Mantém a arma apontada para o alvo.
+007 | Ajoelhado | Permanece apoiado sobre um ou ambos os joelhos.
+008 | Sentado | Permanece sentado em repouso.
+009 | Dormindo | Permanece deitado e adormecido.
+010 | Morto | Permanece caído e imóvel.
+011 | Petrificado | Permanece imóvel, convertido em pedra.
+012 | Paralisado | Mantém o corpo rígido e imóvel.
+013 | Congelado pelos pés | Mantém os pés presos no gelo e o tronco livre.
+014 | Aprisionado por sombras | Permanece contido por sombras.
+015 | Suspenso involuntariamente | Permanece no ar sem controle do corpo.
+016 | Levitando | Flutua de maneira controlada.
+017 | Montado | Permanece sobre uma criatura.
+018 | Submerso | Permanece abaixo da superfície da água.(apenas cabeça pra fora)
+
+2. MOVIMENTAÇÕES
+
+019 | Caminhar | Desloca-se em passos naturais.
+020 | Correr | Desloca-se rapidamente em passadas alternadas.
+021 | Caminhar ferido | Caminha com dificuldade e postura abatida.
+022 | Caminhar para trás | Recua sem virar o corpo.
+023 | Caminhar lateralmente | Desloca-se de lado mantendo a orientação.
+024 | Cambalear | Avança com passos irregulares e desequilíbrio.
+025 | Rastejar | Desloca-se com o corpo próximo ao chão.
+026 | Saltar | Impulsiona o corpo para cima.
+027 | Saltar para frente | Salta em direção a um ponto à frente.
+028 | Saltar para trás | Salta para trás mantendo a orientação.
+029 | Cair de altura | Desce pelo ar em queda involuntária.
+030 | Aterrissar | Amortece o contato com o chão.
+031 | Rolar | Gira o corpo junto ao chão.
+032 | Esquivar | Desvia rapidamente o corpo de um ataque.
+033 | Investir contra alvo | Arranca rapidamente em direção ao alvo.
+034 | Escalar | Sobe uma superfície utilizando os membros.
+035 | Nadar | Desloca-se na água por movimentos corporais.
+036 | Mergulhar | Entra abaixo da superfície da água.
+037 | Emergir | Retorna à superfície da água.
+038 | Deslizar | Desloca-se sem passos, por deslizamento.
+039 | Levitar em movimento | Desloca-se flutuando sem tocar o chão.
+040 | Voar | Desloca-se pelo ar utilizando asas, quando existentes.
+041 | Decolar | Ergue-se do chão para iniciar o voo.
+042 | Pousar | Retorna do voo ao chão.
+043 | Teleportar (desaparecendo) | Desaparece do ponto de origem.
+044 | Teleportar (reaparecendo) | Materializa-se no destino.
+045 | Virar-se | Altera a orientação corporal.
+046 | Deslocar-se furtivamente | Avança discretamente com postura abaixada.
+
+3. ATAQUES DESARMADOS E NATURAIS
+
+047 | Socar | Golpeia o alvo com o punho.
+048 | Socar repetidamente | Executa uma sequência de socos.
+049 | Chutar | Golpeia o alvo com o pé.
+050 | Chutar girando | Gira o corpo e executa um chute.
+051 | Pisar | Golpeia o chão ou alvo com o pé.
+052 | Dar joelhada | Golpeia utilizando o joelho.
+053 | Dar cotovelada | Golpeia utilizando o cotovelo.
+054 | Dar cabeçada | Golpeia utilizando a cabeça.
+055 | Dar chifrada | Golpeia utilizando os chifres.
+056 | Morder | Ataca utilizando dentes ou presas.
+057 | Atacar com garras | Executa um golpe cortante com as garras.
+058 | Atacar com cauda | Golpeia com um movimento da cauda.
+059 | Constringir | Envolve e aperta o alvo com o corpo ou cauda.
+060 | Agarrar | Segura fisicamente outra unidade.
+061 | Arremessar personagem | Lança uma unidade previamente agarrada.
+062 | Empurrar personagem | Força o deslocamento de outra unidade.
+063 | Dar bote | Projeta o corpo rapidamente contra o alvo.
+064 | Dar coice | Golpeia utilizando membros posteriores.
+065 | Cuspir elemento | Expele energia elemental pela boca.
+066 | Rugir | Abre a boca e executa uma manifestação vocal intensa.
+
+4. ATAQUES COM ARMAS BRANCAS
+
+067 | Atacar com espada de uma mão | Executa um golpe empunhando a espada com uma mão.
+068 | Atacar com espada de duas mãos | Executa um golpe amplo segurando a espada com ambas as mãos.
+069 | Atacar com espada e escudo | Golpeia com a espada mantendo o escudo equipado.
+070 | Atacar com duas espadas | Golpeia utilizando duas lâminas.
+071 | Atacar com katana | Executa um corte com a katana.
+072 | Atacar sacando katana | Desembainha a katana durante o golpe.
+073 | Atacar com rapieira | Executa uma estocada precisa.
+074 | Atacar com adaga | Executa corte curto ou perfuração com a adaga.
+075 | Atacar com duas adagas | Golpeia alternando ou combinando as duas adagas.
+076 | Atacar com machado de uma mão | Executa golpe cortante com um machado leve.
+077 | Atacar com machado de duas mãos | Executa golpe pesado com ambas as mãos.
+078 | Atacar com dois machados | Golpeia utilizando dois machados.
+079 | Atacar com martelo de uma mão | Executa uma pancada com martelo de uma mão.
+080 | Atacar com martelo de duas mãos | Executa uma pancada pesada com ambas as mãos.
+081 | Atacar com maça | Executa golpe contundente com a maça.
+082 | Atacar com mangual | Movimenta o mangual em arco até o impacto.
+083 | Atacar com lança | Executa estocada utilizando a lança.
+084 | Atacar com alabarda | Executa corte ou golpe de haste com a alabarda.
+085 | Atacar com tridente | Executa estocada com o tridente.
+086 | Atacar com foice | Executa corte amplo com a foice.
+087 | Atacar com bastão | Executa golpe contundente com o bastão.
+088 | Atacar com cajado | Golpeia fisicamente com o cajado.
+089 | Atacar com varinha | Executa gesto ofensivo curto com a varinha.
+090 | Atacar com chicote | Estende o chicote em um golpe rápido.
+091 | Atacar com corrente | Lança e recolhe a corrente ofensivamente.
+092 | Atacar com escudo | Golpeia o alvo com o escudo.
+093 | Atacar com manoplas | Golpeia com os punhos equipados.
+
+5. ATAQUES À DISTÂNCIA
+
+094 | Disparar com arco curto | Prepara, tensiona e libera uma flecha.
+095 | Disparar com arco longo | Executa tração ampla da corda e libera a flecha.
+096 | Disparar com arco arcano | Forma e dispara um projétil mágico com o arco.
+097 | Disparar múltiplas flechas | Libera várias flechas em um único gesto.
+098 | Disparar flechas consecutivamente | Repete o ciclo de disparo do arco.
+099 | Disparar com besta | Ergue a besta, mira e libera o virote.
+100 | Disparar com besta pesada | Dispara mantendo postura de sustentação da arma pesada.
+101 | Disparar com pistola | Aponta a pistola e reage ao disparo.
+102 | Disparar com duas pistolas | Dispara utilizando ambas as pistolas.
+103 | Disparar com pistola arcana | Aponta e libera energia arcana pela pistola.
+104 | Disparar com rifle | Apoia o rifle, mira e reage ao disparo.
+105 | Disparar com rifle arcano | Carrega e libera energia através do rifle.
+106 | Disparar com canhão portátil | Sustenta a arma pesada e reage ao disparo.
+107 | Disparar feixe contínuo de energia | Mantém a posição enquanto libera energia continuamente.
+108 | Arremessar adaga | Lança uma adaga com movimento do braço.
+109 | Arremessar machado | Lança um machado em movimento amplo.
+110 | Arremessar lança | Projeta a lança em direção ao alvo.
+111 | Arremessar bomba | Lança uma bomba em direção ao alvo.
+112 | Arremessar frasco | Lança um frasco alquímico.
+113 | Arremessar objeto | Executa um movimento genérico de lançamento.
+114 | Arremessar armas telecineticamente | Gesticula para lançar armas suspensas por magia.
+115 | Atacar com funda | Gira a funda e libera o projétil.
+
+6. MANIPULAÇÃO DE EQUIPAMENTOS
+
+116 | Sacar arma | Retira a arma de seu suporte.
+117 | Guardar arma | Retorna a arma ao suporte.
+118 | Trocar arma | Substitui a arma empunhada por outra.
+119 | Erguer arma | Levanta o equipamento.
+120 | Abaixar arma | Baixa o equipamento e relaxa a postura.
+121 | Preparar flecha | Retira uma flecha e posiciona no arco.
+122 | Tensionar arco | Puxa e sustenta a corda do arco.
+123 | Recarregar besta | Executa a animação de preparação para novo disparo.
+124 | Recarregar pistola | Executa a animação de recarga da pistola.
+125 | Recarregar rifle | Executa a animação de recarga do rifle.
+126 | Carregar arma arcana | Canaliza Aions para o equipamento.
+127 | Soltar arma | Deixa a arma cair da mão.
+128 | Recolher arma | Abaixa-se para recuperar uma arma do chão.
+129 | Reparar equipamento | Manipula o equipamento durante sua restauração.
+130 | Invocar arma | Gesticula enquanto a arma se materializa.
+131 | Desinvocar arma | Gesticula enquanto a arma desaparece.
+
+7. CONJURAÇÕES
+
+132 | Iniciar conjuração | Assume a postura inicial de preparação mágica.
+133 | Manter conjuração | Sustenta a concentração e os gestos ritualísticos.
+134 | Finalizar conjuração | Completa o gesto e libera o encantamento.
+135 | Interromper conjuração | Abandona abruptamente a postura de canalização.
+136 | Conjurar com uma mão | Executa gestos mágicos com uma mão livre.
+137 | Conjurar com duas mãos | Executa gestos mágicos com ambas as mãos.
+138 | Conjurar com cajado | Utiliza o cajado como foco mágico.
+139 | Conjurar com varinha | Direciona o encantamento com a varinha.
+140 | Conjurar com grimório | Manipula um livro durante a conjuração.
+141 | Conjurar com espada | Utiliza a espada como canalizador mágico.
+142 | Conjurar com escudo | Utiliza o escudo como foco do encantamento.
+143 | Conjurar com arma de disparo | Canaliza magia através da arma equipada.
+144 | Conjurar com símbolo religioso | Ergue ou manipula um símbolo sagrado.
+145 | Conjurar ajoelhado | Executa o ritual apoiado nos joelhos.
+146 | Conjurar rezando | Recita o encantamento em postura de oração.
+147 | Conjurar tocando o chão | Abaixa-se e direciona a magia ao solo.
+148 | Conjurar apontando para o céu | Ergue o braço ou foco mágico verticalmente.
+149 | Conjurar sobre si mesmo | Direciona os gestos mágicos ao próprio corpo.
+150 | Conjurar por toque | Estende a mão para tocar o alvo.
+151 | Conjurar à distância | Direciona o gesto mágico a um alvo distante.
+152 | Conjurar por dança | Executa movimentos coreografados para liberar magia.
+153 | Conjurar por instrumento musical | Manipula um instrumento como foco mágico.
+154 | Conjurar por canto | Executa a magia por manifestação vocal.
+155 | Conjurar utilizando sangue | Realiza gestos ritualísticos associados ao sangue.
+156 | Conjurar utilizando alquimia | Manipula componentes alquímicos durante a magia.
+157 | Conjurar levitando | Executa gestos mágicos sem tocar o chão.
+158 | Conjurar caminhando | Mantém a canalização durante o deslocamento.
+159 | Conjurar montado | Executa magia sobre uma criatura.
+160 | Invocar criatura | Executa um ritual de convocação de criatura.
+161 | Invocar entidade | Executa um ritual de convocação espiritual.
+162 | Invocar golem | Executa gestos para materializar um constructo.
+163 | Desinvocar criatura | Executa um gesto de dissipação da criatura.
+164 | Reanimar mortos | Direciona um ritual necromântico a um cadáver.
+165 | Ressuscitar personagem | Executa um ritual de restauração da vida de outra unidade.
+
+8. DEFESAS
+
+166 | Bloquear desarmado | Ergue os braços para proteger o corpo.
+167 | Bloquear com espada | Intercepta o ataque utilizando a espada.
+168 | Bloquear com armas duplas | Posiciona ambas as armas para interceptar o ataque.
+169 | Bloquear com escudo | Ergue o escudo diante do corpo.
+170 | Bloquear com arma de haste | Posiciona a haste para interceptar o ataque.
+171 | Bloquear com barreira mágica | Gesticula para sustentar uma proteção arcana.
+172 | Aparar ataque | Desvia o golpe com um movimento defensivo.
+173 | Contra-atacar | Responde imediatamente com um golpe ofensivo.
+174 | Esquivar para trás | Recua rapidamente para evitar o impacto.
+175 | Esquivar lateralmente | Desvia o corpo para um dos lados.
+176 | Esquivar abaixando | Abaixa o corpo para evitar o golpe.
+177 | Esquivar saltando | Salta para escapar do alcance do ataque.
+178 | Proteger outro personagem | Interpõe o próprio corpo entre o aliado e o ataque.
+
+9. REAÇÕES
+
+179 | Sofrer dano leve | Reage com pequeno recuo corporal.
+180 | Sofrer dano pesado | Reage com recuo acentuado.
+181 | Sofrer dano crítico | Reage com forte perda de equilíbrio.
+182 | Sofrer dano frontal | Reage a um impacto recebido pela frente.
+183 | Sofrer dano pelas costas | Reage a um impacto recebido por trás.
+184 | Sofrer dano lateral | Reage a um impacto recebido pelo lado.
+185 | Sofrer dano mágico | Reage ao impacto de energia mágica.
+186 | Sofrer dano contínuo | Apresenta espasmos ou reações periódicas.
+187 | Sofrer dano no ar | Reage ao impacto sem apoio no chão.
+188 | Sofrer dano montado | Reage ao impacto sobre uma criatura.
+189 | Sofrer dano aprisionado | Reage ao impacto mantendo os membros presos.
+190 | Ter defesa rompida | Perde abruptamente a postura defensiva.
+191 | Ter escudo quebrado | Reage à ruptura do escudo.
+192 | Ter arma quebrada | Reage à destruição da arma empunhada.
+193 | Ser desarmado | Perde involuntariamente a arma.
+194 | Ser empurrado | Desloca-se involuntariamente para trás.
+195 | Ser puxado | Desloca-se involuntariamente em direção à origem da força.
+196 | Ser arrastado | É deslocado à força junto ao chão.
+197 | Ser arremessado | É lançado involuntariamente pelo ar.
+198 | Ser derrubado | Perde o equilíbrio e cai.
+199 | Ser agarrado | Reage ao ser fisicamente contido.
+200 | Ser erguido | É levantado por outra unidade.
+201 | Ser suspenso | Perde contato com o chão por força externa.
+202 | Ser esmagado | Reage a uma força que comprime o corpo.
+203 | Perder concentração | Interrompe involuntariamente a canalização.
+204 | Receber cura | Reage à restauração da vitalidade.
+205 | Receber Aions | Reage à recuperação de energia mágica.
+206 | Receber proteção | Reage à aplicação de uma proteção.
+207 | Receber purificação | Reage à remoção de uma condição negativa.
+
+10. TRANSIÇÕES DE CONDIÇÕES FÍSICAS
+
+208 | Entrando em HP crítico | Abaixa-se e leva a mão ao peito.
+209 | Recuperando-se de HP crítico | Retoma a postura normal de combate.
+210 | Adormecendo | Perde a consciência e assume posição de sono.
+211 | Despertando | Recupera a consciência e abandona a posição de sono.
+212 | Paralisando | Enrijece progressivamente o corpo.
+213 | Recuperando-se da paralisia | Recupera a mobilidade dos membros.
+214 | Petrificando | Transforma progressivamente o corpo em pedra.
+215 | Despetrificando | Recupera a aparência e mobilidade anteriores.
+216 | Congelando pelos pés | Tem os membros inferiores envolvidos por gelo.
+217 | Libertando-se do gelo | Recupera a mobilidade após a ruptura do gelo.
+218 | Sendo aprisionado por sombras | É envolvido e contido por sombras.
+219 | Libertando-se das sombras | Recupera a mobilidade quando as sombras se dissipam.
+220 | Tentando escapar de aprisionamento | Força os membros contra a restrição física.
+221 | Morrendo | Perde as forças e cai ao chão.
+222 | Morrendo instantaneamente | Colapsa abruptamente.
+223 | Ressuscitando | Recupera a vida e começa a se erguer.
+224 | Levantando do chão | Retorna à posição vertical após uma queda.
+225 | Ajoelhando-se | Baixa o corpo até apoiar os joelhos.
+226 | Levantando dos joelhos | Retorna à posição de pé a partir dos joelhos.
+227 | Sentando-se | Baixa o corpo até a posição sentada.
+228 | Levantando-se | Ergue-se a partir da posição sentada.
+229 | Deitando-se | Passa da postura vertical ou sentada à horizontal.
+
+11. TRANSIÇÕES DE TRANSFORMAÇÃO
+
+230 | Transformando-se em Zombie | Assume progressivamente aparência morta-viva.
+231 | Reanimando como Zombie | Ergue-se do chão na forma morta-viva.
+232 | Transformando-se em Vampiro | Assume progressivamente aparência vampírica.
+233 | Colocando coleira de contenção | Posiciona a coleira ao redor do pescoço.
+234 | Transformando-se em Sapo | Assume a anatomia de um sapo.
+235 | Revertendo forma de Sapo | Retorna à anatomia anterior.
+236 | Transformando-se em Etéreo | Assume aparência espiritual ou translúcida.
+237 | Revertendo forma Etérea | Recupera a aparência física anterior.
+238 | Transformando-se em humano | Assume anatomia humana.
+239 | Retornando à forma racial | Recupera a anatomia racial original.
+240 | Assumindo forma híbrida | Manifesta características anatômicas híbridas.
+241 | Suprimindo forma híbrida | Oculta as características híbridas.
+242 | Assumindo forma Procella | Transforma-se na figura fantasmagórica da técnica.
+243 | Revertendo forma Procella | Dissipa a forma fantasmagórica e retorna à aparência anterior.
+244 | Manifestando asas | Exterioriza asas durante a transformação.
+245 | Recolhendo asas | Suprime ou recolhe as asas manifestadas.
+246 | Manifestando garras | Exterioriza garras durante a transformação.
+247 | Recolhendo garras | Retorna à anatomia anterior dos membros.
+
+12. AÇÕES MONTADAS
+
+248 | Montar | Sobe sobre a criatura.
+249 | Desmontar | Desce voluntariamente da criatura.
+250 | Permanecer montado | Mantém a postura de repouso sobre a criatura.
+251 | Caminhar montado | Acompanha o movimento lento da montaria.
+252 | Correr montado | Acompanha o movimento rápido da montaria.
+253 | Investir montado | Assume postura ofensiva durante o avanço da montaria.
+254 | Saltar montado | Acompanha o salto da criatura.
+255 | Aterrissar montado | Amortece o impacto do pouso sobre a criatura.
+256 | Atacar montado (variação para cada arma) | Executa o ataque da arma equipada sem desmontar.
+257 | Conjurar montado | Executa gestos mágicos sobre a criatura.
+258 | Defender-se montado | Executa movimentos defensivos sem desmontar.
+259 | Sofrer dano montado | Reage ao impacto tentando manter-se sobre a criatura.
+260 | Permanecer montado em HP crítico | Mantém postura abatida sobre a criatura.
+261 | Perder equilíbrio na montaria | Vacila e tenta recuperar a sustentação.
+262 | Cair da montaria | É derrubado e cai da criatura.
+263 | Morrer montado | Perde as forças sobre a criatura.
+264 | Permanecer sobre montaria imobilizada | Mantém postura montada enquanto a criatura está presa.
+265 | Atacar sobre montaria imobilizada | Executa ataque sem deslocar a criatura.
+
+13. INTERAÇÕES E ITENS
+
+266 | Beber poção | Leva o recipiente à boca e consome seu conteúdo.
+267 | Comer alimento | Leva o alimento à boca e o consome.
+268 | Aplicar medicamento | Manipula medicamento sobre o corpo.
+269 | Administrar poção em aliado | Oferece ou aplica uma poção a outra unidade.
+270 | Aplicar bandagem | Envolve um ferimento com bandagem.
+271 | Entregar item | Estende um objeto para outra unidade.
+272 | Receber item | Aceita um objeto entregue.
+273 | Recolher item | Abaixa-se para pegar um objeto.
+274 | Depositar item | Coloca um objeto no chão.
+275 | Roubar item | Executa um gesto de subtração de objeto.
+276 | Roubar equipamento | Executa um gesto de retirada de equipamento alheio.
+277 | Instalar armadilha | Posiciona um dispositivo no terreno.
+278 | Desarmar armadilha | Manipula o dispositivo para desativá-lo.
+279 | Acionar mecanismo | Opera um dispositivo ou alavanca.
+280 | Abrir baú | Manipula e ergue a tampa de um recipiente.
+281 | Carregar personagem | Sustenta e transporta outra unidade.
+282 | Carregar objeto pesado | Sustenta e transporta um objeto pesado.
+283 | Fabricar item | Manipula materiais durante a fabricação.
+284 | Misturar componentes alquímicos | Combina componentes em um recipiente.
+285 | Utilizar ferramenta de ofício | Manipula uma ferramenta profissional.
+
+14. MOVIMENTOS ESPECIAIS E EXPRESSIVOS
+
+286 | Dançar | Executa movimentos corporais coreografados.
+287 | Dançar Ballet | Executa passos leves, giros e saltos de Ballet.
+288 | Dançar Paso Doble | Executa passos firmes e gestos ofensivos coreografados.
+289 | Dançar Flamenco | Executa pisadas marcadas e gestos expressivos.
+290 | Girar | Rotaciona o corpo sobre o próprio eixo.
+291 | Tocar instrumento | Manipula um instrumento musical.
+292 | Cantar | Executa manifestação vocal com expressão corporal.
+293 | Rezar | Assume postura de oração.
+294 | Reverenciar | Inclina o corpo em sinal de respeito.
+295 | Provocar | Executa um gesto de desafio ao alvo.
+296 | Intimidar | Assume postura corporal ameaçadora.
+297 | Comemorar vitória | Executa um gesto de celebração.
+298 | Render-se | Abandona a postura ofensiva em sinal de rendição.
+299 | Fugir | Desloca-se rapidamente para longe da ameaça.
+300 | Dar ordem | Gesticula para orientar outras unidades.
+301 | Apontar | Estende o braço indicando um alvo ou direção.
+302 | Falar | Movimenta a boca e realiza gestos de conversa.
+303 | Rir | Expressa riso com movimentos faciais e corporais.
+304 | Chorar | Expressa choro com movimentos faciais e corporais.
+305 | Gritar | Abre a boca e manifesta esforço ou emoção intensa.
+
+306 | Petrificando | O corpo e os equipamentos adquirem progressivamente a aparência de pedra.
+307 | Despetrificando | A aparência de pedra se desfaz e revela a forma corporal anterior.
+308 | Transformando em sapo | O corpo assume progressivamente a anatomia de um sapo. 
+309 | Revertendo forma de sapo | Abandona a anatomia de sapo e recupera a forma anterior.
+
+Angulos de camera do cenario:
+
+      [Costas Total] (Seq 5)
+       /          \
+(Seq 4)            (Seq 4 + Flip)
+ [Costas-Dir]        [Costas-Esq]
+     |                  |
+(Seq 3)            (Seq 3 + Flip)
+ [Perfil Dir]        [Perfil Esq]
+       \          /
+(Seq 2)            (Seq 2 + Flip)
+ [Frente-Dir]        [Frente-Esq]
+       \          /
+      [Frente Total] (Seq 1)
+
+o Nome de cada folha de sprite sempre é o ID da condição + o ID da ação + ID do angulo
+exemplo: CPA-305-Seq 1 (Condição normal, gritando de frente).
+
+
+Voce deve fazer todos e salvar na pasta (criar pasta dentro de "C:\Users\theho\OneDrive\Desktop\Sprites por personagens" usar o nome "Raça-oficio-Genero.png") correspondente do personagem que esta sendo fabricado.

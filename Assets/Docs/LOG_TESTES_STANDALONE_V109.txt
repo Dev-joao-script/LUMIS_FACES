@@ -1,0 +1,186 @@
+====================================================================
+ SANGUE DE FERA, NOME DE LENDA (SfNL): COMPILACAO STANDALONE MOTOR C# E TESTES (SEM UNITY)
+====================================================================
+[1/2] Compilando SfNL_Engine.dll...
+Microsoft (R) Visual C# Compiler version 4.8.9221.0
+
+for C# 5
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+
+
+This compiler is provided as part of the Microsoft (R) .NET Framework, but only supports language versions up to C# 5, which is no longer the latest version. For compilers that support newer versions of the C# programming language, see http://go.microsoft.com/fwlink/?LinkID=533240
+
+[2/2] Compilando e Executando EngineVerificationTest.exe...
+Microsoft (R) Visual C# Compiler version 4.8.9221.0
+
+for C# 5
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+
+
+This compiler is provided as part of the Microsoft (R) .NET Framework, but only supports language versions up to C# 5, which is no longer the latest version. For compilers that support newer versions of the C# programming language, see http://go.microsoft.com/fwlink/?LinkID=533240
+
+====================================================================
+  SANGUE DE FERA, NOME DE LENDA (SfNL): SUITE DE TESTES V109 INTEGRAL
+====================================================================
+[PASS] 1.1: Agua contra Fogo = 200% (Fraqueza)
+[PASS] 1.2: Fogo contra Agua = 50% (Resistência)
+[PASS] 1.3: Agua contra Sangue = 0% (Imunidade)
+[PASS] 1.4: Ressonância Elemental dobra o bônus (+100% -> +200% = 3.0x per DEC-61)
+[PASS] 1.5: Ressonância perfura imunidade de matriz (0% -> 50% = 0.5x)
+[PASS] 1.6: Imunidade absoluta racial/status (Oni a Fogo) NUNCA é perfurada por ressonância (Seção 5.3)
+[PASS] 2.1: Humano canônico: +15% PO ganho, +1 PA, +1 MA, base 1.0x HP/Aions
+[PASS] 2.2: Oni canônico: +10% HP desenvolvido (uma vez), +0% Aions, +2 PA, Fogo 0x, Vital 1x, imune a Óleo (Seção 5.1)
+[PASS] 2.2b: Oni regressão HP: 1000 desenvolvido -> 1100 HP racial (não 1200 per Raças!B11)
+[PASS] 2.3: Feral canônico: +25% HP, +15% Aions, +2 Move, +2 Speed, sem defesa física espúria
+[PASS] 2.4: Élfico canônico: +10% HP, +35% Aions, +5 p.p. taxa de acerto à distância
+[PASS] 2.5: Draconiano canônico: +22% HP, +28% Aions, +2 pontos inteiros em Defesa Física (Eq. 111)
+[PASS] 2.6: Naga canônico: +5% HP, +50% Aions, travessia sobre água, regenera 5% A_nat por rodada global
+[PASS] 2.7: Tile do Rio identificado como água
+[PASS] 2.8: Naga move em água com custo 1 (sem penalidade)
+[PASS] 2.9: Humano move em água com custo 3 (penalizado)
+[PASS] 3.1: Catálogo V109 possui exatamente 56 ofícios oficiais
+[PASS] 3.2: Alquimista é Conjurador Arcano de Grau 1
+[PASS] 3.3: Pesos morais do Alquimista: I=0.2, Fé=0.3, Fv=0.5
+[PASS] 3.4: Escudeiro é Combatente (I=0.5, Fé=0.3, Fv=0.2)
+[PASS] 3.5: Religioso é Eclesiástico (I=0.25, Fé=0.5, Fv=0.25)
+[PASS] 3.6: Litch é Ofício Secreto de Grau 8 com requisitos de abates e first bloods
+[PASS] 3.7: Grão Lorde é Ofício Secreto de Grau 8
+[PASS] 3.8: Infame do Caos é Ofício Secreto de Grau 8
+[PASS] 4.1: Catálogo V109 indexa 288 encantamentos de ofício
+[PASS] 4.1b: Catálogo V109 indexa 130 magias avulsas com pesos oficiais preservados
+[PASS] 4.2: Alquimista possui suas 5 habilidades homologadas
+[PASS] 4.3: Chave latina oficial registrada (Maleficia Tollantur!)
+[PASS] 4.4: Busca de encantamento por chave latina (Umbra Nexus!)
+[PASS] 4.5: Meteoro do Litch possui Peso oficial 16 (G270)
+[PASS] 5.1: COND-01 é Paralisia Temporal (Stop) em Clockticks
+[PASS] 5.2: COND-02 é Sono
+[PASS] 5.3: COND-52 é Aniquilador (HP 0 e Aions 0 simultâneos)
+[PASS] 5.4: Exatamente 52 Condições de Status canônicas cadastradas
+[PASS] 6.1: Golem Ward: HP 150% (900) e 30% mitigação
+[PASS] 6.2: Dano do Golem é rigorosamente do tipo Metal
+[PASS] 6.3: Golem Ward tem alcance 10 e Movimento 0
+[PASS] 6.4: Golem de Assalto: HP 200% (1200), Movimento 3 e 40% mitigação
+[PASS] 6.5: Golem de Defesa: HP 300% (1800), 50% de mitigação (Golens!M5), Speed 16 e PA 170% (20*1.7=34)
+[PASS] 6.5b: Golem de Defesa caminho real de dano: 1000 entrada -> mitigação 500, dano restante 500 (Seção 5.2)
+[PASS] 6.6: Golem Arma Final: HP 400% (2400), 55% de mitigação, Speed 15 e PA 200% (20*2.0=40)
+[PASS] 6.6b: Arma Final caminho real de dano: 1000 entrada -> mitigação 550, dano restante 450 (Seção 5.2)
+[PASS] 6.7: Exceção Canônica: Golem de Terra possui Elemento TERRA (não Metal!)
+[PASS] 7.1: Brocquel de Madeira criado como Escudo de Madeira
+[PASS] 7.2: Brocquel de Madeira possui 12% S-EV; S-EV não é convertido em mitigação (Seção 5.4 / 11.1)
+[PASS] 7.3: Defesa em pontos preservada como propriedade distinta
+[PASS] 8.1: Passar Clockticks sem turno da unidade envenenada: dano ZERO (Seção 5.5)
+[PASS] 8.2: Início do turno da unidade: dano ZERO (Seção 5.5)
+[PASS] 8.3: Final do turno da unidade: aplica dano de veneno de 100 HP (floor(HPmax/8 * M18))
+[PASS] 8.4: Alvo com imunidade elemental a Veneno (Fogo 0x) sofre dano ZERO
+[PASS] 8.5: Dano de veneno pode matar: CurrentHP atinge 0 e unidade entra em KO
+[PASS] 9.1a: Evocare Sanctus LVL 1 -> Estágio I (Eq. 111-112)
+[PASS] 9.1b: Evocare Sanctus LVL 40 -> Estágio I
+[PASS] 9.1c: Evocare Sanctus LVL 41 -> Estágio II
+[PASS] 9.1d: Evocare Sanctus LVL 80 -> Estágio II
+[PASS] 9.1e: Evocare Sanctus LVL 81 -> Estágio III
+[PASS] 9.1f: Evocare Sanctus LVL 120 -> Estágio III
+[PASS] 9.2: Evocare Sanctus manifesta entidade Restauração no alvo (Estágio II = 2*200 = 400 cura)
+[PASS] 9.3: Evocare Sanctus marca manifestação com sucesso no encontro
+[PASS] 9.4: Segunda tentativa de Evocare Sanctus no mesmo combate é rejeitada (uso único estrito)
+[PASS] 10.1: Arauto da Luz aceito com Inalador, Religioso 5, 101 abates, Fama Beato e convite
+[PASS] 10.2: Arauto da Luz REJEITA Fama Herói (exige estritamente Fama Beato per Ofícios!D56)
+[PASS] 10.3: Arauto da Luz REJEITA se abates <= 100 (100 rejeita)
+[PASS] 10.4: Arauto da Luz REJEITA se fisiologia for Exalador
+[PASS] 10.5: Arauto da Luz REJEITA se convite secreto faltar
+[PASS] 11.1 (Teste 6.1): Compromisso virtual: A=60, I=40, P=70, Banco=0 (Seção 6)
+[PASS] 11.2 (Teste 6.2): Nova declaração incompatível (saldo livre 30 < 40) é REJEITADA sem débito (Seção 6)
+[PASS] 11.3 (Teste 6.3): Cancelamento: multa de 21 debita A primeiro (A=39, I=40, P=0) e deposita 21 no banco B
+[PASS] 11.4a (Teste 6.4 Inalador): Pagamento consome 40 INL e 30 A (A=30, I=0); Inalador recicla 50% de dA (15) no banco B
+[PASS] 11.4b (Teste 6.4 Desconexo): Desconexo recicla 70% de dA (30*0.7=21) no banco B
+[PASS] 11.4c (Teste 6.4 Exalador): Exalador em cenário isolado recicla 100% de dA (30) no banco B
+[PASS] 11.5 (Teste 6.5): Snapshot de G_A com A=50, I=50, A_ef=100 é 1.0x capturado antes do débito
+[PASS] 11.6 (Teste 6.6): G_A com A=100, I=100, A_ef=100 é 1.5x (sem clamp a 1.0 per Eq. 119)
+[PASS] 11.7a (Teste 6.7): Arena de metal inicia com banco B=0
+[PASS] 11.7b (Teste 6.7): Exalador gasta 40 e banco recebe 40
+[PASS] 11.7c (Teste 6.7): Inalador absorve no próximo Clocktick do depósito deixado pelo Exalador
+[PASS] 12.1a (HAB-OF-001): Poção Curativa consome poção e restaura 100 HP ((70+30)*100/100)
+[PASS] 12.1b (HAB-OF-002): Éter Menor consome éter e restaura 50 Aions até o teto
+[PASS] 12.1c (HAB-OF-003): Frasco de Veneno causa dano via matriz 18x18 e aplica condição Veneno
+[PASS] 12.1d (HAB-OF-004): Antídoto purifica e remove a condição Veneno do alvo
+[PASS] 12.1e (HAB-OF-005): Pó de Fênix ressuscita alvo caído com 50% do HPmax do Alquimista (250 HP)
+[PASS] 12.2 (HAB-OF-121): Umbra Nexus causa dano Sombras e aplica condição Cegueira por 8 Clockticks (Seção 8.2)
+[PASS] 12.3a (HAB-OF-287): Inimigo recebe 60 INL -> sofre dano direto de 30 HP (floor(60/2))
+[PASS] 12.3b (HAB-OF-287): Inimigo recupera 40 HP -> sofre dano direto de 20 HP (floor(40/2)) sem recursão
+[PASS] 12.3c (HAB-OF-287): Barra limita crédito efetivo (espaço 20) -> dano proporcional de 10 HP
+[PASS] 12.4 (HAB-OF-288): Contagioso dobra duração restante das condições por aproximação mútua
+[PASS] 12.5a (HAB-OF-278): Bênção afeta todos os aliados globalmente e NÃO atinge inimigos
+[PASS] 12.5b (HAB-OF-278): Aliado recebe Barreira Mágica (1/3) e Regeneração Divina (40%)
+[PASS] 12.5c (HAB-OF-278): Veneno cancela e impede Regen de ser aplicada na Bênção!
+[PASS] 13.1a (Sono): CT continua acumulando normalmente durante o sono
+[PASS] 13.1b (Sono): Unidade em sono não pode agir nem se mover
+[PASS] 13.1c (Sono): Inalação atmosférica é bloqueada durante o sono
+[PASS] 13.1d (Sono): Acerto físico MESMO COM DANO ZERO acorda a unidade (Seção 10)
+[PASS] 13.2a (Silêncio): Mover e ataque básico com arma são permitidos
+[PASS] 13.2b (Silêncio): Inalação atmosférica NÃO é bloqueada por Silêncio
+[PASS] 13.3a (Petrificação): CT congelado e ações impedidas
+[PASS] 13.3b (Petrificação): Totalmente imune a qualquer dano
+[PASS] 13.3c (Petrificação): Preserva identidade permanente (Zombie)
+[PASS] 14.1: Grão Lorde aceito com Exalador, Conde 5, Cavaleiro 5, 150 abates, Fama Herói e convite
+[PASS] 14.2: Infame do Caos aceito com 300 abates, 10 Triple Kills e requisitos completos
+[PASS] 14.3: Aterragem concede +2 Ímpeto e +2 Speed ao Grão Lorde com construtor de MoraleStats na ordem correta
+[PASS] 15.1: Natal RAW Humano LVL 1: HP na faixa triangular racial, Speed fixo 8, Move 4, Jump 2 (Eq. 101/103)
+[PASS] 15.2: Defesa Natural Eq. 111: LVL 1=0, 40=1, 80=3, 120=6; Draconiano LVL 120 recebe +2 fixo = 8
+[PASS] 15.3: Trajetórias distintas LVL 120 (Eq. 102): Soldado tem PA superior (325 > 188) e Mago tem MA/Aions superiores (94 > 56)
+[PASS] 15.4: Curva física Feral preserva salto discreto no marco LVL 25 (delta > 0.04)
+[PASS] 15.5: Desequipar escudo limpa rigorosamente S-EV, S-MEV e mitigação física para 0
+[PASS] 16.1: Clockticks avançam CT: Aceleração avança 20/tick (100), Lentidão avança 5/tick (25), Petrificação congela (0)
+[PASS] 16.2: Identificadores normativos das 52 condições: Sedução=COND-04, Confusão=COND-05, Silêncio=COND-10, Cegueira=COND-11, Veneno=COND-12, Letal=COND-41, Aniquilador=COND-52
+[PASS] 16.3a: Condição com duração 3 ticks é aplicada
+[PASS] 16.3b: Condição expira e é removida exatamente após 3 Clockticks (Eq. 91)
+[PASS] 16.4: Verificação de Vitória/Derrota Eq. 93: quando todos os oponentes estão KO/Dead/Petrificados, declara vitória da Equipe 1
+[PASS] 17.1a: Extração real de InhalerAbsorptionBonusTA dos equipamentos soma 0.15 (15%)
+[PASS] 17.1b: Cálculo de S preserva precisão double sem arredondamento precoce (S = 115.0)
+[PASS] 17.1c: Limite de captação L aplica piso estritamente ao final (L normal=5, L Etéreo=8 per Eq. 119)
+[PASS] 17.2: Fila de absorção atmosférica ordena por maior S (double) em 1º critério
+[PASS] 17.3a: Declarações CAST_A (40) e CAST_B (30) somam 70 no compromisso virtual
+[PASS] 17.3b: Cancelamento de CAST_B libera exclusivamente 30 de compromisso (restando 40) e aplica multa exata de 30% (9 de A)
+[PASS] 17.4: Saldo insuficiente no pagamento de CAST_A dispara interrupção automática (multa 30% de 40 = 12: 10 de A, 2 de INL -> A=0, INL=8) e libera compromisso
+[PASS] 18.1: Pipeline Eq. 53: D_bruto=1000, DEF=200, R_nat=25%, M_arm=20%, M_hab=50%, M_elem=2.0x resulta em exatamente 480 D_liq
+[PASS] 18.2a: Dupla composição ofensiva Água + Fogo contra Gelo resulta em 4.0x (2.0 * 2.0 per Eq. 3)
+[PASS] 18.2b: Dupla composição ofensiva onde um elemento tem imunidade resulta em 0.0x
+[PASS] 18.3a: Evasão frontal: escudo ativo bloqueia o ataque via S-EV
+[PASS] 18.3b: Evasão pelas costas: W-EV, C-EV e S-EV são anulados para 0 (ataque não pode ser bloqueado)
+[PASS] 18.3c: Unidade incapacitada (sono/petrificação): evasão é estritamente 0%
+[PASS] 18.3d: Atacante sob Cegueira tem -50% de taxa de acerto (roll 60 erra com acerto 50%)
+[PASS] 18.4: ExecuteAttack integrado com Pipeline Eq. 53: Gross 500, DEF 50, M_arm 20% causa exatamente 360 de dano líquido (HP: 1000 -> 640)
+[PASS] 19.1: EQP-01: Arma de duas mãos na mão direita impede equipar escudo na mão esquerda
+[PASS] 19.2: EQP-02: Élfico é proibido de equipar armadura de metal (aço/ferro/bronze/mitril)
+[PASS] 19.3a: Compra válida de Grau 1 deduz 100 PO (500 -> 400) e registra habilidade aprendida
+[PASS] 19.3b: Tentativa de pular Grau 2 para Grau 3 é rejeitada sem debitar PO (saldo permanece 400)
+[PASS] 19.3c: Compra válida de Grau 2 deduz 200 PO (400 -> 200)
+[PASS] 19.3d: Saldo insuficiente (200 PO < 300 PO) rejeita aprendizado sem alterar saldo ou estado
+[PASS] 19.3e: Compra de habilidades durante combate ativo é expressamente proibida
+[Unity.Log] [TacticalVoxelMap] Mapa 3D de Voxels gerado com 16x16 quadros.
+[PASS] 20.1a: Mapa Voxel 16x16 gerado com Rio (água) e elevações verticais
+[PASS] 20.1b: Encontro 3v3 configurado com 6 combatentes e participantes em duas equipes
+[PASS] 20.2: Timeline avança Clockticks acumulando CT individual até Darin (Speed 12 mais rápido) atingir CT >= 100 e abrir o turno
+[PASS] 20.3a: Movimentação tática no grid valida custo diferenciado por terreno (Rio = 3, Grama = 1)
+[PASS] 20.3b: Darin desfere ataque físico contra Oni: Dano Eq. 53 é processado e deduzido da barra de vida do defensor
+[PASS] 20.3c: Fim de turno de Darin consome 100 CT (decremento para próximo ciclo)
+[PASS] 20.4a: Próximo turno é do Oni (Speed 11)
+[PASS] 20.4b: Terceiro turno é da Maga Melissa (Speed 10)
+[PASS] 20.4c: Melissa declara conjuração de 50 de custo: compromisso virtual P=50 registrado sem débito antecipado
+[PASS] 20.4d: Execução do feitiço consome 50 de INL primeiro (INL: 50 -> 0, Aions: 50 inalterado) e libera compromisso virtual P=0
+[PASS] 20.4e: Condição Cegueira aplicada ao Oni com duração de 8 Clockticks
+[PASS] 20.5: Com todos os 3 combatentes da Equipe 2 em KO, verificação Eq. 93 encerra a batalha e declara Vitória da Equipe 1!
+[PASS] 21.1: Contagioso: unidades adjacentes transferem condições mutuamente (A recebe Silêncio, B recebe Veneno) e dobram durações
+[PASS] 21.2a: Aterragem concede +2 Ímpeto e +2 Speed ao Grão Lorde após evento atmosférico
+[PASS] 21.2b: Fim de turno do Grão Lorde restaura bônus temporário de Aterragem
+[PASS] 21.3a: Aflição: unidade sem condições ativas recebe 0 de bônus
+[PASS] 21.3b: Aflição: unidade com condição negativa ativa recebe +20 PA
+[PASS] 21.4: Paladino: modelo escolhido em Evocare Sanctus (Restauracao) torna-se irreversivelmente vinculado
+[PASS] 21.5a: Dano na montaria (100) é absorvido mantendo montaria ativa (200 HP restantes)
+[PASS] 21.5b: Golpe fatal na montaria absorve até a vida da montaria (200) e descarta integralmente o dano excedente (300) per Eq. 113
+[PASS] 21.6a: Golens sem espaço elegível entram em fila FIFO (2 autômatos enfileirados)
+[PASS] 21.6b: Liberação de quadrado elegível invoca o primeiro autômato da fila (FIFO: Golem de Assalto)
+[PASS] 21.6c: Morte efetiva do invocador dissolve imediatamente todos os seus autômatos em campo
+====================================================================
+RESULTADO DOS TESTES: 156 PASSOU, 0 FALHOU
+====================================================================

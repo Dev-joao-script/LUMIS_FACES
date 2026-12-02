@@ -1,0 +1,768 @@
+{
+  "Tria Dono": [
+    {
+      "Dádiva": "Vis",
+      "Efeito": "Ímpeto do alvo × 1,25",
+      "Fórmula": "Ímpeto_novo=1,25×Ímpeto_anterior",
+      "Exemplo": "Ímpeto 80→100",
+      "Observações": "Duração=1+floor(Fé/50).",
+      "Situação": "CONFIRMADO"
+    },
+    {
+      "Dádiva": "Celeritas",
+      "Efeito": "+1 deslocamento e +10% Speed",
+      "Fórmula": "Deslocamento_novo=arredondar_ao_inteiro_mais_próximo(Deslocamento_antigo+1); Speed_novo=arredondar_ao_inteiro_mais_próximo(1,10×Speed_anterior)",
+      "Exemplo": "Speed 10→11; Deslocamento 4→5",
+      "Observações": "Duração=1+floor(Fé/50). Todos os atributos derivados usam arredondamento ao inteiro mais próximo.",
+      "Situação": "CONFIRMADO"
+    },
+    {
+      "Dádiva": "Aiones",
+      "Efeito": "Adiciona 25% dos Aions atuais; pode ultrapassar reserva máxima",
+      "Fórmula": "Aumento_base=0,25×Aions_atuais; aumento_final=Aumento_base×M18(inato_emissor,inato_alvo); Aions_novos=Aions_atuais+aumento_final",
+      "Exemplo": "Aions 200; M=2×→+100; novo total=300",
+      "Observações": "Consulta matriz apenas no acréscimo. Duração=1+floor(Fé/50).",
+      "Situação": "CONFIRMADO"
+    }
+  ],
+  "Spectrum Surgat": [
+    {
+      "Origem": "Spectrum Surgat! (não é novo triângulo)",
+      "Habilidade / atributo": "Umbrae Hostium Vulnera Magis Dilatent!",
+      "Categoria / slot": "Aura",
+      "Regra": "Amplia em 1,25 o dano de Sombras recebido por inimigos adjacentes à Aparição.",
+      "Fórmula / condição": "Dano_Sombras_pre_matriz×1,25; depois aplicar matriz 18×18 uma única vez por evento.",
+      "Exemplo": "Dano Sombras 100→125 antes da matriz; M18 hipotética 2×⇒250.",
+      "Controle": "IA aliada; alvo designado pelo jogador",
+      "Situação": "APROVADO"
+    },
+    {
+      "Origem": "Spectrum Surgat! (não é novo triângulo)",
+      "Habilidade / atributo": "Nullum Tegmen Hostes A Telis Defendat!",
+      "Categoria / slot": "Aura passiva da Aparição",
+      "Regra": "Inimigos adjacentes perdem 5 pontos percentuais de cobertura contra projéteis.",
+      "Fórmula / condição": "Cobertura_final(%)=max(0,Cobertura_original(%)−5 pontos percentuais).",
+      "Exemplo": "Cobertura 30%→25%. A matriz 18×18 do disparo continua aplicável normalmente.",
+      "Controle": "IA aliada; alvo designado pelo jogador",
+      "Situação": "CONFIRMADO"
+    },
+    {
+      "Origem": "Spectrum Surgat!",
+      "Habilidade / atributo": "Atributos da Aparição",
+      "Categoria / slot": "Unidade invocada",
+      "Regra": "Todos os atributos em 30% dos valores da invocadora; imune a dano físico; tipo Sombras.",
+      "Fórmula / condição": "X_Aparição=arredondar_ao_inteiro_mais_próximo(0,30×X_ATUAL_invocadora). Inclui buffs.",
+      "Exemplo": "HP1000→300, Aions200→60, Speed10→3, CT80→24.",
+      "Controle": "IA aliada; não controlada diretamente",
+      "Situação": "APROVADO"
+    }
+  ],
+  "Sex Sortes": [
+    {
+      "Carta": "Carta 1",
+      "Resultado": "Perda de HP",
+      "Quem é afetado": "Todos os inimigos, incluindo invocações",
+      "Efeito confirmado": "Todos os INIMIGOS, incluindo invocações: perde 50% do HP MÁXIMO da própria unidade, consultando 18×18 contra o elemento inato do Hierofante.",
+      "Fórmula / condição de resolução": "Perda_HP=min(HP_atual, arred(0,50×HP_máximo×M18(inato_Hierofante,inato_alvo))); aplicar individualmente a cada inimigo."
+    },
+    {
+      "Carta": "Carta 2",
+      "Resultado": "Restauração total",
+      "Quem é afetado": "Todos os inimigos, incluindo invocações",
+      "Efeito confirmado": "Restaura HP e Aions de todos os inimigos, incluindo invocações, exatamente até o máximo; exceção expressa à matriz.",
+      "Fórmula / condição de resolução": "HP_atual=HPmáximo; Aions_atuais=Aions_máximos; NÃO consultar matriz 18×18 nesta carta."
+    },
+    {
+      "Carta": "Carta 3",
+      "Resultado": "Sentença de Morte",
+      "Quem é afetado": "Todos os inimigos, incluindo invocações",
+      "Efeito confirmado": "Após três Clockticks globais, recebe a condição LETAL: HP=0, que não constitui dano. Imunidade a Letal impede a condição; Campeã da Arca pode sobreviver com Aions. Letal zera imediatamente o HP atual sem causar dano; imunidades e sobrevivência de Ofício são verificadas antes de Moribundo. Prioridade 0 quando elegível (COND-41; Eq.92–93).",
+      "Fórmula / condição de resolução": "No término do 3º Clocktick global após aplicação: se sem imunidade, HP_atual=0; antes da morte, verificar sobrevivência excepcional com HP=0. Prioridade 0 quando elegível na fase global (Eq.93)."
+    },
+    {
+      "Carta": "Carta 4",
+      "Resultado": "Perda de Aions",
+      "Quem é afetado": "Todos os inimigos, incluindo invocações",
+      "Efeito confirmado": "Perde 50% dos Aions de REFERÊNCIA de cada inimigo, inclusive invocações, consultando a matriz 18×18 individualmente. Unidade existente no início do combate: usar os Aions que possuía naquele instante. Invocação criada depois do início do combate: usar os Aions que possuía no INSTANTE DA CRIAÇÃO. A referência permanece fixa mesmo que a reserva atual seja modificada.",
+      "Fórmula / condição de resolução": "Aions_ref = Aions_início_combate (unidade preexistente) OU Aions_na_criação (invocação criada após início). Perda = min(Aions_atual, arred(0,50×Aions_ref×M18(inato_Hierofante,inato_alvo))); Aions_final=max(0,Aions_atual−Perda). Ex.: invocação criada com 80 Aions, atualmente 50, matriz=0,5× ⇒ arred(0,50×80×0,5)=20 de perda; resta 30."
+    },
+    {
+      "Carta": "Carta 5",
+      "Resultado": "Redução de Ímpeto",
+      "Quem é afetado": "Todos os inimigos, incluindo invocações",
+      "Efeito confirmado": "Reduz Ímpeto em 10, sem permitir Ímpeto inferior a 1, para todos os inimigos incluindo invocações.",
+      "Fórmula / condição de resolução": "Ímpeto_final=max(1,Ímpeto_atual−10)."
+    },
+    {
+      "Carta": "Carta 6",
+      "Resultado": "Turno sem ação",
+      "Quem é afetado": "TODOS OS INIMIGOS, incluindo invocações (regra universal de Sex Sortes).",
+      "Efeito confirmado": "Todos os inimigos atingidos perdem 1 turno de ação; não afeta aliados do Hierofante.",
+      "Fórmula / condição de resolução": "Estado de perder 1 turno DO PERSONAGEM AFETADO; duração conta no próximo turno próprio de cada inimigo."
+    }
+  ],
+  "Vampiros": [
+    {
+      "Vampiros:": "Penalidades 0",
+      "col_1": "Bonus de 2 de speed durante a noite"
+    },
+    {
+      "Vampiros:": "Penalidades 1",
+      "col_1": "Exposição diurna no início do turno próprio: 50% do HP máximo efetivo × M18(Luz,inato), com exceções raciais e imunidades; sem armadura. Inatos Sombras ou Morte morrem instantaneamente de dia conforme regra original. Coleira mantém Vampirismo, anula penalidades 1 e 2, não pode ser removida. D_solar=floor(0,5×HPmax_ef×M18(Luz,inato)); exceção Sombras/Morte: morte instantânea; Coleira: penalidades 1 e 2 anuladas."
+    },
+    {
+      "Vampiros:": "Penalidades 2",
+      "col_1": "Vampiros não podem usar habilidades do tipo Luz ou do tipo Cosmico (se ele for de algum desses tipos seus encantamentos de oficio se tornam inuteis)"
+    },
+    {
+      "Vampiros:": "Penalidades 3",
+      "col_1": "Vampiros tem aumento de 10% em todos os seus danos se for do tipo sombras"
+    },
+    {
+      "Vampiros:": "Coleira do Vampiro: acessório fabricado por Artífice. Mantém a identidade Vampiro e anula penalidades 1 e 2; após equipar, não pode ser removida.",
+      "col_1": null
+    },
+    {
+      "Vampiros:": "Zombie e Vampiro são identidades raciais permanentes: Raça exibida na Ficha muda para Zombie ou Vampiro; raça original é preservada para TODOS bônus, penalidades, progressão e regras raciais originais, acrescidas das regras próprias da transformação. Petrificação impede novas transformações (Zombie, Vampiro, Sapo, Etéreo etc.). Sapo, Etéreo, Zombie e Vampiro podem ser petrificados, respeitando imunidades; remover temporárias ao petrificar; identidade Zombie/Vampiro permanece, efeitos suspensos durante Petrificação; ao despetrificar retoma identidade. Zombie e Vampiro podem ficar Etéreos. Coleira do Vampiro preservada.",
+      "col_1": null
+    }
+  ],
+  "Fama e Invocações": [
+    {
+      "Patamar": "Civil",
+      "Fama mínima (FP)": 0,
+      "Bônus Ímpeto": 0,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Aventureiro",
+      "Fama mínima (FP)": 12,
+      "Bônus Ímpeto": 1,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Herói",
+      "Fama mínima (FP)": 30,
+      "Bônus Ímpeto": 2,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Arauto",
+      "Fama mínima (FP)": 120,
+      "Bônus Ímpeto": 3,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Beato",
+      "Fama mínima (FP)": 210,
+      "Bônus Ímpeto": 4,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Santidade Local",
+      "Fama mínima (FP)": 330,
+      "Bônus Ímpeto": 5,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Santidade Regional",
+      "Fama mínima (FP)": 490,
+      "Bônus Ímpeto": 6,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Santidade Continental",
+      "Fama mínima (FP)": 700,
+      "Bônus Ímpeto": 7,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Titã",
+      "Fama mínima (FP)": 970,
+      "Bônus Ímpeto": 8,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Divindade",
+      "Fama mínima (FP)": 1320,
+      "Bônus Ímpeto": 9,
+      "Regra / observação": "Maior limiar atingido; bônus reversível."
+    },
+    {
+      "Patamar": "Prioridade",
+      "Fama mínima (FP)": "Vitória (FP)",
+      "Bônus Ímpeto": "Derrota (FP)",
+      "Regra / observação": "Tipo / consequência da derrota"
+    },
+    {
+      "Patamar": "P1",
+      "Fama mínima (FP)": 1,
+      "Bônus Ímpeto": -1,
+      "Regra / observação": "Casual comum; sem Game Over."
+    },
+    {
+      "Patamar": "P2",
+      "Fama mínima (FP)": 2,
+      "Bônus Ímpeto": -2,
+      "Regra / observação": "Casual raro; sem Game Over."
+    },
+    {
+      "Patamar": "P3",
+      "Fama mínima (FP)": 10,
+      "Bônus Ímpeto": -10,
+      "Regra / observação": "Missão/contrato; falha na missão, sem Game Over da campanha."
+    },
+    {
+      "Patamar": "P4",
+      "Fama mínima (FP)": 30,
+      "Bônus Ímpeto": -30,
+      "Regra / observação": "Evento da história; Game Over canônico."
+    },
+    {
+      "Patamar": "Evocare Sanctus — estágio",
+      "Fama mínima (FP)": "LVL mínimo",
+      "Bônus Ímpeto": "LVL máximo",
+      "Regra / observação": "Regra de manifestação"
+    },
+    {
+      "Patamar": "I — Parcial",
+      "Fama mínima (FP)": 1,
+      "Bônus Ímpeto": 40,
+      "Regra / observação": "Entidade vinculada permanentemente; consultar catálogo de monstros."
+    },
+    {
+      "Patamar": "II — Superior",
+      "Fama mínima (FP)": 41,
+      "Bônus Ímpeto": 80,
+      "Regra / observação": "Mesma entidade; consultar estágio II."
+    },
+    {
+      "Patamar": "III — Plena",
+      "Fama mínima (FP)": 81,
+      "Bônus Ímpeto": 120,
+      "Regra / observação": "Mesma entidade; consultar estágio III."
+    },
+    {
+      "Patamar": "Modelos de entidade (referência, não ficha final)",
+      "Fama mínima (FP)": "I",
+      "Bônus Ímpeto": "II",
+      "Regra / observação": "III"
+    },
+    {
+      "Patamar": "Ressurreição",
+      "Fama mínima (FP)": "1 aliado, HP máximo",
+      "Bônus Ímpeto": "2 aliados, HP máximo",
+      "Regra / observação": "Todos os aliados elegíveis, HP máximo"
+    },
+    {
+      "Patamar": "Destruição",
+      "Fama mínima (FP)": "Q=2 em área",
+      "Bônus Ímpeto": "Q=3 em área",
+      "Regra / observação": "Q=3 em área ampliada"
+    },
+    {
+      "Patamar": "Restauração",
+      "Fama mínima (FP)": "30% HP",
+      "Bônus Ímpeto": "60% HP",
+      "Regra / observação": "100% HP dos aliados"
+    },
+    {
+      "Patamar": "Proteção",
+      "Fama mínima (FP)": "20% mitigação",
+      "Bônus Ímpeto": "30% mitigação",
+      "Regra / observação": "40% mitigação temporária"
+    },
+    {
+      "Patamar": "Purificação",
+      "Fama mínima (FP)": "1 aliado",
+      "Bônus Ímpeto": "Em área",
+      "Regra / observação": "Todos os aliados elegíveis"
+    },
+    {
+      "Patamar": "Montaria sagrada — referência",
+      "Fama mínima (FP)": "Fator",
+      "Bônus Ímpeto": "Fonte",
+      "Regra / observação": "Regra"
+    },
+    {
+      "Patamar": "HP máximo",
+      "Fama mínima (FP)": 0.3,
+      "Bônus Ímpeto": "HPmax efetivo Paladino",
+      "Regra / observação": "Valor provisório até ficha individual da espécie; arredondar conforme regra de atributos."
+    },
+    {
+      "Patamar": "Aions máximos",
+      "Fama mínima (FP)": 0.3,
+      "Bônus Ímpeto": "A_ef Paladino",
+      "Regra / observação": "Referência de capacidade; não determina recuperação ou rateio atmosférico."
+    },
+    {
+      "Patamar": "PA",
+      "Fama mínima (FP)": 0.3,
+      "Bônus Ímpeto": "PA efetivo Paladino",
+      "Regra / observação": "Referência na criação."
+    },
+    {
+      "Patamar": "MA",
+      "Fama mínima (FP)": 0.3,
+      "Bônus Ímpeto": "MA efetivo Paladino",
+      "Regra / observação": "Referência na criação."
+    },
+    {
+      "Patamar": "Speed e CT",
+      "Fama mínima (FP)": null,
+      "Bônus Ímpeto": "Paladino",
+      "Regra / observação": "CT compartilhado quando montado; +1 Speed com arma Luz. Sem turno adicional."
+    },
+    {
+      "Patamar": "Move e Jump",
+      "Fama mínima (FP)": null,
+      "Bônus Ímpeto": "Espécie",
+      "Regra / observação": "Consultar catálogo de monstros."
+    },
+    {
+      "Patamar": "Quantidade simultânea",
+      "Fama mínima (FP)": 1,
+      "Bônus Ímpeto": "Paladino",
+      "Regra / observação": "Máximo 1; preservar regras de invocação e dano excedente descartado."
+    }
+  ],
+  "Ofícios Secretos": [
+    {
+      "ID": "OS01",
+      "Assunto": "Requisitos",
+      "Regra / decisão de cadastro": "4 Ofícios Grau 8; requisitos e tipos fisiológicos reproduzidos em Ofícios!D54:D57.",
+      "Origem / situação": "Autoral: Texto colado(3).txt; 28/11/2026"
+    },
+    {
+      "ID": "OS02",
+      "Assunto": "Potência máxima",
+      "Regra / decisão de cadastro": "Dano mágico direto Q=3, cura direta Q_C=48, Regen divina q=40%; efeitos físicos e especiais usam sua própria regra.",
+      "Origem / situação": "Manual V105 Eq.24/32/38; interpretação da potência máxima"
+    },
+    {
+      "ID": "OS03",
+      "Assunto": "Peso, PO, C-EV e crescimento",
+      "Regra / decisão de cadastro": "Pesos em G266:G289; PO em O; C-EV e vetores em Ofícios/Crescimento. Custo de 6ª usa regra extra Astro-Maga, sem mudar preços anteriores; teto 48%.",
+      "Origem / situação": "Complemento de cadastro autorizado"
+    },
+    {
+      "ID": "OS04",
+      "Assunto": "Broches",
+      "Regra / decisão de cadastro": "Virtuoso = rank 4 (4▲), Ascendente rank 5 (★), Transcendente 6 (★★), Soberano 7 (★★★), Primordial 8 (★★★★), Absoluto 9 (★★★★★). A frase “Virtuoso cinco triângulos” conflita com tabela e Manual V105; preservada ordem de ranks.",
+      "Origem / situação": "Decisão editorial explícita; não altera requisitos 5"
+    },
+    {
+      "ID": "OS05",
+      "Assunto": "Alcances e tempo",
+      "Regra / decisão de cadastro": "Duração não qualificada = Clockticks globais; cooldown Luz Divina = turnos próprios. Interdictum: adjacência. Purificação: single alcance Move. Meteoro: campo/LoS.",
+      "Origem / situação": "Complementos de implementação; fonte não especifica"
+    },
+    {
+      "ID": "OS06",
+      "Assunto": "Ignição e fila",
+      "Regra / decisão de cadastro": "Captação normal, depois Ignição; respeita INL_max; sem reciclagem. Disjunção só Inaladores (inclui próprio se área). Exaltar prioriza aliados, preservando critérios internos.",
+      "Origem / situação": "Complementos; Eq.119–121 preservadas fora dos efeitos"
+    },
+    {
+      "ID": "OS07",
+      "Assunto": "Bênção",
+      "Regra / decisão de cadastro": "Descrição diz todos aliados sem limite; célula Alvo diz Área +5; prevalece descrição global, texto original preservado.",
+      "Origem / situação": "Conflito de origem registrado"
+    },
+    {
+      "ID": "OS08",
+      "Assunto": "Chance e retornos",
+      "Regra / decisão de cadastro": "Chuva: peso relativo 1,30 para inimigos, reposição; restituição da esfera nas barras de origem; ressurreições usam valor HP Eq.84, não prazo.",
+      "Origem / situação": "Complementos de lacunas; não alteram gatilhos"
+    },
+    {
+      "ID": "OS09",
+      "Assunto": "Contagioso e rádio",
+      "Regra / decisão de cadastro": "Contato novo dobra duração restante e propaga; controle por par evita loop no mesmo tick. Dano radioativo = metade ganho efetivo ao HP, floor, sem recursão.",
+      "Origem / situação": "Complementos operacionais; preservar efeitos originais"
+    },
+    {
+      "ID": "OS10",
+      "Assunto": "Contadores persistentes",
+      "Regra / decisão de cadastro": "Abates confirmados; First Blood primeiro abate do encontro; Triple Kill três abates no mesmo turno próprio; guilda secreta e convite por unidade.",
+      "Origem / situação": "Complementos de cadastro; sem alterar condições de entrada"
+    },
+    {
+      "ID": "OS11",
+      "Assunto": "Catálogo futuro",
+      "Regra / decisão de cadastro": "Os quatro secretos têm 6 habilidades; não inventadas habilidades 7–9. Astro-Maga preserva nove e preços; domínio superior corresponde à quantidade aprendida.",
+      "Origem / situação": "Autoral + integração de UI"
+    },
+    {
+      "ID": "OS12",
+      "Assunto": "Grafia",
+      "Regra / decisão de cadastro": "Infame do Caos (anexo: Imfame do Caos); Aterragem, Litch e Arqmago preservados. Texto/versos originais em C/D sem correções.",
+      "Origem / situação": "Decisão editorial"
+    },
+    {
+      "ID": "OS13",
+      "Assunto": "Validação",
+      "Regra / decisão de cadastro": "Não houve testes na engine. Os parâmetros criados são de cadastro, ainda requerem teste de balanceamento.",
+      "Origem / situação": "Auditoria documental"
+    }
+  ],
+  "Compatibilidade equipamentos": [
+    {
+      "ID": "EQP-01",
+      "Tema": "Skin vigente",
+      "Regra operacional": "Permissão da família é definida pela skin EQUIPADA, não pelo conjunto de Ofícios aprendidos. Nível de domínio não expande permissões automaticamente. Todos os Tiers 1–5 são possíveis nas famílias autorizadas; raridade/quest não é autorização de equipar.",
+      "Fonte / referência": "Design V8; Manual V108, Menu Equipamentos e Ofícios."
+    },
+    {
+      "ID": "EQP-02",
+      "Tema": "Raça e anatomia",
+      "Regra operacional": "Aplicar filtro racial e encaixe anatômico depois da permissão de família. Élfico não equipa peça com metal estrutural/funcional (inclui bronze, ferro, aço, mitril). Madeira, couro, tecido, osso, pedra, cristal, diamante e matéria da luz não metálica permitidos se família autorizada. Sem bônus racial novo.",
+      "Fonte / referência": "Diretriz do autor nesta conversa; material real por item."
+    },
+    {
+      "ID": "EQP-03",
+      "Tema": "Materiais desconhecidos",
+      "Regra operacional": "Não assumir material pelo nome da família. Armas élficas não metálicas usam mesmas faixas da família; escudos leves de madeira e rúnicos orgânicos mantêm seus valores. Malha, aço e mitril metálicos não autorizados para elfos; matéria da luz só se explicitamente não metálica. Item sem material confirmado: pendente para filtro racial estrito.",
+      "Fonte / referência": "Design V8; não alterar faixas V7."
+    },
+    {
+      "ID": "EQP-04",
+      "Tema": "Restrições absolutas de skin",
+      "Regra operacional": "Monge: mãos vazias, sem escudo nem armadura marcial; quimono e bandana têxtil. Druida: sem arma, escudo, elmo ou armadura; acessórios somente não metálicos; manto visual sem atributos. Feiticeiro: sem armas, escudos, elmos ou armadura; veste visual, acessórios permitidos.",
+      "Fonte / referência": "Manual V108 Ofícios!E14,E40,E42; Encantamentos x Ofícios!L196,L206,L209; design para Monge/Feiticeiro."
+    },
+    {
+      "ID": "EQP-05",
+      "Tema": "Artífice",
+      "Regra operacional": "Suporte Artífice ▲2, quando aprendido e equipado, elimina restrições gerais de FAMÍLIA (também fora da skin Artífice conforme regra multiclasses); não elimina limites de slots, anatomia, materiais raciais, identidade exclusiva nem proibições absolutas de skin EQP-04. Quimono é reservado às escolas indicadas, mas pode ser liberado pelo suporte. Ao retirar Suporte, revalidar e exigir regularização antes de confirmar.",
+      "Fonte / referência": "Manual V108 Encantamentos x Ofícios!C187/H187/L187; precedência proposta V8."
+    },
+    {
+      "ID": "EQP-06",
+      "Tema": "Mãos",
+      "Regra operacional": "Padrão 1 arma principal; mão esquerda escudo permitido ou vazia. Segunda arma só com Suporte Psíonico ▲1 ou skin Grão Lorde; duas armas de 1 mão, sem escudo simultâneo. Flags do item determinam duas mãos; não inferir só pelo nome. Punhos são estado, não item nem carga.",
+      "Fonte / referência": "Manual V108 Menu Equipamentos linhas 46–47,115; catálogo linhas 77,273–275; design de limite."
+    },
+    {
+      "ID": "EQP-07",
+      "Tema": "Psíonico",
+      "Regra operacional": "Suporte Psíonico ▲1 libera qualquer família de arma, inclusive em outra skin compatível, e segunda arma; arma do ataque escolhida aleatoriamente como fonte. Não transforma varinha/grimório/orbe em arma física. Não supera restrições absolutas, raciais ou flags duas mãos; se sorteada arma não física, não inventar ataque; resolução de sorteio nesse caso a validar.",
+      "Fonte / referência": "Manual V108 Encantamentos x Ofícios!C77/H77/L77; interpretação V8."
+    },
+    {
+      "ID": "EQP-08",
+      "Tema": "Requisitos de habilidade",
+      "Regra operacional": "Permitir equipar não significa permitir executar habilidade. Revalidar requisitos do catálogo a cada declaração e gatilho; sem espada, escudo, arco, adaga, munição, mãos desarmadas, skin, alcance etc., bloquear apenas a habilidade afetada. Nunca alterar dano, custo ou chance.",
+      "Fonte / referência": "Manual V108 Encantamentos x Ofícios!L:L."
+    },
+    {
+      "ID": "EQP-09",
+      "Tema": "Slots e carga",
+      "Regra operacional": "Preservar 3 armas carregadas, 1 cabeça, 1 corpo, 2 acessórios; Orbis Sarcinae 6/4/4/10 e consumíveis ilimitados. Equipados: mãos R/L, cabeça, corpo, 2 acessórios. Carregar não equivale a equipar. Contagem do escudo e limite padrão de consumíveis ainda pendentes conforme Manual.",
+      "Fonte / referência": "Manual V108 Menu Equipamentos linhas 46–51,67–79,110–114."
+    },
+    {
+      "ID": "EQP-10",
+      "Tema": "Flechas e aljava",
+      "Regra operacional": "Aljava é acessório e família AJ só se skin aceita arco (ou exceção de arma ativa). Flecha é munição FL, sem slot adicional de acessório; disparo exige flecha equipada e saldo. T1–T5=20/30/40/50/60. Besta/pistola não são presumidas como arco; munição específica ainda pendente.",
+      "Fonte / referência": "Equipamentos V7 Regras de munição; Manual V108 EQ-ALJ."
+    },
+    {
+      "ID": "EQP-11",
+      "Tema": "Relíquias",
+      "Regra operacional": "Aplicar mesma família, material e requisitos particulares; portador literário não é requisito de personagem, salvo exclusividade expressa (Lenço de Haldra = Eliora). Unicidade por ID e quest preservadas. Orbe amplificador é acessório, não arma.",
+      "Fonte / referência": "Equipamentos V7 Itens únicos."
+    },
+    {
+      "ID": "EQP-12",
+      "Tema": "Consumíveis",
+      "Regra operacional": "Não são slots de equipamento permanente; acesso por efeito/habilidade e estoque. Poções do Alquimista e ferramentas Umbra mantêm seus requisitos. Semente/Foedus pendente; não liberar por profissão.",
+      "Fonte / referência": "Manual V108 catálogo linhas 2–6,202; Equipamentos V7."
+    },
+    {
+      "ID": "EQP-13",
+      "Tema": "Troca e validação",
+      "Regra operacional": "Fora da batalha, trocar skin ou Suporte apenas após validar configuração final e espaço para guardar peças. Em combate, respeitar proibição de troca de skin e permissões existentes de troca de itens; sem remoção automática destrutiva. Prévia e confirmação usam mesmo filtro.",
+      "Fonte / referência": "Manual V108 Menu Equipamentos e Menu Jobs; design V8."
+    },
+    {
+      "ID": "EQP-14",
+      "Tema": "Vestes próprias",
+      "Regra operacional": "Quimono monástico: subtipo de Tecido, mesmos HP/mitigações/TA por Tier; não recebe segunda proteção de corpo. Monge, Samurai, Umbra, Assassinos e Infame podem equipar. Vestes visuais de Druida/Feiticeiro não são equipamento com bônus.",
+      "Fonte / referência": "Design V8 por solicitação; valores de Equipamentos V7 Tecido."
+    },
+    {
+      "ID": "EQP-15",
+      "Tema": "Limites não redefinidos",
+      "Regra operacional": "Sem novos tetos de Tier por Ofício, sem alterações de coeficientes, fórmulas, bônus, requisitos de desbloqueio ou efeitos de relíquias. Matriz representa permissões base; exceções condicionais precisam ser aplicadas em runtime.",
+      "Fonte / referência": "Escopo desta revisão."
+    }
+  ],
+  "Regras Aions PO CT": [
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Regras integradas · Manual V104 / Cenários V6 | detalhes pendentes explicitamente marcados",
+      "col_1": null,
+      "col_2": null,
+      "col_3": null
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Regra",
+      "col_1": "Definição homologada",
+      "col_2": "Fonte",
+      "col_3": "Situação"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CONVENÇÃO",
+      "col_1": "G = Grau; P = Peso; Fe = Fé; Fv = Fervor; A_nat = Aions máximos naturais; A_ef = Aions máximos efetivos. A = saldo normal; I = INL atual; B = banco INL do cenário.",
+      "col_2": "13A–13E",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CUSTO BASE %",
+      "col_1": "0,02% × G × P² ÷ ([1+0,10×(G−1)] × [1+(Fe+2×Fv)/200])",
+      "col_2": "AUD-06–AUD-14",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "BASE MONETÁRIA",
+      "col_1": "Custo teórico = custo-base% × A_nat; valores congelados no início do encontro (ou na criação da nova unidade).",
+      "col_2": "AUD-17/18/22",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PISO",
+      "col_1": "Piso mínimo = ceil(1% × A_nat). Se este piso superar o teto inteiro aplicável, a conjuração de custo percentual é proibida (14A/P-001).",
+      "col_2": "AUD-16",
+      "col_3": "APROVADO · 14A"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "TETO",
+      "col_1": "Graus 1:6%, 2:12%, 3:18%, 4:24%, 5:30%, 6:36%, 7:42%, 8:48% × A_ef; teto inteiro = floor(resultado).",
+      "col_2": "AUD-17/21/26; 16A-03",
+      "col_3": "APROVADO · 16A"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PAGAMENTO",
+      "col_1": "Declarar: calcular C bruto (Eq.11 ou regra própria), P=Σ custos comprometidos de conjurações ativas; exigir A+I−P≥C. Sem saldo livre suficiente, rejeitar sem débito/temporizador. Se aceita, registrar compromisso virtual por conjuração, sem retirar saldo. Na execução, recalcular custo aplicável e validar A+I≥C, conforme ordem temporal vigente. Capturar G_A pré-débito; dI=min(I,C); dA=C−dI; debitar, liberar compromisso, executar e depositar dA conforme fisiologia. Se insuficiente, não executar; tratar como interrupção, liberar compromisso. Preservar bases e exceções de custo.",
+      "col_2": "Cenários CN10/14/18; Eq.115",
+      "col_3": "HOMOLOGADO V105/V7"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "ATIVAÇÃO ESPECIAL",
+      "col_1": "Custos explícitos na habilidade prevalecem (Procella etc.); Nictare com skin e demais exceções preservadas. Percentuais especiais usam exclusivamente A normal; pagamento normal combinado conforme Eq.115.",
+      "col_2": "13A–13E + fontes",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PASSIVOS",
+      "col_1": "Penalidade = min(30%, soma para Aura/Reação/Suporte de [0,01% × G_i × P_i²]). Perda definitiva, não deposita no banco INL.",
+      "col_2": "AUD-09/10/15",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "EFEITO PASSIVOS",
+      "col_1": "A_ef=round(A_nat×(1−Pen)); A_atual muda proporcionalmente ao máximo conforme regra própria, com arredondamento uma vez. INL_max=A_ef para Inaladores/Desconexos (Exalador 0 por padrão). Ao alterar A_ef: I_novo=min(I_antigo,INL_max_novo); aumento não gera saldo; redução descarta excedente sem depósito. Ajuste da barra A segue regras próprias.",
+      "col_2": "AUD-20",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "LIMITES PASSIVOS",
+      "col_1": "Penalidade máxima global 30%, mínima 0%; não pode elevar reserva acima do natural.",
+      "col_2": "AUD-09",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "SLOT MOVIMENTO",
+      "col_1": "Não consome Aions, não reduz reserva máxima.",
+      "col_2": "AUD-01",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "SLOTS AURA/REAÇÃO/SUPORTE",
+      "col_1": "Efeitos passivos: zero Aions por ativação; somente penalizam reserva quando equipados.",
+      "col_2": "AUD-01/15",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "ARREDONDAMENTO",
+      "col_1": "Custos e cobrança: ceil(); restituições: floor(); teto de custo: floor(); atributos: regra geral 0,5 afastar de zero.",
+      "col_2": "AUD-02/20/26",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CONCENTRAÇÃO",
+      "col_1": "Fé/item mudam => recalcular TURNOS RESTANTES de canalização; etapas já concluídas ficam concluídas. C=0,60×Fé_ef+0,40×Ímpeto_ef; S=100×D_HP/HPmax_ef; P_foco(%)=clamp(C−S,0,100). Um teste independente por evento de dano positivo efetivamente retirado do HP, após mitigação e redirecionamento; sem teste se D_HP=0. Morte/incapacitação cancela conforme regras próprias. Falha por dano interrompe a conjuração; Cancelamento voluntário ou interrupção involuntária: D=min(A+I,0,30×C_bruto da conjuração registrada); dA=min(A,D); dI=D−dA. Debitar A primeiro e I depois; B+=D integral, inclusive INL. Liberar somente o compromisso da conjuração interrompida; sem saldo negativo, sem débito integral antecipado. Usar 30% exatos, preservando frações internas. Não há restituição de 70% nem de 20% por duração.",
+      "col_2": "AUD-03 FE02 · Equações Vigentes 21",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "AIONS ZERO",
+      "col_1": "Aions normais a zero durante recitação não causam falha automática por saldo; validar A+INL na execução. Requisitos e estados impeditivos preservados.",
+      "col_2": "AUD-23",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PENALIDADE CANCELAMENTO",
+      "col_1": "Cancelamento voluntário ou interrupção involuntária: D=min(A+I,0,30×C_bruto da conjuração registrada); dA=min(A,D); dI=D−dA. Debitar A primeiro e I depois; B+=D integral, inclusive INL. Liberar somente o compromisso da conjuração interrompida; sem saldo negativo, sem débito integral antecipado. Usar 30% exatos, preservando frações internas. Não há restituição de 70% nem de 20% por duração. Perda de equipamento obrigatório cancela e bloqueia nova ativação.",
+      "col_2": "Cenários CN15–16; Eq.116",
+      "col_3": "HOMOLOGADO V105/V7"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "DEZ TURNOS — SEM REEMBOLSO",
+      "col_1": "Restituição de 20% por 10 turnos eliminada. Conclusões de qualquer duração pagam custo integral na execução; cancelamento/interrupção usa a penalidade única de 30%. Portal conserva 15 turnos fixos e efeitos próprios.",
+      "col_2": "AUD-25",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "RECURSÃO",
+      "col_1": "Relâmpagos e explosões gerados não gastam novas ações, Aions ou CT; cada evento conta como ataque DECLARADO para Reações e Sit Bellī.",
+      "col_2": "AUD-04/05; 10D",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PO TOTAL",
+      "col_1": "PO total das primeiras cinco compras = 500 × Grau; 10%,15%,20%,25%,30% ajustados por Peso; extras conforme Eq.123.",
+      "col_2": "Mecânicas Gerais",
+      "col_3": "APROVADO ANTES"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PO FATOR",
+      "col_1": "Fator de Peso = 1+0,15×(P−1); seguir fórmula/ordem e arredondamentos originais, sem calcular valores por habilidade nesta versão.",
+      "col_2": "Mecânicas Gerais",
+      "col_3": "APROVADO ANTES"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CT BASE",
+      "col_1": "Turnos-base=Peso+1; aplicação de Fé e melhor redutor de item; duração 1 a 10, exceção Portal=15; ativação é 1º turno.",
+      "col_2": "Mecânicas Gerais",
+      "col_3": "APROVADO ANTES"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CONFLITO PISO × TETO",
+      "col_1": "Se ceil(1%×A_nat) > floor(teto_por_Grau×A_ef), impedir o início de conjuração percentual por falta de custo inteiro válido. Custos explicitamente especiais conservam sua exceção.",
+      "col_2": "14A/P-001",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "CUSTO TEÓRICO ACIMA DO TETO",
+      "col_1": "Se custo teórico percentual exceder teto máximo por Grau (limite inteiro arredondado para baixo), impedir início; não truncar custo para caber no teto. Preservar custos especiais explícitos e a regra de piso>teto do 14A.",
+      "col_2": "Homologação 14B/P-002 em 25/11/2026",
+      "col_3": "APROVADO · 14B"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "TETOS GRAUS 6, 7 E 8",
+      "col_1": "Graus 6, 7 e 8: 36%, 42% e 48% de Aions máximos efetivos. Piso/teto e proibição P-001/P-002 preservados.",
+      "col_2": "Formulário 16A-03",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "REPETIÇÃO SACERDOTIZA DA TERRA",
+      "col_1": "Terra Actus Meos Repetat!: cada ação ORIGINAL elegível pode gerar somente 1 repetição, sem custo adicional. A repetição não dispara outra repetição. Elegibilidade de ações com custos especiais não definida aqui. 17C: ficam EXCLUÍDOS encantamentos com custo especial expresso, sem alterar a regra de cópia única para cada ação original.",
+      "col_2": "Formulário 16A-04",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "NAGA · RECUPERAÇÃO RACIAL",
+      "col_1": "Naga recupera 5% de A_nat ao final de cada rodada global; acumular frações conforme linha 31; limitar a A_ef.",
+      "col_2": "16A-01/02; 16B-01/02",
+      "col_3": "HOMOLOGADO · Eq.26; linha 31"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "NAGA · FRAÇÕES 17A",
+      "col_1": "Regeneração por rodada global R=0,05×A_nat. Frações inferiores a 1 Aion passam à rodada seguinte até completar unidades inteiras; saldo recuperado limitado a A_ef.",
+      "col_2": "17A/P-032",
+      "col_3": "APROVADO · 17A"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "ÉLFICO · PRECISÃO 17A",
+      "col_1": "Em ataques de longo alcance: P_sucesso_final = P_sucesso_calculada + 5 pontos percentuais, com limites gerais de precisão aplicáveis; não multiplicar a chance por 1,05.",
+      "col_2": "17A/P-033",
+      "col_3": "APROVADO · 17A"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "PO 4–7 PREENCHIDO",
+      "col_1": "O191:O265 aplica PO_total=500×Grau, Q=[10%,15%,20%,25%,30%], fator_i=1+0,15×(Peso_i−1) e distribuição normalizada. 5ª habilidade recebe saldo final de arredondamento, como nos Graus 1–3.",
+      "col_2": "17A/P-039; Mecânicas Gerais 25–27",
+      "col_3": "PREENCHIMENTO CONCLUÍDO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "FIM DE COMPRA AVULSA",
+      "col_1": "Magias Avulsas não possuem compra autônoma nem preço próprio de PO. Habilidades aprendidas por Ofício mantêm a aquisição e fórmula oficial.",
+      "col_2": "Homologação 18/P-022",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "TROCA SKIN/OFÍCIO EM COMBATE",
+      "col_1": "Troca de skin ou ofício DURANTE encontro é proibida. Trocas previamente aprovadas de Aura/Reação/Suporte continuam; Movimento permanece bloqueado durante combate.",
+      "col_2": "Homologação 18/P-003",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "GEOMETRIA / LoS ÁREA",
+      "col_1": "A seleção do centro de uma área exige LoS; células alcançadas pela propagação não exigem nova LoS, salvo texto de habilidade ou exceção expressa (Portal mantido).",
+      "col_2": "Homologação 18/P-027",
+      "col_3": "APROVADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "SNAPSHOT POTÊNCIA ARCANA",
+      "col_1": "r=0 se A_ef≤0; senão r=max(0,(A_atual+INL_atual)/A_ef); G_A=0,5+0,5r (sem teto superior); Capturar na execução, imediatamente antes do débito; congelar para resolução e efeitos derivados, nunca durante a espera. Custo deve ser pagável. A_ef≤0 implica G_A=0,5 apenas para habilidades gratuitas elegíveis à fórmula geral; fórmula própria prevalece. Eq.106.",
+      "col_2": "Cenários CN18–19; Eq.35/106",
+      "col_3": "HOMOLOGADO V103"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "COMPRA DE HABILIDADES · MG06",
+      "col_1": "Durante encontro: ganhar/acumular PO permitido; comprar habilidades, aumentar domínio por compra, desbloquear Ofício, trocar Ofício/skin/Movimento proibidos. Aura/Reação/Suporte conforme trocas homologadas. Menu consulta apenas. Fora do encontro: validar Ofício, ordem/requisitos, habilidade não aprendida, saldo PO do próprio Ofício≥custo; debitar e marcar aprendido atomicamente. PO_novo=PO_atual−custo. 5ª compra Ascendente; exceção Astro-Maga preservada; sem compra avulsa.",
+      "col_2": "Eq.114; Menu Jobs",
+      "col_3": "HOMOLOGADO V101"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Pagamento combinado (CN10/14)",
+      "col_1": "Declarar: calcular C bruto (Eq.11 ou regra própria), P=Σ custos comprometidos de conjurações ativas; exigir A+I−P≥C. Sem saldo livre suficiente, rejeitar sem débito/temporizador. Se aceita, registrar compromisso virtual por conjuração, sem retirar saldo. Na execução, recalcular custo aplicável e validar A+I≥C, conforme ordem temporal vigente. Capturar G_A pré-débito; dI=min(I,C); dA=C−dI; debitar, liberar compromisso, executar e depositar dA conforme fisiologia. Se insuficiente, não executar; tratar como interrupção, liberar compromisso. Preservar bases e exceções de custo.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Cancelamento (CN15/16/17)",
+      "col_1": "Cancelamento voluntário ou interrupção involuntária: D=min(A+I,0,30×C_bruto da conjuração registrada); dA=min(A,D); dI=D−dA. Debitar A primeiro e I depois; B+=D integral, inclusive INL. Liberar somente o compromisso da conjuração interrompida; sem saldo negativo, sem débito integral antecipado. Usar 30% exatos, preservando frações internas. Não há restituição de 70% nem de 20% por duração. Restituição de 20% por 10 turnos eliminada. Conclusões de qualquer duração pagam custo integral na execução; cancelamento/interrupção usa a penalidade única de 30%. Portal conserva 15 turnos fixos e efeitos próprios.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Concentração natural (CN03)",
+      "col_1": "N=floor(5,625×Σ G_i), G∈{0;0,6;1;1,5;2,2;3,2}. Uma superfície válida por quadrado, sem duplicar camadas gráficas. Somar antes de arredondar para baixo. Metal 0, primordial 18/quadro, 100 quadros=1800. Sem piso 80 nem teto 650.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Inicialização (CN04–07)",
+      "col_1": "Antes do tick 1: Inalador A=0; Desconexo A=floor(0,70×A_ef); Exalador A=A_ef e não capta (inclui Adepto da Dama). I=0 salvo exceção. Uma passagem na fila: crédito=min(floor(N_restante),floor(max(0,A_ef−A)),L); reduzir N e aumentar A. Transferir N restante ao banco INL uma única vez; zerar N_restante. Perdas de passivas não entram no banco.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Potencial, fila e TA (CN08)",
+      "col_1": "S=max(0,Fervor_ef)×max(0,Speed_ef)×(1+TA); L=floor(S/20×m), m=1,5 em Etéreo, senão 1. Ordem decrescente S, LVL, A_ef/Speed; último desempate ID único permanente crescente. Speed≤0 exclui da fila (não dividir). Etéreo não muda S nem a ordem. TA decimal, 0 sem bônus; valores por equipamento no bloco Equipamentos.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Banco INL e captação (CN11/13)",
+      "col_1": "B+=dA×r (Inalador 0,50; Desconexo 0,70; Exalador 1,00); INL consumido normalmente não retorna. Cancelamento/interrupção: depósito integral da perda efetiva. Banco decimal, sem teto. A cada tick, após eventos globais prioritários e antes dos turnos individuais, reordenar elegíveis; crédito=min(floor(B),L,floor(max(0,INL_max−I))); B←B−crédito; I←I+crédito. Fração permanece no banco. INL_max=A_ef para Inaladores/Desconexos (Exalador 0 por padrão). Ao alterar A_ef: I_novo=min(I_antigo,INL_max_novo); aumento não gera saldo; redução descarta excedente sem depósito. Ajuste da barra A segue regras próprias.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Elegibilidade de inalação (CN21)",
+      "col_1": "Inaladores/Desconexos vivos com Speed>0; Exaladores excluídos. Desabilitar, Confusão, Sono, Petrificação e Paralisia Temporal bloqueiam; Sapo normal; Etéreo multiplica somente L por 1,5 antes do piso. Resolver condições e demais eventos globais prioritários antes da captação; não captar se encontro encerrado; depois liberar turnos individuais.",
+      "col_2": "Cenários V7 · Eq.115–122",
+      "col_3": "HOMOLOGADO"
+    },
+    {
+      "FÓRMULAS E OPERAÇÕES · AIONS / PO / CT": "Escopo das duas barras (CN20/22/23)",
+      "col_1": "A+I somente pagamento e G_A. Outras regras usam A normal; INL_max=A_ef. Passivas (exceto Movimento), drenos, dano direto a Aions, Scutum, roubo, morte e Aniquilador não depositam. Naga e habilidades próprias recuperam A normal. Tria Dono pode ultrapassar A_ef conforme exceção.",
+      "col_2": "Cenários V4 CN20/22/23",
+      "col_3": "HOMOLOGADO V103"
+    }
+  ]
+}

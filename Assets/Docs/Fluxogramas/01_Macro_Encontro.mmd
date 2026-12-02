@@ -1,0 +1,36 @@
+flowchart TD
+    A["Início do Encontro"] --> B["Configuração do Tabuleiro, Grid e Unidades"]
+    B --> C["Inserção de Invocações / Clones na Fila FIFO (herdam CT do Invocador)"]
+    C --> D["Cálculo de N e Rateio Inicial de Aions (Eq. 117): Reserva A vs Banco B"]
+    D --> E["Captura de Snapshots Iniciais e Cabeçalho Canônico de Telemetria"]
+    E --> F["Batalha em Progresso (State = InProgress)"]
+
+    F --> G{"Existe Unidade com UnitCT >= 100?"}
+
+    G -- "Não" --> H["Avanço de 1 Clocktick Global (Fases 0 a 8 da Eq. 93)"]
+    H --> I{"Condição de Vitória / Derrota Atendida? (Eq. 55 e 56)"}
+    I -- "Não" --> G
+    I -- "Sim" --> END_BATTLE["Encerramento de Batalha (State = Victory / Draw)"]
+
+    G -- "Sim" --> J["Ordenação por Maior CT (Desempate FIFO / ID Spawn)"]
+    J --> REVAL{"REVALIDAÇÃO PRÉVIA OBRIGATÓRIA ANTES DE ABRIR TURNO"}
+
+    REVAL --> R1{"1. Encontro já encerrou?"}
+    R1 -- "Sim" --> END_BATTLE
+    R1 -- "Não" --> R2{"2. Unidade está viva e elegível? (IsAlive / Mors Negata!)"}
+
+    R2 -- "Não" --> G
+    R2 -- "Sim" --> R3{"3. Possui condição incapacitante ativa?\n(Sono, Atordoamento, Stop, Petrificação)"}
+
+    R3 -- "Sim [PROVISÓRIA: GL-P06]" --> R3_SKIP["Turno bloqueado: 0 ações disponíveis, força Esperar"]
+    R3_SKIP --> CLOSE_TURN["Encerramento de Turno e Dedução de CT (Eq. 128)"]
+
+    R3 -- "Não" --> OPEN_TURN["Abertura de Turno Próprio (Relógio Global Congelado)"]
+    OPEN_TURN --> ACTIONS["Execução de Comandos (MOVE e ACT Independentes em Qualquer Ordem)"]
+    ACTIONS --> CLOSE_TURN
+
+    CLOSE_TURN --> CHECK_SAME{"Existe OUTRA Unidade com CT >= 100 no MESMO Clocktick?"}
+    CHECK_SAME -- "Sim (Sem avançar relógio e sem nova captação)" --> J
+    CHECK_SAME -- "Não" --> H
+
+    END_BATTLE --> EXP["Emissão de Telemetria Final, Auditoria Matemática e Exportação"]

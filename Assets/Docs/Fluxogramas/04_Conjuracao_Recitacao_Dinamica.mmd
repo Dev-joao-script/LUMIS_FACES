@@ -1,0 +1,26 @@
+flowchart TD
+    A["Declaração de Encantamento no Turno Próprio"] --> B["Cotação Pré-Mira:\nCusto oficial per Eq. 11\nCompromisso virtual per Eq. 115: A + I - P >= C"]
+    B --> C["Cálculo de T per Eq. 6 Corrigida:\nT = clamp( arred( ((Peso + 1) * 100) / (100 + Fé_ef) ) - redutor, 1, 10 )\n(Exceção canônica: Portal da Estrela Sombria = 15 turnos próprios)"]
+
+    C --> D{"Tempo T é igual a 1?"}
+
+    D -- "Sim (T = 1)" --> E["Ativação Imediata: Bradar Chave Latina, Débito e Resolução Instantânea"]
+
+    D -- "Não (T > 1)" --> F["Divisão Dinâmica: T-1 Fragmentos de Versos + Chave Latina no Clímax"]
+    F --> G["Turno 1: Entoa 1º Fragmento (Consome ACT, MOVE permanece utilizável)"]
+    G --> H["Encerramento de Turno: Deduz 80 CT se parado (8 ticks) ou 100 CT se moveu (10 ticks)"]
+
+    H --> I["INTERVALO GLOBAL ENTRE TURNOS PRÓPRIOS\nRelógio global avança normalmente (Fases 0 a 8)\nRecitação NÃO avança por ticks globais nem turnos alheios!"]
+
+    I --> INL["Captação Atmosférica a cada Clocktick:\nConjurador Inalador elegível absorve INL do Banco B:\nB_novo = B - crédito\nI_novo = I + crédito\nPotencializa dano mágico futuro per Eq. 106!"]
+
+    INL --> RISK{"Conjurador sofre Dano, Efeito Incapacitante ou Morte?"}
+    RISK -- "Sim" --> CANCEL["Interrupção da Conjuração:\nMulta de 30% dos Aions comprometidos é debitada e depositada no Banco B"]
+    RISK -- "Não" --> NEXT{"Novo Turno Próprio do Conjurador Atingido?"}
+
+    NEXT -- "Sim, Estágio Intermediário (< T)" --> FRAG["Entoa Próximo Fragmento (Consome ACT, MOVE livre)"]
+    FRAG --> H
+
+    NEXT -- "Sim, Estágio Final (= T)" --> CLIMAX["CLÍMAX: Bradar Chave Final em Latim"]
+    CLIMAX --> PAY["Pagamento Efetivo:\nDébito prioritário de INL acumulado (I)\nSaldo restante debitado de Aions normais (A)\nDepósito da taxa de retorno no Banco B (50%/70%/100%)"]
+    PAY --> RESOLVE["Resolução do Efeito: Dano Mágico (com bônus Eq. 106), Cura ou Status"]

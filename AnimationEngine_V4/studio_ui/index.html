@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SFNL Universal Animation Studio V4 — Visualizador 8 Ângulos & Exportador GPU</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --panel: #171d27;
+    --panel2: #1f2735;
+    --border: #2c374b;
+    --text: #e8eef8;
+    --muted: #8fa0bc;
+    --accent: #38bdf8;
+    --accent2: #22c55e;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    grid-template-columns: 310px 1fr 340px;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 14px;
+    gap: 14px;
+  }
+  .sidebar.right {
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+  h1 { font-size: 15px; color: var(--accent); letter-spacing: 0.5px; }
+  h2 { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.8px; margin-bottom: 8px; }
+  .card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    background: #0d1117;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  button:hover { filter: brightness(1.12); }
+  button.secondary { background: #293448; color: var(--text); }
+  button.green { background: #16a34a; }
+  button.warn { background: #d97706; }
+  button.active { background: var(--accent); color: #06121f; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .clip-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    max-height: 230px;
+    overflow-y: auto;
+  }
+  .clip-btn {
+    text-align: left;
+    padding: 6px 8px;
+    font-size: 12px;
+    background: #101620;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .clip-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  #viewport-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #canvas-container {
+    flex: 1;
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #232c3b 0%, #11161f 75%);
+  }
+  .hud-top {
+    position: absolute;
+    top: 12px; left: 12px; right: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .badge {
+    background: rgba(15, 19, 26, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    pointer-events: auto;
+  }
+  .playback-bar {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .joint-row {
+    display: grid;
+    grid-template-columns: 95px 1fr 1fr 1fr;
+    gap: 4px;
+    align-items: center;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+  .joint-row input { padding: 4px 5px; font-size: 11px; }
+  .joints-scroll { max-height: 260px; overflow-y: auto; padding-right: 4px; }
+  .status-box {
+    background: #0c1017;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 11px;
+    font-family: Consolas, monospace;
+    color: #93c5fd;
+    white-space: pre-wrap;
+    max-height: 120px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+  label.chk { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- LEFT PANEL: CHARACTER, CLIPS & 8 ANGLES -->
+<aside class="sidebar">
+  <div>
+    <h1>SFNL ANIMATION STUDIO V4</h1>
+    <div style="font-size:11px;color:var(--muted);margin-top:2px;">Motor de Corpo Inteiro • 100% Local GPU</div>
+  </div>
+
+  <div class="card">
+    <h2>1. Personagem</h2>
+    <select id="charSelect"></select>
+    <div class="row-between">
+      <span id="charStats">Carregando...</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Biblioteca V4 (13 Movimentos)</h2>
+    <div class="clip-list" id="clipList"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Câmera — 8 Ângulos Reais (45°)</h2>
+    <div class="grid-2" id="angleBtns"></div>
+    <div class="row-between"><span>Elevação da Câmera</span><span id="elevLabel">20°</span></div>
+    <input type="range" id="elevSlider" min="0" max="45" value="20" step="1" />
+    <div class="row" style="margin-top:10px;">
+      <button id="btnOrtho" class="active" style="flex:1;">Ortográfica</button>
+      <button id="btnPersp" class="secondary" style="flex:1;">Perspectiva</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <label class="chk"><input type="checkbox" id="chkSkeleton" /> Mostrar Esqueleto</label>
+      <label class="chk"><input type="checkbox" id="chkGrid" checked /> Grade/Chão</label>
+    </div>
+  </div>
+</aside>
+
+<!-- CENTER VIEWPORT + PLAYBACK BAR -->
+<main id="viewport-wrap">
+  <div id="canvas-container">
+    <div class="hud-top">
+      <div class="badge" id="hudLeft">Carregando modelo 3D...</div>
+      <div class="badge" id="hudRight">Seq 1 — Frente (0°) | 20°</div>
+    </div>
+  </div>
+
+  <div class="playback-bar">
+    <div class="row" style="margin-top:0;">
+      <button id="btnPlay" style="width:92px;">⏸ Pausar</button>
+      <button id="btnStepBack" class="secondary" title="-1 frame">⏮ -1f</button>
+      <button id="btnStepFwd" class="secondary" title="+1 frame">+1f ⏭</button>
+      <div style="flex:1;margin:0 8px;">
+        <input type="range" id="phaseSlider" min="0" max="1" step="0.002" value="0" />
+      </div>
+      <span id="phaseLabel" style="font-family:Consolas,monospace;font-size:12px;width:120px;text-align:right;">u=0.00 (0.00s)</span>
+    </div>
+    <div class="row" style="margin-top:0;">
+      <span style="font-size:12px;color:var(--muted);">Velocidade:</span>
+      <button class="secondary speed-btn" data-spd="0.2">0.2x</button>
+      <button class="secondary speed-btn" data-spd="0.5">0.5x</button>
+      <button class="active speed-btn" data-spd="1.0">1.0x</button>
+      <button class="secondary speed-btn" data-spd="1.5">1.5x</button>
+      <input type="range" id="speedSlider" min="0.05" max="2.0" step="0.05" value="1.0" style="width:120px;" />
+      <span id="speedLabel" style="font-size:12px;font-family:Consolas,monospace;width:44px;">1.00x</span>
+      <label class="chk" style="margin-left:auto;"><input type="checkbox" id="chkLoop" checked /> Loop</label>
+    </div>
+  </div>
+</main>
+
+<!-- RIGHT PANEL: JOINT EDITOR & GPU SPRITESHEET EXPORTER -->
+<aside class="sidebar right">
+  <div class="card">
+    <h2>4. Exportar Spritesheets PNG RGBA (GPU)</h2>
+    <div class="grid-2">
+      <div>
+        <div class="row-between"><span>Condição SFNL</span></div>
+        <input type="text" id="expCond" value="CPA" />
+      </div>
+      <div>
+        <div class="row-between"><span>Resolução/Frame</span></div>
+        <select id="expRes">
+          <option value="1024" selected>1024 × 1024 (Padrão)</option>
+          <option value="512">512 × 512 (Rápido)</option>
+        </select>
+      </div>
+      <div>
+        <div class="row-between"><span>Frames/Folha</span></div>
+        <select id="expFrames">
+          <option value="4">4 frames</option>
+          <option value="8" selected>8 frames (8192×1024)</option>
+          <option value="16">16 frames</option>
+        </select>
+      </div>
+      <div>
+        <div class="row-between"><span>Ângulos</span></div>
+        <select id="expDirs">
+          <option value="1,2,3,4,5,6,7,8" selected>Todos (8 ângulos)</option>
+          <option value="1,2,3,5">4 ângulos (Auditoria)</option>
+          <option value="1">Apenas Frente (Seq 1)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+      <button id="btnExport" class="green" style="width:100%;">🎬 Exportar Spritesheet PNG RGBA (Blender GPU)</button>
+    </div>
+    <div class="status-box" id="exportLog">Pronto. Clique em Exportar para renderizar via Blender 4.2 EEVEE Next (RTX GPU) com transparência real RGBA.</div>
+  </div>
+
+  <div class="card" style="flex:1;display:flex;flex-direction:column;">
+    <h2>5. Editor de Articulações (perfil.json)</h2>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+      Eixos V4: +X Esq | +Y Altura [0..1] | +Z Frente
+    </div>
+    <div class="joints-scroll" id="jointsEditor"></div>
+    <div class="row" style="margin-top:10px;">
+      <button id="btnSaveProfile" class="secondary" style="flex:1;">💾 Salvar perfil.json</button>
+      <button id="btnRebake" class="warn" style="flex:1;">⚙ Re-bake V4</button>
+    </div>
+    <div class="status-box" id="profileLog" style="max-height:70px;">Selecione um personagem para editar landmarks.</div>
+  </div>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const ANGLES = [
+  { seq: 1, label: 'Seq 1 Frente',     az: 0 },
+  { seq: 2, label: 'Seq 2 Frente-Dir', az: 45 },
+  { seq: 3, label: 'Seq 3 Perfil Dir', az: 90 },
+  { seq: 4, label: 'Seq 4 Costas-Dir', az: 135 },
+  { seq: 5, label: 'Seq 5 Costas',     az: 180 },
+  { seq: 6, label: 'Seq 6 Costas-Esq', az: -135 },
+  { seq: 7, label: 'Seq 7 Perfil Esq', az: -90 },
+  { seq: 8, label: 'Seq 8 Frente-Esq', az: -45 },
+];
+
+const container = document.getElementById('canvas-container');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+
+// 3-point lighting matching Blender GPU preset
+scene.add(new THREE.AmbientLight(0xf0f4ff, 1.1));
+const keyL = new THREE.DirectionalLight(0xfff9f0, 2.0);
+keyL.position.set(2.2, 3.4, 2.8);
+scene.add(keyL);
+const fillL = new THREE.DirectionalLight(0xdce8ff, 1.0);
+fillL.position.set(-2.5, 2.2, 1.8);
+scene.add(fillL);
+const rimL = new THREE.DirectionalLight(0xfff6e5, 1.2);
+rimL.position.set(-0.5, 2.6, -2.8);
+scene.add(rimL);
+
+const grid = new THREE.GridHelper(2.4, 12, 0x38bdf8, 0x263144);
+scene.add(grid);
+
+let isOrtho = true;
+let elevDeg = 20;
+let curAzDeg = 0;
+let curSeq = 1;
+const TARGET = new THREE.Vector3(0, 0.48, 0);
+
+const aspect = container.clientWidth / Math.max(1, container.clientHeight);
+const orthoSize = 0.72;
+const orthoCam = new THREE.OrthographicCamera(-orthoSize * aspect, orthoSize * aspect, orthoSize, -orthoSize, 0.05, 50);
+const perspCam = new THREE.PerspectiveCamera(32, aspect, 0.05, 50);
+let activeCam = orthoCam;
+
+let controls = new OrbitControls(activeCam, renderer.domElement);
+controls.target.copy(TARGET);
+controls.enableDamping = true;
+
+function snapCamera(azDeg, elDeg) {
+  curAzDeg = azDeg;
+  elevDeg = elDeg;
+  const dist = 2.8;
+  const az = THREE.MathUtils.degToRad(azDeg);
+  const el = THREE.MathUtils.degToRad(elDeg);
+  // In glTF (+Y up, +Z front), az=0 puts camera at +Z looking toward -Z!
+  const x = dist * Math.cos(el) * Math.sin(az);
+  const y = TARGET.y + dist * Math.sin(el);
+  const z = dist * Math.cos(el) * Math.cos(az);
+  orthoCam.position.set(x, y, z);
+  perspCam.position.set(x, y, z);
+  controls.target.copy(TARGET);
+  controls.update();
+  const aInfo = ANGLES.find(a => a.seq === curSeq);
+  document.getElementById('hudRight').textContent = `${aInfo ? aInfo.label : 'Custom'} (${azDeg}°) | Elev ${elDeg}°`;
+}
+
+function setCameraMode(ortho) {
+  isOrtho = ortho;
+  const pos = activeCam.position.clone();
+  controls.dispose();
+  activeCam = ortho ? orthoCam : perspCam;
+  activeCam.position.copy(pos);
+  controls = new OrbitControls(activeCam, renderer.domElement);
+  controls.target.copy(TARGET);
+  controls.enableDamping = true;
+  document.getElementById('btnOrtho').className = ortho ? 'active' : 'secondary';
+  document.getElementById('btnPersp').className = ortho ? 'secondary' : 'active';
+}
+
+function onResize() {
+  const w = container.clientWidth, h = Math.max(1, container.clientHeight);
+  renderer.setSize(w, h);
+  const asp = w / h;
+  orthoCam.left = -orthoSize * asp;
+  orthoCam.right = orthoSize * asp;
+  orthoCam.top = orthoSize;
+  orthoCam.bottom = -orthoSize;
+  orthoCam.updateProjectionMatrix();
+  perspCam.aspect = asp;
+  perspCam.updateProjectionMatrix();
+}
+window.addEventListener('resize', onResize);
+onResize();
+snapCamera(0, 20);
+
+// State
+let characters = [];
+let currentChar = null;
+let currentModel = null;
+let skeletonHelper = null;
+let mixer = null;
+let actions = {};
+let activeAction = null;
+let activeClipName = 'CombatIdle';
+let isPlaying = true;
+let speed = 1.0;
+let loopEnabled = true;
+
+const loader = new GLTFLoader();
+
+async function init() {
+  // Build 8-angle buttons
+  const angleBox = document.getElementById('angleBtns');
+  ANGLES.forEach(a => {
+    const b = document.createElement('button');
+    b.className = a.seq === 1 ? 'active' : 'secondary';
+    b.textContent = a.label;
+    b.onclick = () => {
+      curSeq = a.seq;
+      angleBox.querySelectorAll('button').forEach(x => x.className = 'secondary');
+      b.className = 'active';
+      snapCamera(a.az, elevDeg);
+    };
+    angleBox.appendChild(b);
+  });
+
+  const resp = await fetch('/api/characters');
+  const data = await resp.json();
+  characters = data.characters || [];
+  const sel = document.getElementById('charSelect');
+  sel.innerHTML = '';
+  characters.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = `${c.id} (${c.clips.length} clips)`;
+    sel.appendChild(opt);
+  });
+  sel.onchange = () => loadCharacter(sel.value);
+  if (characters.length > 0) {
+    loadCharacter(characters[0].id);
+  }
+}
+
+function renderJointEditor(profile) {
+  const box = document.getElementById('jointsEditor');
+  box.innerHTML = '';
+  profile.names.forEach((name, idx) => {
+    const j = profile.joints[idx];
+    const row = document.createElement('div');
+    row.className = 'joint-row';
+    row.innerHTML = `
+      <span title="${name}">${name}</span>
+      <input type="number" step="0.002" value="${Number(j[0]).toFixed(4)}" data-idx="${idx}" data-ax="0" />
+      <input type="number" step="0.002" value="${Number(j[1]).toFixed(4)}" data-idx="${idx}" data-ax="1" />
+      <input type="number" step="0.002" value="${Number(j[2]).toFixed(4)}" data-idx="${idx}" data-ax="2" />
+    `;
+    box.appendChild(row);
+  });
+}
+
+function loadCharacter(charId) {
+  currentChar = characters.find(c => c.id === charId);
+  if (!currentChar) return;
+  document.getElementById('charStats').textContent =
+    `Studio GLB: ${currentChar.studio_glb_mb || '?'} MB | Full: ${currentChar.full_glb_mb || '?'} MB`;
+  document.getElementById('hudLeft').textContent = `Carregando ${charId}...`;
+  renderJointEditor(currentChar.profile);
+
+  if (currentModel) { scene.remove(currentModel); currentModel = null; }
+  if (skeletonHelper) { scene.remove(skeletonHelper); skeletonHelper = null; }
+
+  loader.load(`/api/glb/${encodeURIComponent(charId)}?t=${Date.now()}`, (gltf) => {
+    currentModel = gltf.scene;
+    scene.add(currentModel);
+
+    skeletonHelper = new THREE.SkeletonHelper(currentModel);
+    skeletonHelper.visible = document.getElementById('chkSkeleton').checked;
+    scene.add(skeletonHelper);
+
+    mixer = new THREE.AnimationMixer(currentModel);
+    actions = {};
+    const clipList = document.getElementById('clipList');
+    clipList.innerHTML = '';
+
+    // Deduplicate clips by name (prefer clips with tracks)
+    const uniqueClips = [];
+    const seen = new Set();
+    for (const clip of gltf.animations) {
+      if (!seen.has(clip.name)) {
+        seen.add(clip.name);
+        uniqueClips.push(clip);
+      }
+    }
+
+    uniqueClips.forEach(clip => {
+      const act = mixer.clipAction(clip);
+      actions[clip.name] = act;
+      const b = document.createElement('button');
+      b.className = 'clip-btn';
+      b.textContent = `${clip.name} (${clip.duration.toFixed(2)}s)`;
+      b.dataset.clip = clip.name;
+      b.onclick = () => selectClip(clip.name);
+      clipList.appendChild(b);
+    });
+
+    const initial = actions[activeClipName] ? activeClipName : (uniqueClips[0]?.name || '');
+    if (initial) selectClip(initial);
+    document.getElementById('hudLeft').textContent = `${charId} — ${uniqueClips.length} clips V4 prontos (WebGL GPU)`;
+  }, undefined, (err) => {
+    document.getElementById('hudLeft').textContent = `Erro ao carregar GLB: ${err}`;
+  });
+}
+
+function selectClip(name) {
+  if (!actions[name]) return;
+  activeClipName = name;
+  if (activeAction) activeAction.stop();
+  activeAction = actions[name];
+  activeAction.reset();
+  activeAction.setLoop(loopEnabled ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+  activeAction.clampWhenFinished = !loopEnabled;
+  activeAction.play();
+  isPlaying = true;
+  document.getElementById('btnPlay').textContent = '⏸ Pausar';
+  document.querySelectorAll('.clip-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.clip === name);
+  });
+}
+
+// UI Bindings
+document.getElementById('btnOrtho').onclick = () => setCameraMode(true);
+document.getElementById('btnPersp').onclick = () => setCameraMode(false);
+document.getElementById('chkGrid').onchange = (e) => { grid.visible = e.target.checked; };
+document.getElementById('chkSkeleton').onchange = (e) => { if (skeletonHelper) skeletonHelper.visible = e.target.checked; };
+document.getElementById('elevSlider').oninput = (e) => {
+  elevDeg = Number(e.target.value);
+  document.getElementById('elevLabel').textContent = `${elevDeg}°`;
+  snapCamera(curAzDeg, elevDeg);
+};
+document.getElementById('btnPlay').onclick = () => {
+  isPlaying = !isPlaying;
+  document.getElementById('btnPlay').textContent = isPlaying ? '⏸ Pausar' : '▶ Tocar';
+};
+document.getElementById('chkLoop').onchange = (e) => {
+  loopEnabled = e.target.checked;
+  if (activeAction) {
+    activeAction.setLoop(loopEnabled ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+    activeAction.clampWhenFinished = !loopEnabled;
+  }
+};
+function setSpeed(val) {
+  speed = Number(val);
+  document.getElementById('speedSlider').value = speed;
+  document.getElementById('speedLabel').textContent = `${speed.toFixed(2)}x`;
+  document.querySelectorAll('.speed-btn').forEach(b => {
+    b.className = Math.abs(Number(b.dataset.spd) - speed) < 0.01 ? 'active speed-btn' : 'secondary speed-btn';
+  });
+}
+document.getElementById('speedSlider').oninput = (e) => setSpeed(e.target.value);
+document.querySelectorAll('.speed-btn').forEach(b => b.onclick = () => setSpeed(b.dataset.spd));
+
+const phaseSlider = document.getElementById('phaseSlider');
+phaseSlider.oninput = (e) => {
+  if (!activeAction || !mixer) return;
+  isPlaying = false;
+  document.getElementById('btnPlay').textContent = '▶ Tocar';
+  const dur = activeAction.getClip().duration;
+  const t = Number(e.target.value) * dur;
+  activeAction.time = t;
+  mixer.update(0);
+};
+document.getElementById('btnStepBack').onclick = () => {
+  if (!activeAction) return;
+  isPlaying = false;
+  document.getElementById('btnPlay').textContent = '▶ Tocar';
+  const dur = activeAction.getClip().duration;
+  activeAction.time = (activeAction.time - 1/30 + dur) % dur;
+  mixer.update(0);
+};
+document.getElementById('btnStepFwd').onclick = () => {
+  if (!activeAction) return;
+  isPlaying = false;
+  document.getElementById('btnPlay').textContent = '▶ Tocar';
+  const dur = activeAction.getClip().duration;
+  activeAction.time = (activeAction.time + 1/30) % dur;
+  mixer.update(0);
+};
+
+// Save edited profile.json
+document.getElementById('btnSaveProfile').onclick = async () => {
+  if (!currentChar) return;
+  const prof = structuredClone(currentChar.profile);
+  document.querySelectorAll('#jointsEditor input').forEach(inp => {
+    const idx = Number(inp.dataset.idx), ax = Number(inp.dataset.ax);
+    prof.joints[idx][ax] = Number(inp.value);
+  });
+  const log = document.getElementById('profileLog');
+  log.textContent = 'Salvando perfil.json...';
+  const r = await fetch(`/api/profile/${encodeURIComponent(currentChar.id)}`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(prof)
+  });
+  const res = await r.json();
+  currentChar.profile = prof;
+  log.textContent = res.ok ? `Salvo com sucesso: ${res.saved}` : `Erro: ${res.error}`;
+};
+
+document.getElementById('btnRebake').onclick = async () => {
+  if (!currentChar) return;
+  const btn = document.getElementById('btnRebake');
+  const log = document.getElementById('profileLog');
+  btn.disabled = true;
+  log.textContent = 'Executando expand_glb.py --replace + atualizando Studio GLB...';
+  try {
+    const r = await fetch('/api/rebake', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ char_id: currentChar.id })
+    });
+    const res = await r.json();
+    if (res.ok) {
+      log.textContent = `Re-bake concluído em ${res.elapsed_sec}s! Recarregando modelo...`;
+      loadCharacter(currentChar.id);
+    } else {
+      log.textContent = `Erro: ${res.error}`;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// 1-Click Blender GPU Spritesheet Export
+document.getElementById('btnExport').onclick = async () => {
+  if (!currentChar) return;
+  const btn = document.getElementById('btnExport');
+  const log = document.getElementById('exportLog');
+  btn.disabled = true;
+  const payload = {
+    char_id: currentChar.id,
+    clip: activeClipName,
+    condition: document.getElementById('expCond').value.trim() || 'CPA',
+    frame_size: Number(document.getElementById('expRes').value),
+    num_frames: Number(document.getElementById('expFrames').value),
+    elevation_deg: elevDeg,
+    directions: document.getElementById('expDirs').value,
+  };
+  log.textContent = `Renderizando ${payload.char_id} / ${payload.clip} (${payload.num_frames} frames @ ${payload.frame_size}px, ângulos ${payload.directions}) via Blender 4.2 EEVEE Next GPU...`;
+  try {
+    const r = await fetch('/api/export_spritesheet', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const res = await r.json();
+    if (res.ok) {
+      const files = res.manifest.sheets.map(s => s.sheet.split(/[\\/]/).pop()).join(', ');
+      log.textContent = `✅ Concluído em ${res.elapsed_sec}s!\nPasta: ${res.output_dir}\nFolhas: ${files}`;
+    } else {
+      log.textContent = `❌ Erro: ${res.error}`;
+    }
+  } catch (e) {
+    log.textContent = `❌ Erro de conexão: ${e}`;
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// Render loop
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = clock.getDelta();
+  if (mixer && activeAction) {
+    if (isPlaying) mixer.update(dt * speed);
+    const dur = Math.max(0.001, activeAction.getClip().duration);
+    const u = (activeAction.time % dur) / dur;
+    phaseSlider.value = u;
+    const ev = (activeClipName === 'Attack' && Math.abs(u - 0.46) < 0.04) ? ' ⚡IMPACT' : '';
+    document.getElementById('phaseLabel').textContent = `u=${u.toFixed(2)} (${activeAction.time.toFixed(2)}s)${ev}`;
+  }
+  controls.update();
+  renderer.render(scene, activeCam);
+}
+init();
+animate();
+</script>
+</body>
+</html>

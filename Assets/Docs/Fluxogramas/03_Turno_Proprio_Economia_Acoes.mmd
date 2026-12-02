@@ -1,0 +1,47 @@
+flowchart TD
+    A["Início do Turno Próprio (UnitCT >= 100)"] --> B["Incrementar Índice de Turno Próprio (OwnTurnIndex)"]
+    B --> C{"Possui Sono COND-02 ou Atordoamento COND-29?\n[PROVISÓRIA: GL-P06]"}
+
+    C -- "Sim" --> D["MOVE = 0, ACT = 0 (Ações Bloqueadas)\nForçado a Esperar (WAIT)"]
+    C -- "Não" --> E["MOVE = 1, ACT = 1 (Ações Disponíveis Independentes)"]
+
+    E --> G{"Canalizando Encantamento Ativo?"}
+    G -- "Sim" --> H["Executa Recitação Dinâmica do Fragmento Atual\nConsome ACT (ACT = 0)\nPermissão de MOVE permanece DISPONÍVEL!"]
+    H --> MENU_REC["Menu: Mover Disponível, Esperar, Trocar Habilidade"]
+
+    G -- "Não" --> MENU["Menu de Turno: Mover [M], Atacar [1], Ofícios [O], Itens [I], Esperar [W]"]
+
+    MENU --> ORD{"Escolha de Execução pelo Jogador / IA"}
+
+    ORD -- "Mover Primeiro (MOVE -> ACT)" --> M_FIRST["Executa Movimento: consome MOVE (MOVE = 0)"]
+    M_FIRST --> ACT_AFTER{"ACT Ainda Disponível?"}
+    ACT_AFTER -- "Sim" --> DO_ACT["Executa Ação / Ataque / Ofício: consome ACT (ACT = 0)"]
+    ACT_AFTER -- "Não / Deseja Concluir" --> ORIENT
+
+    ORD -- "Agir Primeiro (ACT -> MOVE)" --> A_FIRST["Executa Ação / Ataque / Ofício: consome ACT (ACT = 0)"]
+    A_FIRST --> MOVE_AFTER{"MOVE Ainda Disponível?"}
+    MOVE_AFTER -- "Sim" --> DO_MOVE["Executa Movimento: consome MOVE (MOVE = 0)"]
+    MOVE_AFTER -- "Não / Deseja Concluir" --> ORIENT
+
+    ORD -- "Esperar Imediato (WAIT puro)" --> WAIT_PURE["Nenhuma ação realizada (MOVE=1, ACT=1 intocados)"]
+    WAIT_PURE --> ORIENT
+
+    DO_ACT --> AUTO_CHECK{"MOVE e ACT foram ambos consumidos?\n(MOVE = 0 e ACT = 0)"}
+    DO_MOVE --> AUTO_CHECK
+
+    AUTO_CHECK -- "Sim" --> ORIENT["TRANSIÇÃO AUTOMÁTICA PARA SELEÇÃO DE ORIENTAÇÃO FINAL\n(Sem exigir comando Esperar redundante)"]
+    AUTO_CHECK -- "Não" --> ORD
+
+    D --> ORIENT
+
+    ORIENT --> DIR["Confirmação da Direção Final (8 Direções: N, NE, L, SE, S, SO, O, NO)"]
+    DIR --> POISON["Resolução de Veneno COND-12:\nDano base 12.5% = floor(HPmax/8) * M18(Veneno, inato)\nSem mitigação por armadura. Pulsa EXCLUSIVAMENTE aqui!"]
+
+    POISON --> CALC_CT{"Verificação de Tipo de Encerramento e Regra de CT"}
+
+    CALC_CT -- "Passista da Morte (Procella Fārum Ludibria - H225:J225)" --> PROC["1º uso: +50 CT (preserva 85 CT)\n2º uso: +40 CT (preserva 75 CT)\n3º uso: Zeramento de CT e Aions (CT=0, A=0)\nIgnora teto comum de 60 CT"]
+
+    CALC_CT -- "Encerramento Normal per Eq. 128" --> NORM_CT["MOVE + ACT: CT_residual = min(CT - 100, 60)\nSomente MOVE ou Somente ACT: CT_residual = min(CT - 80, 60)\nWAIT puro (sem ações): CT_residual = min(CT - 60, 60)"]
+
+    PROC --> END_TURN["Finalização do Turno Próprio, Sincronização e Liberação"]
+    NORM_CT --> END_TURN

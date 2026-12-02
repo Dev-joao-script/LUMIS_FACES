@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph F0["FASE 0 — Abertura do Clocktick"]
+        F0_1["Incremento de Clocktick: T = T + 1"]
+        F0_2["Atualização de Rodada Global [PROVISÓRIA: GL-P07 pendente homologação]"]
+        F0_3["Emissão de Telemetria: GLOBAL_CLOCKTICK_BEGIN"]
+    end
+
+    subgraph F1_2["FASES 1 e 2 — Identificação e Resolução Concorrente (Ordem Normativa da Eq. 93)"]
+        P0["Prioridade 0: Confirmação Letal (COND-41: HP=0 sem dano; respeita Petrificação e Mors Negata!)"]
+        P1["Prioridade 1: Encantamentos de Ofício Programados e Elegíveis"]
+        P2["Prioridade 2: Efeitos Periódicos de Dano (Dano contínuo programado do cenário)"]
+        P3["Prioridade 3: Retornos Programados e Auto-Ressurreições (Eq. 92)"]
+        P4["Prioridade 4: Efeitos Periódicos de Recuperação (Regeneração passiva de HP/Aions)"]
+        P5["Prioridade 5: Expiração de Condições Temporais (Eq. 91: último pulso antes da remoção)"]
+        P6["Prioridade 6: Verificação de Vitória ou Derrota (Eq. 55 e 56: encerramento imediato)"]
+    end
+
+    subgraph F3_4["FASES 3 e 4 — Sincronização e Verificação de Término"]
+        F3_1["Sincronização de Estados com Economia de Aions / INL"]
+        F4_1{"Batalha em Progresso?"}
+    end
+
+    subgraph F5_6["FASES 5 e 6 — Captação Atmosférica e Incremento de CT"]
+        F5_1["Captação Atmosférica INL (Eq. 119-122):\nB_novo = B - crédito\nI_novo = I + crédito\nA_novo = A (Aions normais inalterados)"]
+        F6_1["Cálculo de Delta CT = Speed_ef com Modificadores Temporais (D64)"]
+        F6_2["Unidades com Stop COND-01 / Petrificação COND-03 / Paralisia COND-30: Delta CT = 0"]
+        F6_3["Acumulação: UnitCT += Delta CT"]
+    end
+
+    subgraph F7_8["FASES 7 e 8 — Elegibilidade e Fechamento"]
+        F7_1["Identificação de Unidades com UnitCT >= 100"]
+        F8_1["Emissão de Telemetria: GLOBAL_CLOCKTICK_END"]
+        F8_2["Transferência de Controle para Maior CT (Abre Turno com Relógio Congelado)"]
+    end
+
+    F0 --> P0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> F3_1 --> F4_1
+    F4_1 -- "Não (Encontro Encerrado)" --> END_TICK["Retorno Imediato sem Avançar Fases 5 a 8"]
+    F4_1 -- "Sim" --> F5_1 --> F6_1 --> F6_2 --> F6_3 --> F7_1 --> F8_1 --> F8_2
