@@ -1,0 +1,23 @@
+{
+  "frame_size": 256,
+  "clips": {
+    "CombatIdle": 6,
+    "Run": 8,
+    "Attack": 8,
+    "Casting": 6,
+    "HitLight": 4,
+    "Dead": 1
+  },
+  "characters": [
+    "Alquimista_Humano_Feminino",
+    "Alquimista_Humano_Masculino",
+    "Cavaleiro_Humano_Feminino",
+    "Cavaleiro_Humano_Masculino",
+    "Escudeira_Humano_Femino",
+    "Escudeiro_Humano_Masculino",
+    "Maga_Humana_Feminina",
+    "Mago_Humano_Masculino",
+    "Religioso_Humano_Feminino",
+    "Religioso_Humano_Masculino"
+  ]
+}
