@@ -1,0 +1,30 @@
+﻿numero,elemento,tipo,centro_x_aproximado,centro_y_aproximado,arquivos,observacao
+01,Moldura do retrato,moldura,235,379,01.png,Assets com fundo transparente
+02,Brasão da Fama: Herói,ícone,524,66,02.png,Assets com fundo transparente
+03,Campo de texto: Fama,texto dinâmico,696,67,,Preenchido por dados do motor de jogo; sem PNG individual
+04,Brasão da Raça: exemplo,ícone,868,66,04.png,Assets com fundo transparente
+05,Aro do indicador circular,moldura de ícone,973,152,05.png,Assets com fundo transparente
+06,Ícone do Ofício: Alquimista,ícone,974,219,06.png,Assets com fundo transparente
+07,Brasão de Ascendente,ícone,1406,218,07.png,Assets com fundo transparente
+08,Nome / classe / atributos,texto dinâmico,1145,217,,Preenchido por dados do motor de jogo; sem PNG individual
+09,Move: bota,ícone,521,343,09.png,Assets com fundo transparente
+10,Jump: salto,ícone,521,384,10.png,Assets com fundo transparente
+11,Speed: setas,ícone,522,426,11.png,Assets com fundo transparente
+12,Valores da mecânica e poder de arma,texto dinâmico,851,382,,Preenchido por dados do motor de jogo; sem PNG individual
+13,Arma física: espada,ícone,1055,363,13.png,Assets com fundo transparente
+14,Arma mágica: cajado,ícone,1055,410,14.png,Assets com fundo transparente
+15,Alerta: ícone e tarja,ícone + faixa,1000,495,15.png; 15_faixa_alerta.png; 15_icone_alerta.png,Assets com fundo transparente
+16,Aba Ability,botão / título,576,548,16_hover.png; 16_normal.png; 16_pressed.png,Assets com fundo transparente
+17,Ofícios: grimório,ícone,646,602,17.png,Assets com fundo transparente
+18,Suporte: engrenagem,ícone,646,645,18.png,Assets com fundo transparente
+19,Reação: escudo,ícone,646,690,19.png,Assets com fundo transparente
+20,Aura: círculo,ícone,646,733,20.png,Assets com fundo transparente
+21,Movimento: asa,ícone,646,776,21.png,Assets com fundo transparente
+22,Aba Menu,botão / título,1376,552,22_hover.png; 22_normal.png; 22_pressed.png,Assets com fundo transparente
+23,Menu: opção 1 (Set),botão,1414,613,23_hover.png; 23_normal.png; 23_pressed.png,Assets com fundo transparente
+24,Menu: opção 2 (Remove),botão,1414,670,24_hover.png; 24_normal.png; 24_pressed.png,Assets com fundo transparente
+25,Menu: opção 3 (Learn),botão,1414,729,25_hover.png; 25_normal.png; 25_pressed.png,Assets com fundo transparente
+26,Menu: opção 4 (reservada),botão,1414,785,26_hover.png; 26_normal.png; 26_pressed.png,Assets com fundo transparente
+27,Navegação anterior (L1),botão,345,869,27_hover.png; 27_normal.png; 27_pressed.png,Assets com fundo transparente
+28,Navegação seguinte (R1),botão,561,869,28_hover.png; 28_normal.png; 28_pressed.png,Assets com fundo transparente
+29,Ornamento inferior,ornamento,1032,868,29.png,Assets com fundo transparente

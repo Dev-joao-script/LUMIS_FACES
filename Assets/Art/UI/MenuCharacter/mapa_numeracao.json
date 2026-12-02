@@ -1,0 +1,269 @@
+{
+  "canvas": {
+    "width": 1672,
+    "height": 941
+  },
+  "slots": [
+    {
+      "numero": "01",
+      "elemento": "Moldura do retrato",
+      "tipo": "moldura",
+      "centro_x_aproximado": 235,
+      "centro_y_aproximado": 379,
+      "arquivos": "01.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "02",
+      "elemento": "Brasão da Fama: Herói",
+      "tipo": "ícone",
+      "centro_x_aproximado": 524,
+      "centro_y_aproximado": 66,
+      "arquivos": "02.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "03",
+      "elemento": "Campo de texto: Fama",
+      "tipo": "texto dinâmico",
+      "centro_x_aproximado": 696,
+      "centro_y_aproximado": 67,
+      "arquivos": "",
+      "observacao": "Preenchido por dados do motor de jogo; sem PNG individual"
+    },
+    {
+      "numero": "04",
+      "elemento": "Brasão da Raça: exemplo",
+      "tipo": "ícone",
+      "centro_x_aproximado": 868,
+      "centro_y_aproximado": 66,
+      "arquivos": "04.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "05",
+      "elemento": "Aro do indicador circular",
+      "tipo": "moldura de ícone",
+      "centro_x_aproximado": 973,
+      "centro_y_aproximado": 152,
+      "arquivos": "05.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "06",
+      "elemento": "Ícone do Ofício: Alquimista",
+      "tipo": "ícone",
+      "centro_x_aproximado": 974,
+      "centro_y_aproximado": 219,
+      "arquivos": "06.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "07",
+      "elemento": "Brasão de Ascendente",
+      "tipo": "ícone",
+      "centro_x_aproximado": 1406,
+      "centro_y_aproximado": 218,
+      "arquivos": "07.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "08",
+      "elemento": "Nome / classe / atributos",
+      "tipo": "texto dinâmico",
+      "centro_x_aproximado": 1145,
+      "centro_y_aproximado": 217,
+      "arquivos": "",
+      "observacao": "Preenchido por dados do motor de jogo; sem PNG individual"
+    },
+    {
+      "numero": "09",
+      "elemento": "Move: bota",
+      "tipo": "ícone",
+      "centro_x_aproximado": 521,
+      "centro_y_aproximado": 343,
+      "arquivos": "09.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "10",
+      "elemento": "Jump: salto",
+      "tipo": "ícone",
+      "centro_x_aproximado": 521,
+      "centro_y_aproximado": 384,
+      "arquivos": "10.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "11",
+      "elemento": "Speed: setas",
+      "tipo": "ícone",
+      "centro_x_aproximado": 522,
+      "centro_y_aproximado": 426,
+      "arquivos": "11.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "12",
+      "elemento": "Valores da mecânica e poder de arma",
+      "tipo": "texto dinâmico",
+      "centro_x_aproximado": 851,
+      "centro_y_aproximado": 382,
+      "arquivos": "",
+      "observacao": "Preenchido por dados do motor de jogo; sem PNG individual"
+    },
+    {
+      "numero": "13",
+      "elemento": "Arma física: espada",
+      "tipo": "ícone",
+      "centro_x_aproximado": 1055,
+      "centro_y_aproximado": 363,
+      "arquivos": "13.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "14",
+      "elemento": "Arma mágica: cajado",
+      "tipo": "ícone",
+      "centro_x_aproximado": 1055,
+      "centro_y_aproximado": 410,
+      "arquivos": "14.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "15",
+      "elemento": "Alerta: ícone e tarja",
+      "tipo": "ícone + faixa",
+      "centro_x_aproximado": 1000,
+      "centro_y_aproximado": 495,
+      "arquivos": "15.png; 15_faixa_alerta.png; 15_icone_alerta.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "16",
+      "elemento": "Aba Ability",
+      "tipo": "botão / título",
+      "centro_x_aproximado": 576,
+      "centro_y_aproximado": 548,
+      "arquivos": "16_hover.png; 16_normal.png; 16_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "17",
+      "elemento": "Ofícios: grimório",
+      "tipo": "ícone",
+      "centro_x_aproximado": 646,
+      "centro_y_aproximado": 602,
+      "arquivos": "17.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "18",
+      "elemento": "Suporte: engrenagem",
+      "tipo": "ícone",
+      "centro_x_aproximado": 646,
+      "centro_y_aproximado": 645,
+      "arquivos": "18.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "19",
+      "elemento": "Reação: escudo",
+      "tipo": "ícone",
+      "centro_x_aproximado": 646,
+      "centro_y_aproximado": 690,
+      "arquivos": "19.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "20",
+      "elemento": "Aura: círculo",
+      "tipo": "ícone",
+      "centro_x_aproximado": 646,
+      "centro_y_aproximado": 733,
+      "arquivos": "20.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "21",
+      "elemento": "Movimento: asa",
+      "tipo": "ícone",
+      "centro_x_aproximado": 646,
+      "centro_y_aproximado": 776,
+      "arquivos": "21.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "22",
+      "elemento": "Aba Menu",
+      "tipo": "botão / título",
+      "centro_x_aproximado": 1376,
+      "centro_y_aproximado": 552,
+      "arquivos": "22_hover.png; 22_normal.png; 22_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "23",
+      "elemento": "Menu: opção 1 (Set)",
+      "tipo": "botão",
+      "centro_x_aproximado": 1414,
+      "centro_y_aproximado": 613,
+      "arquivos": "23_hover.png; 23_normal.png; 23_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "24",
+      "elemento": "Menu: opção 2 (Remove)",
+      "tipo": "botão",
+      "centro_x_aproximado": 1414,
+      "centro_y_aproximado": 670,
+      "arquivos": "24_hover.png; 24_normal.png; 24_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "25",
+      "elemento": "Menu: opção 3 (Learn)",
+      "tipo": "botão",
+      "centro_x_aproximado": 1414,
+      "centro_y_aproximado": 729,
+      "arquivos": "25_hover.png; 25_normal.png; 25_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "26",
+      "elemento": "Menu: opção 4 (reservada)",
+      "tipo": "botão",
+      "centro_x_aproximado": 1414,
+      "centro_y_aproximado": 785,
+      "arquivos": "26_hover.png; 26_normal.png; 26_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "27",
+      "elemento": "Navegação anterior (L1)",
+      "tipo": "botão",
+      "centro_x_aproximado": 345,
+      "centro_y_aproximado": 869,
+      "arquivos": "27_hover.png; 27_normal.png; 27_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "28",
+      "elemento": "Navegação seguinte (R1)",
+      "tipo": "botão",
+      "centro_x_aproximado": 561,
+      "centro_y_aproximado": 869,
+      "arquivos": "28_hover.png; 28_normal.png; 28_pressed.png",
+      "observacao": "Assets com fundo transparente"
+    },
+    {
+      "numero": "29",
+      "elemento": "Ornamento inferior",
+      "tipo": "ornamento",
+      "centro_x_aproximado": 1032,
+      "centro_y_aproximado": 868,
+      "arquivos": "29.png",
+      "observacao": "Assets com fundo transparente"
+    }
+  ]
+}

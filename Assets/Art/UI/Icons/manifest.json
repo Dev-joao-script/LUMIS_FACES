@@ -1,0 +1,138 @@
+{
+  "projeto": "Escamas Amarelas",
+  "categoria": "Icones de Categorias de Itens (UI)",
+  "itens": [
+    {
+      "id": 1,
+      "nome": "Daga",
+      "categoria": "Arma",
+      "arquivo": "01_daga.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Espada",
+      "categoria": "Arma",
+      "arquivo": "02_espada.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Arco",
+      "categoria": "Arma",
+      "arquivo": "03_arco.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Cajado",
+      "categoria": "Arma",
+      "arquivo": "04_cajado.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Escudo",
+      "categoria": "Escudo / Defesa",
+      "arquivo": "05_escudo.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Elmo",
+      "categoria": "Elmo / Chapeu",
+      "arquivo": "06_elmo.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Armadura",
+      "categoria": "Armadura / Tunica",
+      "arquivo": "07_armadura.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Botas",
+      "categoria": "Suporte / Acessorio",
+      "arquivo": "08_botas.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Anel / Acessório",
+      "categoria": "Suporte / Acessório",
+      "arquivo": "09_anel.png",
+      "arquivo_256": "09_anel_256.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Frasco / Pocao",
+      "categoria": "Consumivel",
+      "arquivo": "10_frasco.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 11,
+      "nome": "Varinha",
+      "categoria": "Arma (Canalizador)",
+      "arquivo": "11_varinha.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 12,
+      "nome": "Orbe",
+      "categoria": "Suporte (Acessorio)",
+      "arquivo": "12_orbe.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": 13,
+      "nome": "Grimorio",
+      "categoria": "Arma (Canalizador)",
+      "arquivo": "13_grimorio_256.png",
+      "arquivo_hd": "13_Grimorio.png",
+      "tamanho": [
+        256,
+        256
+      ]
+    }
+  ]
+}
